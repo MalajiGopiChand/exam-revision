@@ -89,7 +89,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (studentName.length < 2) throw new Error('Please enter your full name.');
         if (!rollNumber) throw new Error('Please enter your roll number.');
 
-        await setPersistence(auth, browserLocalPersistence);
+        await setPersistence(auth, browserLocalPersistence).catch(() => undefined);
         let current = auth.currentUser;
 
         // Same student returning on their own browser: keep their private session.
@@ -103,14 +103,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           current = null;
         }
         const cred = await signInAnonymously(auth);
-        await setDoc(doc(db, COL.students, cred.user.uid), {
-          studentName,
-          rollNumber,
-          className: DEFAULT_CLASS,
-          identityVerified: false,
-          createdAt: serverTimestamp(),
-          lastActiveAt: serverTimestamp(),
-        });
+        try {
+          await setDoc(doc(db, COL.students, cred.user.uid), {
+            studentName,
+            rollNumber,
+            className: DEFAULT_CLASS,
+            identityVerified: false,
+            createdAt: serverTimestamp(),
+            lastActiveAt: serverTimestamp(),
+          });
+        } catch (err) {
+          // Don't leave a half-created session behind if the profile could not be saved.
+          await signOut(auth).catch(() => undefined);
+          throw err;
+        }
         // Roster check runs server-side so the roster is never sent to the browser.
         cred.user
           .getIdToken()

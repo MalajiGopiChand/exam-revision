@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardCheck, Loader2, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
 import { useSession } from '../lib/session';
+import { describeStartError } from '../lib/authErrors';
 import { catalog } from '../lib/content';
 import { HeroBible } from '../components/Illustrations';
 import { Brand } from '../components/Layout';
@@ -27,8 +28,8 @@ export default function Entry() {
       await startLearning(name, roll);
       navigate(from, { replace: true });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Something went wrong.';
-      setError(msg.includes('auth/') ? 'Could not start your session. Check your internet connection and try again.' : msg);
+      console.error('[start-learning]', err);
+      setError(describeStartError(err));
     } finally {
       setBusy(false);
     }
