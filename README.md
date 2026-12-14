@@ -63,7 +63,7 @@ This is the revision and mock-test website for the Senior Sunday School. Only st
 | Name | Value |
 | --- | --- |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | The whole service-account JSON (server only, **no** `VITE_` prefix). Required — sign-in and grading use it. |
-| `ACADEMY_SESSION_SECRET` | Optional. A long random string used to sign student sessions (otherwise derived from the service account). |
+| `ACADEMY_SESSION_SECRET` | **Required.** Signs student sessions and decrypts the answer keys. Use exactly the value from your private `.env`. |
 
 The public Firebase web config is built in. You can override it with the `VITE_FIREBASE_*` variables listed in `.env.example`.
 
@@ -79,38 +79,38 @@ Teachers sign in at **`/staff/login`** with their existing **Bethel AMS** email 
 npm install
 npm run dev            # frontend at http://localhost:5173
 npx vercel dev         # frontend + /api together (student sign-in needs this), with FIREBASE_SERVICE_ACCOUNT_JSON in .env
-npm test               # grading + content-integrity tests
+npm test               # grading, content integrity (38 lessons / 950 questions) and full API-flow tests
 npm run test:rules     # Firestore security-rules tests (starts the emulator; needs Java)
 npm run build          # validates content, type-checks, builds to dist/
 ```
 
 ## Lesson content
 
-Lessons are authored as JSON in `content/lessons/NN.json`. The year's curriculum is in `content/schedule.json`. `npm run build` runs `scripts/build-content.mjs`, which **fails the build** if any lesson breaks the blueprint (exact category counts, valid answers, explanations present, etc.). It produces:
+The site contains **all 38 written lessons** of the *Sunday School Workbook Senior 2024* (SENIORS FINAL.pdf), with the full lesson text, Bible readings, memory verses, dates and workbook page numbers. Each lesson has **25 mock-test questions** (10 MCQ, 5 fill-in, 5 match, 3 Bible reference, 2 true/false), and every question has an explanation and a page number. That makes **950 questions** in all. `content/schedule.json` lists all 52 curriculum weeks, including activity days, exam weeks and Christmas.
 
-- `src/data/generated/` — the public lesson pages and questions, with **no answers**
-- `api/_lib/generated/exam-bank.ts` — answer keys, imported only by the server function
+### Keeping the answers secret (public repository)
+
+- `content/lessons/*.json` are the authored lesson files. They contain the answers, so they are **git-ignored** and must be kept privately.
+- `npm run build` (`scripts/build-content.mjs`) checks every lesson against the blueprint and writes two kinds of output:
+  - `src/data/generated/` — lesson pages and questions **without answers**. These are committed.
+  - `api/_lib/generated/exam-bank.ts` — the answer keys, **AES-256-GCM encrypted** with `ACADEMY_SESSION_SECRET`. Only the Vercel server can decrypt them. This file is also committed.
+- If the private `content/lessons` folder is missing (as on Vercel), the build uses the committed output.
+- **Vercel's `ACADEMY_SESSION_SECRET` must be the same value that was used to build.** If it doesn't match, grading reports a clear configuration error.
+
+To edit questions: put the lesson-source files in `content/lessons/`, edit them, run `npm run build` (with `.env` present), then commit the regenerated files.
 
 <details>
 <summary>Lesson file format</summary>
 
 ```jsonc
 {
-  "id": "lesson-01",
-  "number": 1,
-  "title": "…",
-  "theme": "…",
-  "date": "2027-01-03",
-  "kind": "story",                  // story | missionary | teaching
-  "bibleReadings": ["Genesis 6:9-22"],
-  "memoryVerse": { "text": "…", "reference": "…" },
-  "workbookPages": [4, 5],
-  "summary": "One or two sentences.",
-  "sections": [{ "heading": "…", "paragraphs": ["…"] }],
-  "keyTruths": ["…"],
-  "matchOptions": [{ "id": "m1", "text": "…" }],      // shuffled at build time
+  "id": "lesson-03", "number": 3, "title": "…", "theme": "…", "date": "January 21",
+  "kind": "teaching",               // story | missionary | teaching
+  "bibleReadings": ["1 Peter 1:15-16"], "memoryVerse": { "text": "…", "reference": "…" },
+  "workbookPages": [5, 6, 7], "summary": "…", "sections": [{ "heading": "…", "paragraphs": ["…"] }],
+  "keyTruths": ["…"], "matchOptions": [{ "id": "m1", "text": "…" }],
   "questions": [
-    { "category": "mcq",   "prompt": "…", "options": ["…","…","…","…"], "answer": 1, "explanation": "…", "reference": "…", "page": 4 },
+    { "category": "mcq",   "prompt": "…", "options": ["…"], "answer": 1, "explanation": "…", "page": 5 },
     { "category": "fill",  "prompt": "… ____ …", "answer": ["accepted", "alternatives"], "explanation": "…" },
     { "category": "match", "prompt": "Left item", "answer": "m1", "explanation": "…" },
     { "category": "bible", "prompt": "…", "options": ["…"], "answer": 0, "explanation": "…", "reference": "…" },
@@ -119,10 +119,6 @@ Lessons are authored as JSON in `content/lessons/NN.json`. The year's curriculum
 }
 ```
 </details>
-
-`npm run seed:firestore` optionally mirrors the lessons into `bibleAcademyLessons`, `bibleAcademyQuestionBanks` and `bibleAcademyPrivateAnswerKeys`, so you can browse them in the Firebase Console.
-
-> Answer keys sit in this repository's `content/` folder. **Keep the GitHub repository private** so students can't read them.
 
 ## Firestore structure
 

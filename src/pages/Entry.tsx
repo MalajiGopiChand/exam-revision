@@ -89,7 +89,7 @@ export default function Entry() {
                     Continue Learning <ArrowRight className="h-4 w-4" />
                   </button>
                   <button className="mt-3 w-full text-center text-sm font-medium text-navy-700 underline-offset-4 hover:underline" onClick={() => switchStudent()}>
-                    Not {student.studentName.split(' ')[0]}? Switch student
+                    Not you? Switch student
                   </button>
                 </div>
               ) : (

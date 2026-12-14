@@ -31,7 +31,7 @@ export default function Dashboard() {
   const next = lessons.find((l) => statusOf(progress[l.id]) !== 'passed');
   if (loading) return <Spinner />;
   const pct = lessons.length ? (stats.completed / lessons.length) * 100 : 0;
-  const first = student?.studentName.split(' ')[0];
+  const first = student?.studentName.split(' ').find((w) => w.replace(/\./g, '').length > 1) ?? student?.studentName;
 
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.06 } } }}>

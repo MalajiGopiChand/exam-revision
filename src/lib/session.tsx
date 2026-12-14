@@ -19,6 +19,8 @@ type SessionState = {
   scorecards: Scorecard[];
   settings: ExamSettings | null;
   ready: boolean;
+  /** True when the last refresh could not reach the server (cached data shown). */
+  offline: boolean;
   startLearning: (name: string, studentId: string) => Promise<void>;
   refresh: () => Promise<void>;
   switchStudent: () => Promise<void>;
@@ -26,12 +28,38 @@ type SessionState = {
 };
 
 const SessionContext = createContext<SessionState | null>(null);
+const CACHE_KEY = 'bba-student-cache';
+
+function readCache(): MeResponse | null {
+  if (!sessionToken.get()) return null;
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    return raw ? (JSON.parse(raw) as MeResponse) : null;
+  } catch {
+    return null;
+  }
+}
+function writeCache(me: MeResponse | null) {
+  try {
+    if (me) localStorage.setItem(CACHE_KEY, JSON.stringify(me));
+    else localStorage.removeItem(CACHE_KEY);
+  } catch {
+    /* storage full or blocked — the app still works without the cache */
+  }
+}
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [staffUser, setStaffUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [me, setMe] = useState<MeResponse | null>(null);
-  const [studentReady, setStudentReady] = useState(false);
+  // Hydrate from the last known session so a page reload shows the student instantly
+  // and does not log them out if the server is briefly unreachable.
+  const [me, setMeState] = useState<MeResponse | null>(readCache);
+  const [studentReady, setStudentReady] = useState(() => readCache() !== null);
+  const [offline, setOffline] = useState(false);
+  const setMe = useCallback((value: MeResponse | null) => {
+    setMeState(value);
+    writeCache(value);
+  }, []);
 
   useEffect(() => onAuthStateChanged(auth, (u) => { setStaffUser(u && !u.isAnonymous ? u : null); setAuthReady(true); }), []);
 
@@ -39,11 +67,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (!sessionToken.get()) { setMe(null); return; }
     try {
       setMe(await api<MeResponse>('me'));
+      setOffline(false);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) { sessionToken.clear(); setMe(null); }
-      // Network errors keep the last known state.
+      else setOffline(true); // keep the cached session; show a gentle notice
     }
-  }, []);
+  }, [setMe]);
 
   useEffect(() => { refresh().finally(() => setStudentReady(true)); }, [refresh]);
 
@@ -55,6 +84,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     scorecards: me?.scorecards ?? [],
     settings: me?.settings ?? null,
     ready: authReady && studentReady,
+    offline,
     refresh,
     async startLearning(rawName, rawId) {
       const studentName = normaliseName(rawName);
@@ -67,7 +97,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     async switchStudent() { sessionToken.clear(); setMe(null); },
     async signOutAll() { sessionToken.clear(); setMe(null); await signOut(auth).catch(() => undefined); },
-  }), [staffUser, me, authReady, studentReady, refresh]);
+  }), [staffUser, me, authReady, studentReady, offline, refresh, setMe]);
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

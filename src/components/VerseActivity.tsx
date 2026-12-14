@@ -4,7 +4,7 @@ import { RotateCcw, Sparkles } from 'lucide-react';
 import { saveActivityResult } from '../lib/studentData';
 
 /** Rebuild the memory verse by tapping the words in order. Result is saved to activityResults. */
-export function VerseActivity({ lessonId, text, reference }: { lessonId: string; text: string; reference: string }) {
+export function VerseActivity({ lessonId, text, reference, isQuote = false }: { lessonId: string; text: string; reference: string; isQuote?: boolean }) {
   const words = useMemo(() => text.replace(/\s+/g, ' ').trim().split(' '), [text]);
   const shuffled = useMemo(() => {
     const a = words.map((w, i) => ({ w, i }));
@@ -38,10 +38,10 @@ export function VerseActivity({ lessonId, text, reference }: { lessonId: string;
   return (
     <div className="card p-6">
       <div className="flex items-center justify-between">
-        <h3 className="flex items-center gap-2 text-2xl font-bold"><Sparkles className="h-5 w-5 text-gold-600" /> Memory verse activity</h3>
+        <h3 className="flex items-center gap-2 text-2xl font-bold"><Sparkles className="h-5 w-5 text-gold-600" /> {isQuote ? 'Key quote activity' : 'Memory verse activity'}</h3>
         <button className="btn-ghost btn-sm" onClick={() => { setPicked([]); setMistakes(0); }}><RotateCcw className="h-3.5 w-3.5" /> Restart</button>
       </div>
-      <p className="mt-1 text-sm text-navy-700/70">Tap the words in the right order to build {reference}.</p>
+      <p className="mt-1 text-sm text-navy-700/70">Tap the words in the right order to build {isQuote ? `the quote by ${reference}` : reference}.</p>
       <div className="mt-4 min-h-[64px] rounded-xl bg-ivory-200 p-4 font-display text-xl leading-relaxed">
         {picked.map((i, k) => (
           <motion.span key={k} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mr-1.5 inline-block">{words[i]}</motion.span>

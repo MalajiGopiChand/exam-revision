@@ -6,7 +6,7 @@ import { catalog } from '../lib/content';
 import { useLessonProgress } from '../lib/studentData';
 import { LessonCard, statusOf } from '../components/Cards';
 import { EmptyState, PageTitle } from '../components/Layout';
-import { cn, formatDate } from '../lib/format';
+import { cn } from '../lib/format';
 
 type Filter = 'all' | 'new' | 'revise' | 'passed';
 
@@ -87,9 +87,9 @@ export default function Lessons() {
                   <span className="w-10 shrink-0 text-center font-display text-2xl font-bold tabular text-gold-700">{s.week}</span>
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-semibold">{s.title}</div>
-                    <div className="text-xs text-navy-700/60">{s.date ? formatDate(s.date) : ''}{s.note ? ` · ${s.note}` : ''}</div>
+                    <div className="text-xs text-navy-700/60">{s.date ?? ''}{s.note ? ` · ${s.note}` : ''}</div>
                   </div>
-                  <span className={cn('chip capitalize', s.type === 'lesson' ? 'bg-navy-100 text-navy-800' : 'bg-gold-100 text-gold-700')}>{s.type}</span>
+                  <span className={cn('chip', s.type === 'lesson' ? 'bg-navy-100 text-navy-800' : s.type === 'review' ? 'bg-emerald-100 text-emerald-800' : 'bg-gold-100 text-gold-700')}>{s.type === 'programme' ? 'Activity' : s.type === 'review' ? 'Exam' : 'Lesson'}</span>
                   {p?.passed && <span className="chip bg-emerald-100 text-emerald-800">Passed</span>}
                 </div>
               );

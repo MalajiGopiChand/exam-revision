@@ -27,7 +27,7 @@ const NAV = [
 ];
 
 export function StudentLayout({ children }: { children: ReactNode }) {
-  const { student, switchStudent } = useSession();
+  const { student, switchStudent, offline, refresh } = useSession();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -87,6 +87,12 @@ export function StudentLayout({ children }: { children: ReactNode }) {
         </AnimatePresence>
       </header>
 
+      {offline && (
+        <div className="no-print border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs text-amber-900">
+          Can't reach the server right now — showing your last saved progress.{' '}
+          <button className="font-semibold underline" onClick={() => refresh()}>Try again</button>
+        </div>
+      )}
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:pt-10">{children}</main>
 
       <footer className="no-print border-t border-navy-900/5 py-8 text-center text-xs text-navy-700/60">

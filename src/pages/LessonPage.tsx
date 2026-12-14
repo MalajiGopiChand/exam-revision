@@ -51,6 +51,7 @@ export default function LessonPage() {
         <div className="relative bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-navy-950/30 p-6 pt-24 text-ivory sm:p-10 sm:pt-32">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-gold-300">
             <span>Lesson {lesson.number}</span>
+            {lesson.date && <><span>·</span><span>{lesson.date}</span></>}
             {lesson.theme && <><span>·</span><span>{lesson.theme}</span></>}
           </div>
           <h1 className="mt-2 text-4xl font-bold sm:text-6xl">{lesson.title}</h1>
@@ -70,7 +71,7 @@ export default function LessonPage() {
             <motion.blockquote initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}
               className="relative mb-8 overflow-hidden rounded-2xl border border-gold-300 bg-gradient-to-br from-gold-100 to-ivory p-6 sm:p-8">
               <Quote className="absolute -right-2 -top-2 h-24 w-24 text-gold-300/40" />
-              <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">Memory verse</div>
+              <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">{lesson.kind === 'missionary' ? 'Key quote' : 'Memory verse'}</div>
               <p className="mt-2 font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl">“{lesson.memoryVerse.text}”</p>
               <footer className="mt-3 text-sm font-semibold text-gold-700">— {lesson.memoryVerse.reference}</footer>
             </motion.blockquote>
@@ -99,7 +100,7 @@ export default function LessonPage() {
           )}
 
           {lesson.memoryVerse && student && (
-            <div className="mt-6"><VerseActivity lessonId={lesson.id} text={lesson.memoryVerse.text} reference={lesson.memoryVerse.reference} /></div>
+            <div className="mt-6"><VerseActivity isQuote={lesson.kind === 'missionary'} lessonId={lesson.id} text={lesson.memoryVerse.text} reference={lesson.memoryVerse.reference} /></div>
           )}
         </div>
 

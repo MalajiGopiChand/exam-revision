@@ -1,1 +1,357 @@
-[]
+[
+ {
+  "week": 1,
+  "date": "January 7",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 2,
+  "date": "January 14",
+  "title": "The Presentation in the Temple",
+  "type": "lesson",
+  "note": "No written lesson in the workbook"
+ },
+ {
+  "week": 3,
+  "date": "January 21",
+  "title": "Is Holiness Necessary?",
+  "type": "lesson",
+  "lessonId": "lesson-03"
+ },
+ {
+  "week": 4,
+  "date": "January 28",
+  "title": "Is Holiness Possible?",
+  "type": "lesson",
+  "lessonId": "lesson-04"
+ },
+ {
+  "week": 5,
+  "date": "February 4",
+  "title": "How to Become Holy",
+  "type": "lesson",
+  "lessonId": "lesson-05"
+ },
+ {
+  "week": 6,
+  "date": "February 11",
+  "title": "Difference Between Holy and Unholy",
+  "type": "lesson",
+  "lessonId": "lesson-06"
+ },
+ {
+  "week": 7,
+  "date": "February 18",
+  "title": "A Look at Objections to Holiness",
+  "type": "lesson",
+  "lessonId": "lesson-07"
+ },
+ {
+  "week": 8,
+  "date": "February 25",
+  "title": "Sin's Effect upon Holiness",
+  "type": "lesson",
+  "lessonId": "lesson-08"
+ },
+ {
+  "week": 9,
+  "date": "March 3",
+  "title": "Missionary: Charles Thomas Studd",
+  "type": "lesson",
+  "lessonId": "lesson-09"
+ },
+ {
+  "week": 10,
+  "date": "March 10",
+  "title": "Seeking Christ",
+  "type": "lesson",
+  "lessonId": "lesson-10"
+ },
+ {
+  "week": 11,
+  "date": "March 17",
+  "title": "The Fishermen Are Called",
+  "type": "lesson",
+  "lessonId": "lesson-11"
+ },
+ {
+  "week": 12,
+  "date": "March 24",
+  "title": "Matthew Becomes a Disciple",
+  "type": "lesson",
+  "lessonId": "lesson-12"
+ },
+ {
+  "week": 13,
+  "date": "March 31",
+  "title": "Jesus' Resurrection",
+  "type": "lesson",
+  "lessonId": "lesson-13",
+  "note": "Easter — workbook lesson"
+ },
+ {
+  "week": 14,
+  "date": "April 7",
+  "title": "Special Days, Sabbaths, and Feasts",
+  "type": "lesson",
+  "lessonId": "lesson-14"
+ },
+ {
+  "week": 15,
+  "date": "April 14",
+  "title": "A Lusting for Flesh",
+  "type": "lesson",
+  "lessonId": "lesson-15"
+ },
+ {
+  "week": 16,
+  "date": "April 21",
+  "title": "Missionary: Samuel Kaboo Morris",
+  "type": "lesson",
+  "lessonId": "lesson-16"
+ },
+ {
+  "week": 17,
+  "date": "April 28",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 18,
+  "date": "May 5",
+  "title": "Korah's Sin of Rebellion",
+  "type": "lesson",
+  "lessonId": "lesson-18"
+ },
+ {
+  "week": 19,
+  "date": "May 12",
+  "title": "Achan's Sin",
+  "type": "lesson",
+  "lessonId": "lesson-19"
+ },
+ {
+  "week": 20,
+  "date": "May 19",
+  "title": "Missionary: Elinor Young",
+  "type": "lesson",
+  "lessonId": "lesson-20"
+ },
+ {
+  "week": 21,
+  "date": "May 26",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 22,
+  "date": "June 2",
+  "title": "Commander in Chief",
+  "type": "lesson",
+  "lessonId": "lesson-22"
+ },
+ {
+  "week": 23,
+  "date": "June 9",
+  "title": "A Good Soldier",
+  "type": "lesson",
+  "lessonId": "lesson-23"
+ },
+ {
+  "week": 24,
+  "date": "June 16",
+  "title": "The Uniform",
+  "type": "lesson",
+  "lessonId": "lesson-24"
+ },
+ {
+  "week": 25,
+  "date": "June 23",
+  "title": "Missionary: Jim Elliot",
+  "type": "lesson",
+  "lessonId": "lesson-25"
+ },
+ {
+  "week": 26,
+  "date": "June 30",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 27,
+  "date": "July 7",
+  "title": "Joshua's Farewell Message",
+  "type": "lesson",
+  "lessonId": "lesson-27"
+ },
+ {
+  "week": 28,
+  "date": "July 14",
+  "title": "The Israelites Make a Choice",
+  "type": "lesson",
+  "lessonId": "lesson-28"
+ },
+ {
+  "week": 29,
+  "date": "July 21",
+  "title": "Missionary: Pandita Ramabai",
+  "type": "lesson",
+  "lessonId": "lesson-29"
+ },
+ {
+  "week": 30,
+  "date": "July 28",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 31,
+  "date": "August 4",
+  "title": "Conduct of Christians in Society",
+  "type": "lesson",
+  "lessonId": "lesson-31"
+ },
+ {
+  "week": 32,
+  "date": "August 11",
+  "title": "Paul Teaches Prayer Habits",
+  "type": "lesson",
+  "lessonId": "lesson-32"
+ },
+ {
+  "week": 33,
+  "date": "August 18",
+  "title": "Missionary: Francis Asbury",
+  "type": "lesson",
+  "lessonId": "lesson-33"
+ },
+ {
+  "week": 34,
+  "date": "August 25",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 35,
+  "date": "September 1",
+  "title": "A Pharisee and a Repentant Woman",
+  "type": "lesson",
+  "lessonId": "lesson-35"
+ },
+ {
+  "week": 36,
+  "date": "September 8",
+  "title": "The Decisions of Two Rich Men",
+  "type": "lesson",
+  "lessonId": "lesson-36"
+ },
+ {
+  "week": 37,
+  "date": "September 15",
+  "title": "The Family at Bethany",
+  "type": "lesson",
+  "lessonId": "lesson-37"
+ },
+ {
+  "week": 38,
+  "date": "September 22",
+  "title": "Missionary: George Muller",
+  "type": "lesson",
+  "lessonId": "lesson-38"
+ },
+ {
+  "week": 39,
+  "date": "September 29",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 40,
+  "date": "October 6",
+  "title": "Barnabas, the Son of Consolation",
+  "type": "lesson",
+  "lessonId": "lesson-40"
+ },
+ {
+  "week": 41,
+  "date": "October 13",
+  "title": "Paul, a Prisoner for Christ",
+  "type": "lesson",
+  "lessonId": "lesson-41"
+ },
+ {
+  "week": 42,
+  "date": "October 20",
+  "title": "Timothy, a Dependable Follower",
+  "type": "lesson",
+  "lessonId": "lesson-42"
+ },
+ {
+  "week": 43,
+  "date": "October 27",
+  "title": "Activity Day",
+  "type": "programme"
+ },
+ {
+  "week": 44,
+  "date": "November 3",
+  "title": "Lydia, Who Opened Heart and Home",
+  "type": "lesson",
+  "lessonId": "lesson-44"
+ },
+ {
+  "week": 45,
+  "date": "November 10",
+  "title": "Luke, Physician and Historian",
+  "type": "lesson",
+  "lessonId": "lesson-45"
+ },
+ {
+  "week": 46,
+  "date": "November 17",
+  "title": "Being Thankful",
+  "type": "lesson",
+  "lessonId": "lesson-46"
+ },
+ {
+  "week": 47,
+  "date": "November 24",
+  "title": "Exam Preparation – I & II Timothy",
+  "type": "review",
+  "note": "Revise with the mock tests on this website"
+ },
+ {
+  "week": 48,
+  "date": "December 1",
+  "title": "Exam Preparation – I & II Timothy",
+  "type": "review",
+  "note": "Revise with the mock tests on this website"
+ },
+ {
+  "week": 49,
+  "date": "December 8",
+  "title": "Exam Day",
+  "type": "review"
+ },
+ {
+  "week": 50,
+  "date": "December 15",
+  "title": "Christ—The King—Is Born",
+  "type": "lesson",
+  "lessonId": "lesson-50",
+  "note": "Christmas — workbook lesson"
+ },
+ {
+  "week": 51,
+  "date": "December 22",
+  "title": "Christmas Activities",
+  "type": "programme"
+ },
+ {
+  "week": 52,
+  "date": "December 29",
+  "title": "New Year Activities",
+  "type": "programme"
+ }
+]
