@@ -47,15 +47,15 @@ export default function LessonPage() {
 
       <motion.header initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
         className="relative overflow-hidden rounded-3xl shadow-lift">
-        <LessonArt kind={lesson.kind} seed={lesson.number} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="relative bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-navy-950/30 p-6 pt-24 text-ivory sm:p-10 sm:pt-32">
+        <LessonArt kind={lesson.kind} seed={lesson.number} className="absolute inset-0 h-full w-full object-cover opacity-70 sm:opacity-100" />
+        <div className="relative bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/40 p-5 pt-16 text-ivory sm:p-10 sm:pt-32">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-gold-300">
             <span>Lesson {lesson.number}</span>
             {lesson.date && <><span>·</span><span>{lesson.date}</span></>}
             {lesson.theme && <><span>·</span><span>{lesson.theme}</span></>}
           </div>
-          <h1 className="mt-2 text-4xl font-bold sm:text-6xl">{lesson.title}</h1>
-          <p className="mt-3 max-w-2xl text-ivory/75">{lesson.summary}</p>
+          <h1 className="mt-2 text-[2rem] font-bold leading-tight sm:text-6xl">{lesson.title}</h1>
+          <p className="mt-3 max-w-2xl text-[15px] text-ivory/75 sm:text-base">{lesson.summary}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {lesson.bibleReadings.map((r) => <span key={r} className="chip bg-ivory/10 text-ivory"><BookOpen className="h-3 w-3" /> {r}</span>)}
             {lesson.workbookPages.length > 0 && (
@@ -65,14 +65,18 @@ export default function LessonPage() {
         </div>
       </motion.header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
+      <Link to={`/lessons/${lesson.id}/test`} className="btn-gold mt-4 w-full lg:hidden">
+        <ClipboardCheck className="h-4 w-4" /> {p?.attempts ? `Retake mock test · best ${p.bestScore}/25` : 'Take the 25-mark mock test'}
+      </Link>
+
+      <div className="mt-6 grid gap-8 sm:mt-8 lg:grid-cols-[1fr_320px]">
         <div>
           {lesson.memoryVerse && (
             <motion.blockquote initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}
-              className="relative mb-8 overflow-hidden rounded-2xl border border-gold-300 bg-gradient-to-br from-gold-100 to-ivory p-6 sm:p-8">
+              className="relative mb-8 overflow-hidden rounded-2xl border border-gold-300 bg-gradient-to-br from-gold-100 to-ivory p-5 sm:p-8">
               <Quote className="absolute -right-2 -top-2 h-24 w-24 text-gold-300/40" />
               <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">{lesson.kind === 'missionary' ? 'Key quote' : 'Memory verse'}</div>
-              <p className="mt-2 font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl">“{lesson.memoryVerse.text}”</p>
+              <p className="relative mt-2 font-display text-[1.4rem] font-semibold leading-snug text-navy-900 sm:text-3xl">“{lesson.memoryVerse.text}”</p>
               <footer className="mt-3 text-sm font-semibold text-gold-700">— {lesson.memoryVerse.reference}</footer>
             </motion.blockquote>
           )}
@@ -81,7 +85,7 @@ export default function LessonPage() {
             {lesson.sections.map((s, k) => (
               <motion.section key={k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.15 + Math.min(k, 6) * 0.08 }} className="mb-6">
-                {s.heading && <h2 className="mb-3 text-3xl font-bold text-navy-900">{s.heading}</h2>}
+                {s.heading && <h2 className="mb-3 text-[1.6rem] font-bold leading-tight text-navy-900 sm:text-3xl">{s.heading}</h2>}
                 {s.paragraphs.map((para, j) => <p key={j}>{para}</p>)}
               </motion.section>
             ))}

@@ -13,7 +13,22 @@ export default function HistoryPage() {
       {cards.length === 0 ? (
         <EmptyState title="No scorecards yet"><Link to="/lessons" className="underline">Choose a lesson</Link> and take your first mock test.</EmptyState>
       ) : (
-        <div className="card overflow-x-auto">
+        <>
+        <ul className="space-y-3 sm:hidden">
+          {cards.map((c, i) => (
+            <motion.li key={c.attemptId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
+              <Link to={`/scorecard/${c.attemptId}`} className="card flex items-center gap-4 p-4 active:scale-[.99]">
+                <div className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl font-display text-2xl font-bold ${c.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{c.grade}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-semibold">L{c.lessonNumber}. {c.lessonTitle}</div>
+                  <div className="text-sm font-semibold tabular">{c.obtained}/{c.maxMarks} <span className="font-normal text-navy-700/60">· {c.percentage}% · #{c.attemptNumber}</span></div>
+                  <div className="text-xs text-navy-700/60">{formatDateTime(c.submittedAt)} · {formatDuration(c.timeTakenSeconds)}</div>
+                </div>
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+        <div className="card hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-ivory-200 text-left text-[11px] uppercase tracking-wider text-navy-700/70">
               <tr><th className="px-4 py-3">Lesson</th><th className="px-4 py-3">Attempt</th><th className="px-4 py-3">Marks</th><th className="px-4 py-3">Grade</th><th className="px-4 py-3">Result</th><th className="px-4 py-3">Time</th><th className="px-4 py-3">Date</th></tr>
@@ -33,6 +48,7 @@ export default function HistoryPage() {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

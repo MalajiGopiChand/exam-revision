@@ -43,6 +43,7 @@ export default function ExamPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [starting, setStarting] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const submittedRef = useRef(false);
 
   useEffect(() => {
@@ -159,12 +160,12 @@ export default function ExamPage() {
     const savedValid = savedDraft && savedDraft.startedAtMs + settings.durationMinutes * 60_000 > Date.now();
     return (
       <div className="min-h-screen bg-navy-950 text-ivory">
-        <div className="mx-auto max-w-3xl px-4 py-8">
-          <div className="flex items-center justify-between"><Brand light /><Link to={`/lessons/${lesson.id}`} className="text-sm text-ivory/70 hover:text-ivory">Back to lesson</Link></div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-10 rounded-3xl bg-ivory p-6 text-navy-900 shadow-lift sm:p-10">
+        <div className="mx-auto max-w-3xl px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] sm:py-8">
+          <div className="flex items-center justify-between gap-3"><Brand light /><Link to={`/lessons/${lesson.id}`} className="shrink-0 text-sm text-ivory/70 hover:text-ivory"><ArrowLeft className="inline h-4 w-4" /> Lesson</Link></div>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-6 rounded-3xl bg-ivory p-5 text-navy-900 shadow-lift sm:mt-10 sm:p-10">
             <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">Mock test · Lesson {lesson.number}</div>
-            <h1 className="mt-1 text-4xl font-bold sm:text-5xl">{lesson.title}</h1>
-            <p className="mt-2 text-sm text-navy-700/70">{student?.studentName} · Roll {student?.rollNumber}</p>
+            <h1 className="mt-1 text-[2rem] font-bold leading-tight sm:text-5xl">{lesson.title}</h1>
+            <p className="mt-2 text-sm text-navy-700/70">{student?.studentName} · Student ID {student?.rollNumber}</p>
 
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               {[['25', 'Questions'], ['25', 'Total marks'], [String(settings.passMarks), 'Pass marks']].map(([v, l]) => (
@@ -197,14 +198,40 @@ export default function ExamPage() {
   }
 
   /* ---------------- Exam ---------------- */
+  const palette = (
+    <>
+          {(Object.keys(CATEGORY_BLUEPRINT) as QuestionCategory[]).map((cat) => (
+            <div key={cat} className="mt-4">
+              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">{CATEGORY_LABELS[cat]}</div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {questions.map((qq, i) => qq.category !== cat ? null : (
+                  <button key={qq.id} onClick={() => { go(i); setSheet(false); }}
+                    className={cn('relative h-9 rounded-lg text-xs font-bold tabular transition-all',
+                      i === draft.current && 'ring-2 ring-gold-500 ring-offset-1',
+                      isAnswered(draft.answers[qq.id]) ? 'bg-navy-900 text-ivory' : 'bg-ivory-200 text-navy-800 hover:bg-ivory-300')}>
+                    {i + 1}
+                    {draft.flagged.includes(qq.id) && <Flag className="absolute -right-1 -top-1 h-3.5 w-3.5 fill-amber-400 text-amber-500" />}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="mt-5 flex flex-wrap gap-3 text-[11px] text-navy-700/70">
+            <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-navy-900" /> Answered</span>
+            <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-ivory-200 ring-1 ring-navy-900/10" /> Not answered</span>
+            <span className="flex items-center gap-1"><Flag className="h-3 w-3 fill-amber-400 text-amber-500" /> For review</span>
+          </div>
+    </>
+  );
+
   const q = questions[draft.current];
   const flagged = draft.flagged.includes(q.id);
   const low = remaining < 120;
 
   return (
     <div className="min-h-screen bg-ivory">
-      <header className="sticky top-0 z-30 border-b border-navy-900/10 bg-navy-900 text-ivory">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+      <header className="sticky top-0 z-30 border-b border-navy-900/10 bg-navy-900 pt-[env(safe-area-inset-top)] text-ivory">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16">
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold">L{lesson.number}. {lesson.title}</div>
             <div className="flex items-center gap-1.5 text-[11px] text-ivory/60">
@@ -223,25 +250,27 @@ export default function ExamPage() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[1fr_300px]">
+      <div className="mx-auto grid max-w-6xl gap-6 px-3 py-4 pb-28 sm:px-4 sm:py-6 lg:grid-cols-[1fr_300px] lg:pb-6">
         <div>
           <AnimatePresence mode="wait">
             <motion.div key={q.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.22 }} className="card p-6 sm:p-8">
+              transition={{ duration: 0.22 }} className="card p-4 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="chip bg-gold-100 text-gold-700">{CATEGORY_LABELS[q.category]}</span>
                   <div className="mt-2 text-xs font-semibold text-navy-700/60">Question {draft.current + 1} of {questions.length} · 1 mark</div>
                 </div>
-                <button onClick={() => toggleFlag(q.id)} className={cn('btn-sm btn', flagged ? 'bg-amber-100 text-amber-800' : 'btn-ghost')}>
-                  {flagged ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />} {flagged ? 'Marked' : 'Mark for review'}
+                <button onClick={() => toggleFlag(q.id)} aria-pressed={flagged} className={cn('btn-sm btn shrink-0', flagged ? 'bg-amber-100 text-amber-800' : 'btn-ghost')}>
+                  {flagged ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                  <span className="sm:hidden">{flagged ? 'Marked' : 'Review'}</span>
+                  <span className="hidden sm:inline">{flagged ? 'Marked for review' : 'Mark for review'}</span>
                 </button>
               </div>
               <QuestionBody q={q} lesson={lesson} answers={draft.answers} onAnswer={(v) => setAnswer(q.id, v)} />
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-4 flex items-center justify-between gap-2">
+          <div className="mt-4 hidden items-center justify-between gap-2 lg:flex">
             <button className="btn-ghost" disabled={draft.current === 0} onClick={() => go(draft.current - 1)}><ArrowLeft className="h-4 w-4" /> Previous</button>
             {isAnswered(draft.answers[q.id]) && (
               <button className="text-xs font-medium text-navy-700/70 underline-offset-2 hover:underline" onClick={() => setAnswer(q.id, null)}>Clear answer</button>
@@ -254,35 +283,43 @@ export default function ExamPage() {
           </div>
         </div>
 
-        <aside className="card h-fit p-5 lg:sticky lg:top-24">
+        <aside className="card hidden h-fit p-5 lg:sticky lg:top-24 lg:block">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-bold">Questions</h3>
             <span className="text-xs font-semibold tabular text-navy-700/70">{answeredCount}/{questions.length} answered</span>
           </div>
-          {(Object.keys(CATEGORY_BLUEPRINT) as QuestionCategory[]).map((cat) => (
-            <div key={cat} className="mt-4">
-              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">{CATEGORY_LABELS[cat]}</div>
-              <div className="grid grid-cols-5 gap-1.5">
-                {questions.map((qq, i) => qq.category !== cat ? null : (
-                  <button key={qq.id} onClick={() => go(i)}
-                    className={cn('relative h-9 rounded-lg text-xs font-bold tabular transition-all',
-                      i === draft.current && 'ring-2 ring-gold-500 ring-offset-1',
-                      isAnswered(draft.answers[qq.id]) ? 'bg-navy-900 text-ivory' : 'bg-ivory-200 text-navy-800 hover:bg-ivory-300')}>
-                    {i + 1}
-                    {draft.flagged.includes(qq.id) && <Flag className="absolute -right-1 -top-1 h-3.5 w-3.5 fill-amber-400 text-amber-500" />}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className="mt-5 flex flex-wrap gap-3 text-[11px] text-navy-700/70">
-            <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-navy-900" /> Answered</span>
-            <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-ivory-200 ring-1 ring-navy-900/10" /> Not answered</span>
-            <span className="flex items-center gap-1"><Flag className="h-3 w-3 fill-amber-400 text-amber-500" /> For review</span>
-          </div>
+{palette}
           <button className="btn-gold mt-5 w-full" onClick={() => setConfirm(true)}><Send className="h-4 w-4" /> Submit examination</button>
         </aside>
       </div>
+
+      {/* Mobile exam controls */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy-900/10 bg-white/95 px-3 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_-12px_rgba(11,26,61,.25)] backdrop-blur lg:hidden">
+        <div className="flex items-center gap-2">
+          <button className="btn-ghost h-11 w-11 shrink-0 p-0" aria-label="Previous question" disabled={draft.current === 0} onClick={() => go(draft.current - 1)}><ArrowLeft className="h-5 w-5" /></button>
+          <button className="btn-ghost h-11 flex-1 px-2 text-xs" onClick={() => setSheet(true)}>
+            <span className="tabular">Q{draft.current + 1}/{questions.length}</span>
+            <span className="text-navy-700/60">·</span>
+            <span className="tabular">{answeredCount} done</span>
+            {draft.flagged.length > 0 && <span className="flex items-center gap-0.5 text-amber-700"><Flag className="h-3 w-3 fill-amber-400" />{draft.flagged.length}</span>}
+          </button>
+          {draft.current < questions.length - 1 ? (
+            <button className="btn-navy h-11 shrink-0 px-4" onClick={() => go(draft.current + 1)}>Next <ArrowRight className="h-4 w-4" /></button>
+          ) : (
+            <button className="btn-gold h-11 shrink-0 px-4" onClick={() => setConfirm(true)}><Send className="h-4 w-4" /> Submit</button>
+          )}
+        </div>
+      </div>
+
+      <Modal open={sheet} onClose={() => setSheet(false)}>
+        <div className="flex items-center justify-between">
+          <h3 className="text-2xl font-bold">Questions</h3>
+          <button onClick={() => setSheet(false)} aria-label="Close"><X className="h-5 w-5" /></button>
+        </div>
+        <p className="text-xs text-navy-700/70">{answeredCount}/{questions.length} answered · tap a number to jump</p>
+        {palette}
+        <button className="btn-gold mt-5 w-full" onClick={() => { setSheet(false); setConfirm(true); }}><Send className="h-4 w-4" /> Submit examination</button>
+      </Modal>
 
       <Modal open={confirm && !submitting} onClose={() => setConfirm(false)}>
         <div className="flex items-start justify-between"><h3 className="text-2xl font-bold">Submit examination?</h3><button onClick={() => setConfirm(false)} aria-label="Close"><X className="h-5 w-5" /></button></div>
@@ -294,7 +331,7 @@ export default function ExamPage() {
         {questions.length - answeredCount > 0 && (
           <p className="mt-3 flex items-center gap-2 text-sm text-amber-800"><AlertTriangle className="h-4 w-4" /> Unanswered questions get 0 marks.</p>
         )}
-        <div className="mt-6 flex justify-end gap-2">
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button className="btn-ghost" onClick={() => setConfirm(false)}>Keep working</button>
           <button className="btn-gold" onClick={() => { setConfirm(false); submit(); }}><CheckCircle2 className="h-4 w-4" /> Submit now</button>
         </div>
@@ -332,11 +369,11 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   if (q.category === 'mcq' || q.category === 'bible') {
     return (
       <>
-        <h2 className="mt-4 font-display text-2xl font-semibold leading-snug sm:text-3xl">{q.prompt}</h2>
+        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-snug sm:mt-4 sm:text-3xl">{q.prompt}</h2>
         <div className="mt-6 grid gap-3">
           {q.options.map((opt, i) => (
             <motion.button key={i} whileTap={{ scale: 0.98 }} onClick={() => onAnswer(i)}
-              className={cn('flex items-center gap-4 rounded-xl p-4 text-left ring-1 transition-colors',
+              className={cn('flex items-center gap-3 rounded-xl p-3.5 text-left ring-1 transition-colors sm:gap-4 sm:p-4',
                 value === i ? 'bg-navy-900 text-ivory ring-navy-900' : 'bg-white ring-navy-900/10 hover:bg-gold-100/60 hover:ring-gold-400')}>
               <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-bold', value === i ? 'bg-gold-400 text-navy-950' : 'bg-ivory-200')}>{String.fromCharCode(65 + i)}</span>
               <span className="font-medium">{opt}</span>
@@ -350,7 +387,7 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   if (q.category === 'tf') {
     return (
       <>
-        <h2 className="mt-4 font-display text-2xl font-semibold leading-snug sm:text-3xl">{q.prompt}</h2>
+        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-snug sm:mt-4 sm:text-3xl">{q.prompt}</h2>
         <div className="mt-6 grid grid-cols-2 gap-3">
           {[true, false].map((v) => (
             <motion.button key={String(v)} whileTap={{ scale: 0.97 }} onClick={() => onAnswer(v)}
@@ -368,7 +405,7 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
     const [before, after] = q.prompt.split('____');
     return (
       <>
-        <h2 className="mt-4 font-display text-2xl font-semibold leading-relaxed sm:text-3xl">
+        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-relaxed sm:mt-4 sm:text-3xl">
           {before}
           <span className="mx-1 inline-block min-w-[120px] border-b-2 border-gold-500 px-1 text-gold-700">{typeof value === 'string' && value ? value : ' '}</span>
           {after}
@@ -386,9 +423,9 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   return (
     <>
       <p className="mt-4 text-sm text-navy-700/70">Match the item on the left with the correct answer on the right.</p>
-      <div className="mt-3 rounded-2xl bg-navy-900 p-5 text-ivory">
+      <div className="mt-3 rounded-2xl bg-navy-900 p-4 text-ivory sm:p-5">
         <div className="text-[10px] font-semibold uppercase tracking-[.16em] text-gold-300">Match</div>
-        <h2 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{q.prompt}</h2>
+        <h2 className="mt-1 font-display text-[1.45rem] font-semibold leading-snug sm:text-3xl">{q.prompt}</h2>
       </div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {lesson.matchOptions.map((o) => {

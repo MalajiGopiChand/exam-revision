@@ -47,19 +47,19 @@ export default function StaffApp() {
   return (
     <div className="min-h-screen bg-ivory">
       <header className="no-print sticky top-0 z-30 border-b border-navy-900/10 bg-navy-900 text-ivory">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
-          <Brand light />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
+          <div className="hidden min-[420px]:block"><Brand light /></div>
           <nav className="flex items-center gap-1 text-sm">
-            <NavLink end to="/staff" className={({ isActive }) => cn('flex items-center gap-1.5 rounded-lg px-3 py-2', isActive ? 'bg-ivory/15' : 'hover:bg-ivory/10')}><Users className="h-4 w-4" /><span className="hidden sm:inline">Students</span></NavLink>
+            <NavLink end to="/staff" className={({ isActive }) => cn('flex items-center gap-1.5 rounded-lg px-3 py-2', isActive ? 'bg-ivory/15' : 'hover:bg-ivory/10')}><Users className="h-4 w-4" /><span>Students</span></NavLink>
             {role === 'admin' && (
-              <NavLink to="/staff/admin" className={({ isActive }) => cn('flex items-center gap-1.5 rounded-lg px-3 py-2', isActive ? 'bg-ivory/15' : 'hover:bg-ivory/10')}><Settings className="h-4 w-4" /><span className="hidden sm:inline">Administration</span></NavLink>
+              <NavLink to="/staff/admin" className={({ isActive }) => cn('flex items-center gap-1.5 rounded-lg px-3 py-2', isActive ? 'bg-ivory/15' : 'hover:bg-ivory/10')}><Settings className="h-4 w-4" /><span className="hidden sm:inline">Administration</span><span className="sm:hidden">Admin</span></NavLink>
             )}
             <span className="ml-2 hidden text-xs text-ivory/60 lg:inline">{user.email} · <b className="capitalize text-gold-300">{role}</b></span>
             <button className="ml-2 rounded-lg p-2 hover:bg-ivory/10" aria-label="Sign out" onClick={async () => { await signOutAll(); navigate('/staff/login'); }}><LogOut className="h-4 w-4" /></button>
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:py-8">
         <Routes>
           <Route index element={<StudentsList />} />
           <Route path="student/:uid" element={<StudentDetail />} />
@@ -133,9 +133,9 @@ function StudentsList() {
           <h1 className="text-4xl font-bold">Student records</h1>
           <p className="text-sm text-navy-700/70">{rows.length} practice profiles · {verifiedCount} verified · {catalog.lessons.length} lessons</p>
         </div>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex">
           <button className="btn-ghost btn-sm" onClick={() => downloadCsv('bethel-bible-academy-students.csv', [
-            ['Roll', 'Name', 'Class', 'Verified', 'Matched AMS', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active'],
+            ['Student ID', 'Name', 'Class', 'Verified', 'Matched AMS', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active'],
             ...shown.map((r) => [r.rollNumber, r.studentName, r.className, r.identityVerified ? 'Yes' : 'No', r.rosterMatched ? 'Yes' : 'No',
               r.stats?.attempts ?? 0, r.passedLessons?.length ?? 0, avgOf(r).toFixed(1), r.stats?.best ?? 0, tsText(r.lastActiveAt)]),
           ])}><FileSpreadsheet className="h-4 w-4" /> Export CSV</button>
@@ -146,7 +146,7 @@ function StudentsList() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-700/50" />
-          <input className="input pl-10" placeholder="Search by student name or roll number" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input pl-10" placeholder="Search by student name or Student ID" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <select className="input sm:w-56" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
           <option value="all">All profiles</option>
@@ -155,10 +155,34 @@ function StudentsList() {
         </select>
       </div>
 
-      <div className="card overflow-x-auto">
+      <ul className="space-y-3 md:hidden">
+        {shown.map((r) => (
+          <li key={r.uid} className="card p-4">
+            <div className="flex items-start justify-between gap-3">
+              <Link to={`/staff/student/${r.uid}`} className="min-w-0">
+                <div className="truncate font-semibold">{r.studentName}</div>
+                <div className="text-xs text-navy-700/70">ID {r.rollNumber} · {r.className}{(dupRolls.get(r.rollNumber) ?? 0) > 1 ? ` · ${dupRolls.get(r.rollNumber)} profiles` : ''}</div>
+              </Link>
+              <VerifyButton s={r} />
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-2 text-center text-xs">
+              <div className="rounded-lg bg-ivory-200 py-2"><b className="block text-base tabular">{r.stats?.attempts ?? 0}</b>Tests</div>
+              <div className="rounded-lg bg-ivory-200 py-2"><b className="block text-base tabular">{r.passedLessons?.length ?? 0}</b>Passed</div>
+              <div className="rounded-lg bg-ivory-200 py-2"><b className="block text-base tabular">{avgOf(r).toFixed(0)}%</b>Avg</div>
+              <div className="rounded-lg bg-ivory-200 py-2"><b className="block text-base tabular">{r.stats?.best ?? 0}</b>Best</div>
+            </div>
+            <div className="mt-2 flex items-center justify-between text-[11px] text-navy-700/60">
+              <span>{r.identityVerified ? '✓ Verified' : 'Practice profile'}</span><span>Active {tsText(r.lastActiveAt)}</span>
+            </div>
+          </li>
+        ))}
+        {!shown.length && <li className="card p-8 text-center text-sm text-navy-700/60">No students found.</li>}
+      </ul>
+
+      <div className="card hidden overflow-x-auto md:block">
         <table className="w-full min-w-[860px] text-sm">
           <thead className="bg-ivory-200 text-left text-[11px] uppercase tracking-wider text-navy-700/70">
-            <tr><th className="px-4 py-3">Roll</th><th className="px-4 py-3">Student</th><th className="px-4 py-3">Identity</th><th className="px-4 py-3">Attempts</th><th className="px-4 py-3">Passed</th><th className="px-4 py-3">Average</th><th className="px-4 py-3">Best</th><th className="px-4 py-3">Last active</th><th className="px-4 py-3" /></tr>
+            <tr><th className="px-4 py-3">Student ID</th><th className="px-4 py-3">Student</th><th className="px-4 py-3">Identity</th><th className="px-4 py-3">Attempts</th><th className="px-4 py-3">Passed</th><th className="px-4 py-3">Average</th><th className="px-4 py-3">Best</th><th className="px-4 py-3">Last active</th><th className="px-4 py-3" /></tr>
           </thead>
           <tbody className="divide-y divide-navy-900/5">
             {shown.map((r) => (
@@ -231,7 +255,7 @@ function StudentDetail() {
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card flex flex-col gap-6 p-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-4xl font-bold">{s.studentName}</h1>
-          <p className="text-sm text-navy-700/70">Roll {s.rollNumber} · {s.className} · Joined {tsText(s.createdAt)} · Last active {tsText(s.lastActiveAt)}</p>
+          <p className="text-sm text-navy-700/70">Student ID {s.rollNumber} · {s.className} · Joined {tsText(s.createdAt)} · Last active {tsText(s.lastActiveAt)}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {s.identityVerified ? <span className="chip bg-emerald-100 text-emerald-800"><ShieldCheck className="h-3 w-3" /> Verified{s.verifiedByName ? ` by ${s.verifiedByName}` : ''}</span>
               : <span className="chip bg-ivory-300 text-navy-700"><ShieldAlert className="h-3 w-3" /> Practice profile</span>}

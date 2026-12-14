@@ -25,7 +25,8 @@
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold; }
   .gold-text { @apply bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer; }
   .tabular { font-variant-numeric: tabular-nums; }
-  .prose-lesson p { @apply text-[17px] leading-8 text-navy-900/85 mb-5; }
+  .prose-lesson p { @apply text-base leading-7 text-navy-900/85 mb-4 sm:text-[17px] sm:leading-8 sm:mb-5; }
+  html { -webkit-tap-highlight-color: transparent; }
 }
 
 @media print {

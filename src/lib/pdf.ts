@@ -44,7 +44,7 @@ export async function downloadScorecardPdf(card: Scorecard, includeAnswers = tru
     headStyles: { fillColor: NAVY },
     columnStyles: { 0: { fontStyle: 'bold', cellWidth: 48 }, 2: { fontStyle: 'bold', cellWidth: 40 } },
     body: [
-      ['Student name', card.studentName, 'Roll number', card.rollNumber],
+      ['Student name', card.studentName, 'Student ID', card.rollNumber],
       ['Class', card.className, 'Attempt number', String(card.attemptNumber)],
       ['Maximum marks', String(card.maxMarks), 'Obtained marks', String(card.obtained)],
       ['Correct answers', String(card.correct), 'Incorrect answers', String(card.incorrect)],
@@ -100,7 +100,7 @@ export async function downloadClassReportPdf(rows: ReportRow[], title = 'Class R
   header(pdf, title);
   autoTable(pdf, {
     startY: 38,
-    head: [['Roll', 'Student name', 'Verified', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active']],
+    head: [['Student ID', 'Student name', 'Verified', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active']],
     body: rows.map((r) => [r.roll, r.name, r.verified ? 'Yes' : 'No', r.attempts, r.lessonsPassed, `${r.avg.toFixed(1)}%`, `${r.best}/25`, r.lastActive]),
     headStyles: { fillColor: NAVY },
     styles: { fontSize: 9 },

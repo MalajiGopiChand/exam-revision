@@ -36,13 +36,13 @@ export default function Dashboard() {
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.06 } } }}>
       <motion.section variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-        className="relative overflow-hidden rounded-3xl bg-navy-900 p-6 text-ivory shadow-lift sm:p-10">
+        className="relative overflow-hidden rounded-3xl bg-navy-900 p-5 text-ivory shadow-lift sm:p-10">
         <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-gold-500/20 blur-3xl" />
-        <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-300">Senior Sunday School</div>
-            <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Welcome, {first}</h1>
-            <p className="mt-2 text-ivory/70">Roll {student?.rollNumber} · {student?.className}</p>
+            <h1 className="mt-2 text-[2rem] font-bold leading-tight sm:text-5xl">Welcome, {first}</h1>
+            <p className="mt-2 text-ivory/70">Student ID {student?.rollNumber} · {student?.className}</p>
             <div className="mt-3">
               {student?.identityVerified ? (
                 <span className="chip bg-emerald-400/15 text-emerald-200"><ShieldCheck className="h-3.5 w-3.5" /> Verified by teacher</span>
@@ -51,30 +51,30 @@ export default function Dashboard() {
               )}
             </div>
             {next && (
-              <Link to={`/lessons/${next.id}`} className="btn-gold mt-6">
+              <Link to={`/lessons/${next.id}`} className="btn-gold mt-5 w-full text-left sm:w-auto">
                 {progress[next.id] ? 'Continue' : 'Start'} Lesson {next.number}: {next.title} <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>
-          <ProgressRing value={pct} size={150} stroke={12}
-            label={<div><div className="font-display text-4xl font-bold"><CountUp value={pct} />%</div><div className="text-[10px] uppercase tracking-[.16em] text-ivory/60">Lessons passed</div></div>} />
+          <div className="self-center sm:self-auto"><ProgressRing value={pct} size={150} stroke={12}
+            label={<div><div className="font-display text-4xl font-bold"><CountUp value={pct} />%</div><div className="text-[10px] uppercase tracking-[.16em] text-ivory/60">Lessons passed</div></div>} /></div>
         </div>
       </motion.section>
 
-      <motion.div variants={{ show: { transition: { staggerChildren: 0.06 } } }} className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <motion.div variants={{ show: { transition: { staggerChildren: 0.06 } } }} className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-5">
         <StatCard label="Completed lessons" value={<CountUp value={stats.completed} />} icon={<BookCheck className="h-5 w-5" />} />
         <StatCard label="Pending lessons" value={<CountUp value={stats.pending} />} icon={<Hourglass className="h-5 w-5" />} />
         <StatCard label="Mock test attempts" value={<CountUp value={stats.attempts} />} icon={<ClipboardList className="h-5 w-5" />} />
         <StatCard label="Highest marks" value={<><CountUp value={stats.highest} /><span className="text-lg text-navy-700/50">/25</span></>} icon={<Award className="h-5 w-5" />} />
-        <StatCard accent label="Average percentage" value={<CountUp value={stats.avg} decimals={1} suffix="%" />} icon={<Percent className="h-5 w-5" />} />
+        <StatCard accent className="col-span-2 lg:col-span-1" label="Average percentage" value={<CountUp value={stats.avg} decimals={1} suffix="%" />} icon={<Percent className="h-5 w-5" />} />
       </motion.div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <motion.section variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} className="card p-6">
+      <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <motion.section variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} className="card p-5 sm:p-6">
           <h2 className="text-2xl font-bold">Progress over time</h2>
           <p className="text-sm text-navy-700/70">Percentage in each mock test attempt</p>
           {chartData.length ? (
-            <div className="mt-4 h-64">
+            <div className="mt-4 h-52 sm:h-64">
               <ResponsiveContainer>
                 <AreaChart data={chartData} margin={{ left: -18, right: 8, top: 8 }}>
                   <defs>
@@ -97,7 +97,7 @@ export default function Dashboard() {
           )}
         </motion.section>
 
-        <motion.section variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} className="card p-6">
+        <motion.section variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }} className="card p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Recent scorecards</h2>
             <Link to="/history" className="text-sm font-semibold text-gold-700 hover:underline">View all</Link>
@@ -119,10 +119,10 @@ export default function Dashboard() {
         </motion.section>
       </div>
 
-      <section className="mt-10">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-3xl font-bold">Your lessons</h2>
-          <Link to="/lessons" className="flex items-center gap-1 text-sm font-semibold text-gold-700 hover:underline"><BookOpen className="h-4 w-4" /> All lessons & schedule</Link>
+      <section className="mt-8 sm:mt-10">
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <h2 className="text-[1.75rem] font-bold sm:text-3xl">Your lessons</h2>
+          <Link to="/lessons" className="flex shrink-0 items-center gap-1 text-sm font-semibold text-gold-700 hover:underline"><BookOpen className="h-4 w-4" /> View all</Link>
         </div>
         {lessons.length ? (
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.04 } } }}

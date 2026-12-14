@@ -42,7 +42,7 @@ function Confetti() {
 export function ScorecardView({ card, celebrate, onPdf, pdfBusy, staff = false }: { card: Scorecard; celebrate?: boolean; onPdf: () => void; pdfBusy: boolean; staff?: boolean }) {
   const next = nextLesson(card.lessonId);
   const rows: [string, string][] = [
-    ['Student name', card.studentName], ['Roll number', card.rollNumber], ['Lesson', `${card.lessonNumber}. ${card.lessonTitle}`],
+    ['Student name', card.studentName], ['Student ID', card.rollNumber], ['Lesson', `${card.lessonNumber}. ${card.lessonTitle}`],
     ['Attempt number', String(card.attemptNumber)], ['Maximum marks', String(card.maxMarks)], ['Obtained marks', String(card.obtained)],
     ['Correct answers', String(card.correct)], ['Incorrect answers', String(card.incorrect)], ['Unanswered questions', String(card.unanswered)],
     ['Percentage', `${card.percentage}%`], ['Grade', card.grade], ['Result', card.passed ? 'Pass' : 'Revision required'],
@@ -54,13 +54,13 @@ export function ScorecardView({ card, celebrate, onPdf, pdfBusy, staff = false }
       {celebrate && card.passed && <Confetti />}
       <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="print-card overflow-hidden rounded-3xl bg-white shadow-lift ring-1 ring-navy-900/5">
-        <div className="relative overflow-hidden bg-navy-900 px-6 py-8 text-ivory sm:px-10">
+        <div className="relative overflow-hidden bg-navy-900 px-5 py-7 text-ivory sm:px-10 sm:py-8">
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gold-500/25 blur-3xl" />
           <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
             <div className="text-center sm:text-left">
               <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-300">Individual scorecard</div>
-              <h1 className="mt-1 text-3xl font-bold sm:text-4xl">Lesson {card.lessonNumber}: {card.lessonTitle}</h1>
-              <p className="mt-1 text-sm text-ivory/70">{card.studentName} · Roll {card.rollNumber} · Attempt {card.attemptNumber}</p>
+              <h1 className="mt-1 text-[1.75rem] font-bold leading-tight sm:text-4xl">Lesson {card.lessonNumber}: {card.lessonTitle}</h1>
+              <p className="mt-1 text-sm text-ivory/70">{card.studentName} · ID {card.rollNumber} · Attempt {card.attemptNumber}</p>
               <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 14 }}
                 className={`mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${card.passed ? 'bg-gold-400 text-navy-950' : 'bg-ivory/15 text-ivory'}`}>
                 <Seal passed={card.passed} className="h-5 w-5" /> {card.passed ? 'PASSED' : 'REVISION REQUIRED'}
@@ -71,7 +71,7 @@ export function ScorecardView({ card, celebrate, onPdf, pdfBusy, staff = false }
           </div>
         </div>
 
-        <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-2">
+        <div className="grid gap-8 p-5 sm:p-10 md:grid-cols-2">
           <dl className="divide-y divide-navy-900/5 text-sm">
             {rows.map(([k, v], i) => (
               <motion.div key={k} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.03 }} className="flex justify-between gap-4 py-2">
@@ -102,13 +102,13 @@ export function ScorecardView({ card, celebrate, onPdf, pdfBusy, staff = false }
         </div>
       </motion.div>
 
-      <div className="no-print mt-6 flex flex-wrap justify-center gap-2">
+      <div className="no-print mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center">
         <button className="btn-navy" onClick={onPdf} disabled={pdfBusy}>{pdfBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Download PDF</button>
         <button className="btn-ghost" onClick={() => window.print()}><Printer className="h-4 w-4" /> Print Scorecard</button>
         {!staff && <>
           <Link className="btn-ghost" to={`/scorecard/${card.attemptId}/review`}><Eye className="h-4 w-4" /> View Answers</Link>
           <Link className="btn-ghost" to={`/lessons/${card.lessonId}/test`}><RotateCcw className="h-4 w-4" /> Retake Test</Link>
-          {next && <Link className="btn-gold" to={`/lessons/${next.id}`}>Next Lesson <ArrowRight className="h-4 w-4" /></Link>}
+          {next && <Link className="btn-gold col-span-2 sm:col-span-1" to={`/lessons/${next.id}`}>Next Lesson <ArrowRight className="h-4 w-4" /></Link>}
         </>}
       </div>
     </div>
