@@ -17,6 +17,6 @@ export default defineConfig({
     },
   },
   server: {
-    proxy: { '^/api/(exam|student)/': 'http://localhost:3000' },
+    proxy: { '^/api/academy/': 'http://localhost:3000' },
   },
 });

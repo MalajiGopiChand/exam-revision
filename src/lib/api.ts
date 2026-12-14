@@ -1,20 +1,24 @@
-import { auth } from './firebase';
-
 export class ApiError extends Error {
   constructor(message: string, public status: number) {
     super(message);
   }
 }
 
-export async function api<T>(path: string, body: unknown): Promise<T> {
-  const user = auth.currentUser;
-  if (!user) throw new ApiError('Your session has ended. Please start again.', 401);
-  const token = await user.getIdToken();
+const TOKEN_KEY = 'bba-student-session';
+export const sessionToken = {
+  get: (): string | null => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
+  set: (t: string) => { try { localStorage.setItem(TOKEN_KEY, t); } catch { /* private mode */ } },
+  clear: () => { try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ } },
+};
+
+/** Calls /api/academy/<action> with the student's signed session. */
+export async function api<T>(action: string, body: unknown = {}): Promise<T> {
+  const token = sessionToken.get();
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await fetch(`/api/academy/${action}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Student ${token}` } : {}) },
       body: JSON.stringify(body),
     });
   } catch {

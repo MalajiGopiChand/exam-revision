@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, writeBatch, type Timestamp,
+  collection, doc, getDoc, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, type Timestamp,
 } from 'firebase/firestore';
 import {
-  ArrowLeft, BadgeCheck, Download, FileSpreadsheet, Loader2, LogOut, Search, Settings, ShieldAlert, ShieldCheck, Trash2, Upload, Users,
+  ArrowLeft, BadgeCheck, Download, FileSpreadsheet, Loader2, LogOut, Search, Settings, ShieldAlert, ShieldCheck, Users,
 } from 'lucide-react';
 import { COL, db } from '../../lib/firebase';
 import { useSession } from '../../lib/session';
 import { useStaffRole, type StaffRole } from '../../lib/staff';
 import { catalog } from '../../lib/content';
-import { cn, formatDateTime, normaliseRoll } from '../../lib/format';
+import { cn, formatDateTime } from '../../lib/format';
 import { downloadClassReportPdf, downloadScorecardPdf, type ReportRow } from '../../lib/pdf';
 import { Brand, EmptyState, Spinner } from '../../components/Layout';
 import { AnswerReview } from '../../components/AnswerReview';
@@ -33,15 +33,16 @@ type StudentRow = {
   passedLessons?: string[];
 };
 
+const AMS_CLASSES = ['Beginner', 'Primary', 'Secondary'];
 const avgOf = (s: StudentRow) => (s.stats?.attempts ? (s.stats.totalPercentage ?? 0) / s.stats.attempts : 0);
 const tsText = (t?: Timestamp) => (t?.toDate ? formatDateTime(t.toDate().toISOString()) : '—');
 
 export default function StaffApp() {
-  const { user, ready, signOutAll } = useSession();
+  const { staffUser: user, ready, signOutAll } = useSession();
   const role = useStaffRole(user);
   const navigate = useNavigate();
   if (!ready || role === 'loading') return <Spinner label="Checking staff access…" />;
-  if (!user || user.isAnonymous || role === 'none') return <Navigate to="/staff/login" replace />;
+  if (!user || role === 'none') return <Navigate to="/staff/login" replace />;
 
   return (
     <div className="min-h-screen bg-ivory">
@@ -98,7 +99,7 @@ function downloadCsv(filename: string, rows: (string | number)[][]) {
 function StudentsList() {
   const { rows, error } = useStudents();
   const [q, setQ] = useState('');
-  const [filter, setFilter] = useState<'all' | 'unverified' | 'verified' | 'roster'>('all');
+  const [filter, setFilter] = useState<'all' | 'unverified' | 'verified'>('all');
 
   const dupRolls = useMemo(() => {
     const c = new Map<string, number>();
@@ -111,7 +112,6 @@ function StudentsList() {
     return (rows ?? []).filter((r) => {
       if (filter === 'verified' && !r.identityVerified) return false;
       if (filter === 'unverified' && r.identityVerified) return false;
-      if (filter === 'roster' && r.rosterMatched) return false;
       return !n || r.studentName.toLowerCase().includes(n) || r.rollNumber.toLowerCase().includes(n);
     });
   }, [rows, q, filter]);
@@ -135,8 +135,8 @@ function StudentsList() {
         </div>
         <div className="flex gap-2">
           <button className="btn-ghost btn-sm" onClick={() => downloadCsv('bethel-bible-academy-students.csv', [
-            ['Roll', 'Name', 'Class', 'Verified', 'Roster match', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active'],
-            ...shown.map((r) => [r.rollNumber, r.studentName, r.className, r.identityVerified ? 'Yes' : 'No', r.rosterMatched ? 'Yes' : r.rosterAvailable === false ? 'Not on roster' : 'No',
+            ['Roll', 'Name', 'Class', 'Verified', 'Matched AMS', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active'],
+            ...shown.map((r) => [r.rollNumber, r.studentName, r.className, r.identityVerified ? 'Yes' : 'No', r.rosterMatched ? 'Yes' : 'No',
               r.stats?.attempts ?? 0, r.passedLessons?.length ?? 0, avgOf(r).toFixed(1), r.stats?.best ?? 0, tsText(r.lastActiveAt)]),
           ])}><FileSpreadsheet className="h-4 w-4" /> Export CSV</button>
           <button className="btn-navy btn-sm" onClick={() => downloadClassReportPdf(reportRows, 'Class Report')}><Download className="h-4 w-4" /> Export PDF</button>
@@ -152,7 +152,6 @@ function StudentsList() {
           <option value="all">All profiles</option>
           <option value="unverified">Awaiting verification</option>
           <option value="verified">Verified</option>
-          <option value="roster">Not matching roster</option>
         </select>
       </div>
 
@@ -169,7 +168,7 @@ function StudentsList() {
                 <td className="px-4 py-3">
                   {r.identityVerified ? <span className="chip bg-emerald-100 text-emerald-800"><ShieldCheck className="h-3 w-3" /> Verified</span>
                     : <span className="chip bg-ivory-300 text-navy-700"><ShieldAlert className="h-3 w-3" /> Practice</span>}
-                  {r.rosterMatched && <span className="chip ml-1 bg-navy-100 text-navy-800">On roster</span>}
+                  <span className="chip ml-1 bg-navy-100 text-navy-800">{r.className}</span>
                 </td>
                 <td className="px-4 py-3 tabular">{r.stats?.attempts ?? 0}</td>
                 <td className="px-4 py-3 tabular">{r.passedLessons?.length ?? 0}/{catalog.lessons.length}</td>
@@ -188,7 +187,7 @@ function StudentsList() {
 }
 
 function VerifyButton({ s }: { s: StudentRow }) {
-  const { user } = useSession();
+  const { staffUser: user } = useSession();
   const [busy, setBusy] = useState(false);
   const toggle = async () => {
     setBusy(true);
@@ -236,9 +235,7 @@ function StudentDetail() {
           <div className="mt-3 flex flex-wrap gap-2">
             {s.identityVerified ? <span className="chip bg-emerald-100 text-emerald-800"><ShieldCheck className="h-3 w-3" /> Verified{s.verifiedByName ? ` by ${s.verifiedByName}` : ''}</span>
               : <span className="chip bg-ivory-300 text-navy-700"><ShieldAlert className="h-3 w-3" /> Practice profile</span>}
-            <span className={cn('chip', s.rosterMatched ? 'bg-navy-100 text-navy-800' : 'bg-amber-100 text-amber-800')}>
-              {s.rosterMatched ? 'Matches roster' : s.rosterAvailable === false ? 'Roll number not on roster' : 'Name does not match roster'}
-            </span>
+            <span className="chip bg-navy-100 text-navy-800">Matched AMS record · {s.className}</span>
           </div>
           <div className="mt-4 flex max-w-md gap-2">
             <input className="input py-2 text-sm" placeholder="Verification note (optional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
@@ -299,38 +296,27 @@ function AttemptView() {
 function AdminPanel({ role }: { role: StaffRole }) {
   const [duration, setDuration] = useState(DEFAULT_DURATION_MINUTES);
   const [pass, setPass] = useState(DEFAULT_PASS_MARKS);
+  const [classes, setClasses] = useState<string[]>(['Secondary']);
   const [saved, setSaved] = useState('');
-  const [roster, setRoster] = useState<{ roll: string; studentName: string; className: string }[]>([]);
-  const [csv, setCsv] = useState('');
-  const [importMsg, setImportMsg] = useState('');
 
   useEffect(() => {
     getDoc(doc(db, COL.settings, 'exam')).then((d) => {
-      if (d.exists()) { setDuration(Number(d.get('durationMinutes')) || DEFAULT_DURATION_MINUTES); setPass(Number(d.get('passMarks')) || DEFAULT_PASS_MARKS); }
+      if (!d.exists()) return;
+      setDuration(Number(d.get('durationMinutes')) || DEFAULT_DURATION_MINUTES);
+      setPass(Number(d.get('passMarks')) || DEFAULT_PASS_MARKS);
+      const c = d.get('allowedClasses');
+      if (Array.isArray(c) && c.length) setClasses(c.map(String));
     });
   }, []);
-  const loadRoster = () => getDocs(query(collection(db, COL.roster), orderBy('studentName'))).then((s) =>
-    setRoster(s.docs.map((d) => ({ roll: d.id, studentName: d.get('studentName'), className: d.get('className') ?? 'Seniors' }))));
-  useEffect(() => { loadRoster(); }, []);
+
+  const toggleClass = (c: string) => setClasses((cur) => (cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c]));
 
   const saveSettings = async () => {
+    if (!classes.length) return setSaved('Choose at least one class.');
     const d = Math.min(180, Math.max(5, Math.round(duration)));
     const p = Math.min(25, Math.max(1, Math.round(pass)));
-    await setDoc(doc(db, COL.settings, 'exam'), { durationMinutes: d, passMarks: p, updatedAt: serverTimestamp() });
-    setDuration(d); setPass(p); setSaved('Saved. New attempts use these settings.');
-  };
-
-  const importRoster = async () => {
-    const lines = csv.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    const entries = lines.map((l) => l.split(/[,\t]/).map((c) => c.trim().replace(/^"|"$/g, ''))).filter((c) => c.length >= 2 && c[0] && !/^roll/i.test(c[0]));
-    if (!entries.length) return setImportMsg('No rows found. Use: roll number, full name, class (optional) — one student per line.');
-    for (let i = 0; i < entries.length; i += 400) {
-      const batch = writeBatch(db);
-      entries.slice(i, i + 400).forEach(([roll, name, cls]) =>
-        batch.set(doc(db, COL.roster, normaliseRoll(roll)), { studentName: name, className: cls || 'Seniors', updatedAt: serverTimestamp() }));
-      await batch.commit();
-    }
-    setImportMsg(`Imported ${entries.length} students.`); setCsv(''); loadRoster();
+    await setDoc(doc(db, COL.settings, 'exam'), { durationMinutes: d, passMarks: p, allowedClasses: classes, updatedAt: serverTimestamp() });
+    setDuration(d); setPass(p); setSaved('Saved. New sign-ins and attempts use these settings.');
   };
 
   return (
@@ -342,36 +328,27 @@ function AdminPanel({ role }: { role: StaffRole }) {
           <div><label className="label">Timer (minutes)</label><input type="number" className="input" min={5} max={180} value={duration} onChange={(e) => setDuration(Number(e.target.value))} /></div>
           <div><label className="label">Passing marks</label><input type="number" className="input" min={1} max={25} value={pass} onChange={(e) => setPass(Number(e.target.value))} /></div>
         </div>
-        <button className="btn-navy mt-5" onClick={saveSettings}>Save settings</button>
-        {saved && <p className="mt-3 text-sm text-emerald-700">{saved}</p>}
-        <div className="mt-8 rounded-xl bg-ivory-200 p-4 text-sm text-navy-800/80">
-          <b>Teacher access</b> uses the approved teachers from The Bethel AMS. Approve new teachers there; they can then sign in here with the same email and password. Signed in as <b>{role}</b>.
+        <label className="label mt-6">Classes allowed to use this website</label>
+        <div className="flex flex-wrap gap-2">
+          {AMS_CLASSES.map((c) => (
+            <button key={c} onClick={() => toggleClass(c)} className={cn('btn btn-sm', classes.includes(c) ? 'bg-navy-900 text-ivory' : 'btn-ghost')}>
+              {classes.includes(c) && <BadgeCheck className="h-3.5 w-3.5" />} {c}
+            </button>
+          ))}
         </div>
+        <button className="btn-navy mt-6" onClick={saveSettings}>Save settings</button>
+        {saved && <p className="mt-3 text-sm text-emerald-700">{saved}</p>}
       </section>
 
       <section className="card p-6">
-        <h2 className="text-3xl font-bold">Student roster</h2>
-        <p className="text-sm text-navy-700/70">Private — never shown to students. Used to flag profiles whose name and roll number match.</p>
-        <label className="label mt-5">Paste CSV (roll, full name, class)</label>
-        <textarea className="input h-32 font-mono text-xs" placeholder={'S-01, Grace Kumari, Seniors\nS-02, John Prasad, Seniors'} value={csv} onChange={(e) => setCsv(e.target.value)} />
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button className="btn-navy btn-sm" onClick={importRoster} disabled={!csv.trim()}><Upload className="h-4 w-4" /> Import</button>
-          <label className="btn-ghost btn-sm cursor-pointer"><FileSpreadsheet className="h-4 w-4" /> Load .csv file
-            <input type="file" accept=".csv,text/csv" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCsv(await f.text()); }} />
-          </label>
-          {importMsg && <span className="text-sm text-navy-700">{importMsg}</span>}
-        </div>
-        <div className="mt-5 max-h-80 overflow-y-auto rounded-xl ring-1 ring-navy-900/10">
-          <table className="w-full text-sm">
-            <tbody className="divide-y divide-navy-900/5">
-              {roster.map((r) => (
-                <tr key={r.roll}><td className="px-3 py-2 font-semibold tabular">{r.roll}</td><td className="px-3 py-2">{r.studentName}</td><td className="px-3 py-2 text-navy-700/60">{r.className}</td>
-                  <td className="px-3 py-2 text-right"><button aria-label={`Remove ${r.studentName}`} className="rounded p-1 text-red-600 hover:bg-red-50" onClick={async () => { await deleteDoc(doc(db, COL.roster, r.roll)); loadRoster(); }}><Trash2 className="h-4 w-4" /></button></td></tr>
-              ))}
-              {!roster.length && <tr><td className="px-3 py-6 text-center text-navy-700/60">No roster yet.</td></tr>}
-            </tbody>
-          </table>
-        </div>
+        <h2 className="text-3xl font-bold">How students sign in</h2>
+        <ul className="mt-4 space-y-3 text-sm text-navy-800/85">
+          <li>• Students type their <b>name</b> and <b>Student ID</b> exactly as registered in The Bethel AMS.</li>
+          <li>• The server checks the AMS <code>students</code> register. Only students whose class is <b>{classes.join(' / ')}</b> can enter.</li>
+          <li>• Students do not sign in to Firebase, so they can never read AMS data. Add or correct students in The Bethel AMS.</li>
+          <li>• Every sign-in opens a new private practice profile. Use <b>Verify</b> on the Students page to confirm results you have checked.</li>
+          <li>• Teachers approved in The Bethel AMS can use the teacher dashboard with the same email and password. Signed in as <b className="capitalize">{role}</b>.</li>
+        </ul>
       </section>
     </div>
   );

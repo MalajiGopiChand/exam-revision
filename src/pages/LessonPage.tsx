@@ -12,8 +12,8 @@ import { VerseActivity } from '../components/VerseActivity';
 
 export default function LessonPage() {
   const { lessonId = '' } = useParams();
-  const { user } = useSession();
-  const { progress } = useLessonProgress(user?.uid);
+  const { student, refresh } = useSession();
+  const { progress } = useLessonProgress();
   const [lesson, setLesson] = useState<PublicLesson | null | undefined>(undefined);
   const { scrollYProgress } = useScroll();
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -25,8 +25,9 @@ export default function LessonPage() {
   }, [lessonId]);
 
   useEffect(() => {
-    if (user && lesson) markLessonRead(user.uid, lesson.id, false).catch(() => undefined);
-  }, [user, lesson]);
+    if (student && lesson) markLessonRead(lesson.id, false).catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [student?.sid, lesson]);
 
   if (lesson === undefined) return <Spinner label="Opening lesson…" />;
   if (!lesson) return <EmptyState title="Lesson not found"><Link className="underline" to="/lessons">Back to lessons</Link></EmptyState>;
@@ -97,8 +98,8 @@ export default function LessonPage() {
             </section>
           )}
 
-          {lesson.memoryVerse && user && (
-            <div className="mt-6"><VerseActivity uid={user.uid} lessonId={lesson.id} text={lesson.memoryVerse.text} reference={lesson.memoryVerse.reference} /></div>
+          {lesson.memoryVerse && student && (
+            <div className="mt-6"><VerseActivity lessonId={lesson.id} text={lesson.memoryVerse.text} reference={lesson.memoryVerse.reference} /></div>
           )}
         </div>
 
@@ -119,7 +120,7 @@ export default function LessonPage() {
                 </div>
               ) : null}
               <Link to={`/lessons/${lesson.id}/test`} className="btn-gold w-full"><ClipboardCheck className="h-4 w-4" /> {p?.attempts ? 'Retake mock test' : 'Start mock test'}</Link>
-              <button className="btn-ghost w-full" disabled={!!p?.readingCompleted} onClick={() => user && markLessonRead(user.uid, lesson.id, true)}>
+              <button className="btn-ghost w-full" disabled={!!p?.readingCompleted} onClick={() => markLessonRead(lesson.id, true).then(refresh).catch(() => undefined)}>
                 <BookMarked className="h-4 w-4" /> {p?.readingCompleted ? 'Marked as read' : 'Mark lesson as read'}
               </button>
             </div>

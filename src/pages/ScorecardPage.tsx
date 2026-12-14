@@ -3,7 +3,6 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Eye, Loader2, Printer, RotateCcw } from 'lucide-react';
 import { CATEGORY_LABELS, type Scorecard } from '../../shared/types';
-import { useSession } from '../lib/session';
 import { useScorecard } from '../lib/studentData';
 import { nextLesson } from '../lib/content';
 import { downloadScorecardPdf } from '../lib/pdf';
@@ -15,9 +14,8 @@ import { Seal } from '../components/Illustrations';
 export default function ScorecardPage() {
   const { attemptId } = useParams();
   const location = useLocation();
-  const { user } = useSession();
   const passed = (location.state as { card?: Scorecard; fresh?: boolean } | null) ?? {};
-  const { card: live, state } = useScorecard(user?.uid, attemptId);
+  const { card: live, state } = useScorecard(attemptId);
   const card = live ?? (passed.card?.attemptId === attemptId ? passed.card : null);
   const [pdfBusy, setPdfBusy] = useState(false);
 

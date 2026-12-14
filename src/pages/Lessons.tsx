@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarDays, LayoutGrid, Search } from 'lucide-react';
 import { catalog } from '../lib/content';
-import { useSession } from '../lib/session';
 import { useLessonProgress } from '../lib/studentData';
 import { LessonCard, statusOf } from '../components/Cards';
 import { EmptyState, PageTitle } from '../components/Layout';
@@ -12,8 +11,7 @@ import { cn, formatDate } from '../lib/format';
 type Filter = 'all' | 'new' | 'revise' | 'passed';
 
 export default function Lessons() {
-  const { user } = useSession();
-  const { progress } = useLessonProgress(user?.uid);
+  const { progress } = useLessonProgress();
   const [q, setQ] = useState('');
   const [theme, setTheme] = useState('');
   const [filter, setFilter] = useState<Filter>('all');

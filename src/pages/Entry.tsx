@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardCheck, Loader2, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
 import { useSession } from '../lib/session';
-import { describeStartError } from '../lib/authErrors';
 import { catalog } from '../lib/content';
 import { HeroBible } from '../components/Illustrations';
 import { Brand } from '../components/Layout';
@@ -11,7 +10,7 @@ import { Brand } from '../components/Layout';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Entry() {
-  const { student, user, ready, startLearning, switchStudent } = useSession();
+  const { student, ready, startLearning, switchStudent } = useSession();
   const navigate = useNavigate();
   const location = useLocation();
   const [name, setName] = useState('');
@@ -28,14 +27,13 @@ export default function Entry() {
       await startLearning(name, roll);
       navigate(from, { replace: true });
     } catch (err) {
-      console.error('[start-learning]', err);
-      setError(describeStartError(err));
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setBusy(false);
     }
   };
 
-  const returning = ready && user?.isAnonymous && student;
+  const returning = ready && student;
   const lessonCount = catalog.lessons.length;
 
   return (
@@ -86,7 +84,7 @@ export default function Entry() {
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-[.16em] text-gold-700">Welcome back</div>
                   <div className="mt-1 font-display text-3xl font-bold">{student.studentName}</div>
-                  <div className="text-sm text-navy-700/70">Roll number {student.rollNumber}</div>
+                  <div className="text-sm text-navy-700/70">Student ID {student.rollNumber}</div>
                   <button className="btn-gold mt-6 w-full py-3.5 text-base" onClick={() => navigate(from)}>
                     Continue Learning <ArrowRight className="h-4 w-4" />
                   </button>
@@ -99,8 +97,8 @@ export default function Entry() {
                   <label className="label" htmlFor="name">Student full name</label>
                   <input id="name" className="input" autoComplete="name" placeholder="e.g. Grace Kumari" value={name}
                     onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={80} />
-                  <label className="label mt-4" htmlFor="roll">Roll number</label>
-                  <input id="roll" className="input tabular" autoComplete="off" placeholder="e.g. S-12" value={roll}
+                  <label className="label mt-4" htmlFor="roll">Student ID</label>
+                  <input id="roll" className="input tabular" autoComplete="off" placeholder="Your Sunday School Student ID" value={roll}
                     onChange={(e) => setRoll(e.target.value)} required maxLength={20} />
                   {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
                   <button type="submit" className="btn-gold mt-6 w-full py-3.5 text-base" disabled={busy || !ready}>
@@ -137,7 +135,7 @@ export default function Entry() {
           ))}
         </motion.ul>
         <p className="flex items-center justify-center gap-1.5 pb-6 text-center text-[11px] text-ivory/40">
-          <CheckCircle2 className="h-3.5 w-3.5" /> Your progress is saved on this browser. Teachers can review and verify your results.
+          <CheckCircle2 className="h-3.5 w-3.5" /> For Secondary class students. Use your name and Student ID as registered in Sunday School.
         </p>
       </div>
     </div>

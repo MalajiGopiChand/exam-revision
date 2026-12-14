@@ -11,9 +11,9 @@ import { EmptyState, Spinner } from '../components/Layout';
 import { formatDate } from '../lib/format';
 
 export default function Dashboard() {
-  const { user, student } = useSession();
-  const { progress, loading } = useLessonProgress(user?.uid);
-  const { cards } = useScorecards(user?.uid);
+  const { student } = useSession();
+  const { progress, loading } = useLessonProgress();
+  const { cards } = useScorecards();
   const lessons = catalog.lessons;
 
   const stats = useMemo(() => {

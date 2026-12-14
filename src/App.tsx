@@ -17,10 +17,10 @@ const StaffApp = lazy(() => import('./pages/staff/StaffApp'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function RequireStudent({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
-  const { ready, user, student } = useSession();
+  const { ready, student } = useSession();
   const location = useLocation();
   if (!ready) return <Spinner />;
-  if (!user?.isAnonymous || !student) return <Navigate to="/" replace state={{ from: location.pathname }} />;
+  if (!student) return <Navigate to="/" replace state={{ from: location.pathname }} />;
   return bare ? <>{children}</> : <StudentLayout>{children}</StudentLayout>;
 }
 

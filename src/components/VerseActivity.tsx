@@ -4,7 +4,7 @@ import { RotateCcw, Sparkles } from 'lucide-react';
 import { saveActivityResult } from '../lib/studentData';
 
 /** Rebuild the memory verse by tapping the words in order. Result is saved to activityResults. */
-export function VerseActivity({ uid, lessonId, text, reference }: { uid: string; lessonId: string; text: string; reference: string }) {
+export function VerseActivity({ lessonId, text, reference }: { lessonId: string; text: string; reference: string }) {
   const words = useMemo(() => text.replace(/\s+/g, ' ').trim().split(' '), [text]);
   const shuffled = useMemo(() => {
     const a = words.map((w, i) => ({ w, i }));
@@ -26,7 +26,7 @@ export function VerseActivity({ uid, lessonId, text, reference }: { uid: string;
       const next = [...picked, idx];
       setPicked(next);
       if (next.length === words.length) {
-        saveActivityResult(uid, `${lessonId}-memory-verse`, { lessonId, type: 'memory-verse', mistakes, words: words.length }).catch(() => undefined);
+        saveActivityResult(lessonId, `${lessonId}-memory-verse`, { type: 'memory-verse', mistakes, words: words.length }).catch(() => undefined);
       }
     } else {
       setMistakes((m) => m + 1);

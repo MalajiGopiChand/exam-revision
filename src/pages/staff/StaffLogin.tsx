@@ -9,14 +9,14 @@ import { resolveStaffRole } from '../../lib/staff';
 import { Brand } from '../../components/Layout';
 
 export default function StaffLogin() {
-  const { user, isStaffUser } = useSession();
+  const { staffUser, student } = useSession();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
 
-  if (user && isStaffUser && !busy) return <Navigate to="/staff" replace />;
+  if (staffUser && !busy) return <Navigate to="/staff" replace />;
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -61,7 +61,7 @@ export default function StaffLogin() {
           {msg && <p className={`mt-3 rounded-lg px-3 py-2 text-sm ${msg.kind === 'error' ? 'bg-red-50 text-red-700' : 'bg-navy-100 text-navy-800'}`}>{msg.text}</p>}
           <button className="btn-navy mt-6 w-full" disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sign in'}</button>
           <button type="button" onClick={reset} className="mt-3 w-full text-center text-xs font-medium text-navy-700 hover:underline">Forgot password?</button>
-          {user?.isAnonymous && <p className="mt-4 text-center text-[11px] text-navy-700/60">Signing in will end the student practice session on this browser.</p>}
+          {student && <p className="mt-4 text-center text-[11px] text-navy-700/60">A student is also signed in on this browser; their session stays separate.</p>}
         </form>
       </motion.div>
     </div>

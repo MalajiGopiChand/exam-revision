@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Clock, Cloud, CloudOff, Flag, Loader2, Send, X } from 'lucide-react';
 import {
   CATEGORY_BLUEPRINT,
@@ -17,7 +16,6 @@ import {
 } from '../../shared/types';
 import { loadLesson } from '../lib/content';
 import { useSession } from '../lib/session';
-import { COL, db } from '../lib/firebase';
 import { api } from '../lib/api';
 import { cn, formatClock } from '../lib/format';
 import { EmptyState, Modal, Spinner } from '../components/Layout';
@@ -33,7 +31,7 @@ function isAnswered(v: SubmittedAnswer) {
 
 export default function ExamPage() {
   const { lessonId = '' } = useParams();
-  const { user, student } = useSession();
+  const { student, settings: liveSettings, refresh } = useSession();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState<PublicLesson | null | undefined>(undefined);
   const [settings, setSettings] = useState<Settings>({ durationMinutes: DEFAULT_DURATION_MINUTES, passMarks: DEFAULT_PASS_MARKS });
@@ -49,28 +47,21 @@ export default function ExamPage() {
 
   useEffect(() => {
     loadLesson(lessonId).then(setLesson);
-    getDoc(doc(db, COL.settings, 'exam'))
-      .then((s) => {
-        if (s.exists()) {
-          const d = s.data();
-          setSettings({
-            durationMinutes: Number(d.durationMinutes) || DEFAULT_DURATION_MINUTES,
-            passMarks: Number(d.passMarks) || DEFAULT_PASS_MARKS,
-          });
-        }
-      })
-      .catch(() => undefined);
   }, [lessonId]);
 
   useEffect(() => {
-    if (!user) return;
+    if (liveSettings) setSettings(liveSettings);
+  }, [liveSettings]);
+
+  useEffect(() => {
+    if (!student) return;
     try {
-      const raw = localStorage.getItem(draftKey(user.uid, lessonId));
+      const raw = localStorage.getItem(draftKey(student.sid, lessonId));
       if (raw) setSavedDraft(JSON.parse(raw));
     } catch {
       /* ignore corrupt draft */
     }
-  }, [user, lessonId]);
+  }, [student, lessonId]);
 
   const questions = lesson?.questions ?? [];
   const deadline = draft ? draft.startedAtMs + settings.durationMinutes * 60_000 : 0;
@@ -86,42 +77,32 @@ export default function ExamPage() {
   // Local autosave (instant) + Firestore autosave (debounced)
   const syncTimer = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => {
-    if (!draft || !user || submittedRef.current) return;
-    localStorage.setItem(draftKey(user.uid, lessonId), JSON.stringify(draft));
+    if (!draft || !student || submittedRef.current) return;
+    localStorage.setItem(draftKey(student.sid, lessonId), JSON.stringify(draft));
     setSyncState('saving');
     clearTimeout(syncTimer.current);
     syncTimer.current = setTimeout(() => {
-      updateDoc(doc(db, COL.students, user.uid, 'mockTests', draft.attemptId), {
-        answers: draft.answers,
-        flagged: draft.flagged,
-        updatedAt: serverTimestamp(),
-      })
+      api('exam-save', { attemptId: draft.attemptId, answers: draft.answers, flagged: draft.flagged })
         .then(() => setSyncState('saved'))
         .catch(() => setSyncState('offline'));
-    }, 1200);
-  }, [draft, user, lessonId]);
+    }, 1500);
+  }, [draft, student, lessonId]);
 
   const begin = async (resume: Draft | null) => {
-    if (!user || !lesson) return;
+    if (!student || !lesson) return;
     setStarting(true);
+    setSubmitError('');
     try {
       if (resume) {
         setDraft(resume);
       } else {
-        const ref = doc(db, COL.students, user.uid, 'mockTests', crypto.randomUUID().replace(/-/g, '').slice(0, 20));
-        await setDoc(ref, {
-          lessonId: lesson.id,
-          status: 'in_progress',
-          answers: {},
-          flagged: [],
-          startedAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-        setDraft({ attemptId: ref.id, startedAtMs: Date.now(), answers: {}, flagged: [], current: 0 });
+        const started = await api<{ attemptId: string; durationMinutes: number; passMarks: number }>('exam-start', { lessonId: lesson.id });
+        setSettings({ durationMinutes: started.durationMinutes, passMarks: started.passMarks });
+        setDraft({ attemptId: started.attemptId, startedAtMs: Date.now(), answers: {}, flagged: [], current: 0 });
       }
       setNow(Date.now());
-    } catch {
-      setSubmitError('Could not start the test. Check your internet connection and try again.');
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message : 'Could not start the test. Check your internet connection and try again.');
     } finally {
       setStarting(false);
     }
@@ -134,25 +115,26 @@ export default function ExamPage() {
     setDraft((d) => (d ? { ...d, flagged: d.flagged.includes(qid) ? d.flagged.filter((f) => f !== qid) : [...d.flagged, qid] } : d));
 
   const submit = useCallback(async () => {
-    if (!draft || !user || !lesson || submittedRef.current) return;
+    if (!draft || !student || !lesson || submittedRef.current) return;
     submittedRef.current = true;
     setSubmitting(true);
     setSubmitError('');
     try {
-      const card = await api<Scorecard>('/api/exam/submit', {
+      const card = await api<Scorecard>('exam-submit', {
         attemptId: draft.attemptId,
         lessonId: lesson.id,
         answers: draft.answers,
         clientElapsedSeconds: Math.round((Date.now() - draft.startedAtMs) / 1000),
       });
-      localStorage.removeItem(draftKey(user.uid, lesson.id));
+      localStorage.removeItem(draftKey(student.sid, lesson.id));
+      await refresh();
       navigate(`/scorecard/${card.attemptId}`, { replace: true, state: { card, fresh: true } });
     } catch (e) {
       submittedRef.current = false;
       setSubmitting(false);
       setSubmitError(e instanceof Error ? e.message : 'Submission failed. Your answers are saved — please try again.');
     }
-  }, [draft, user, lesson, navigate]);
+  }, [draft, student, lesson, navigate, refresh]);
 
   // Auto-submit when time runs out
   useEffect(() => {

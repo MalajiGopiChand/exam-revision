@@ -1,86 +1,40 @@
-    // =========================================================
-    // BETHEL BIBLE ACADEMY (exam-revision) — added for the exam website
-    // Students sign in anonymously; each UID only sees its own records.
-    // Scores and scorecards are written ONLY by the server (Admin SDK).
-    // =========================================================
-    function isAnonymousUser() {
-      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
-    }
-    function isAcademyStudent(uid) {
-      return isAnonymousUser() && request.auth.uid == uid;
-    }
-    function isAcademyStaff() {
-      return isAdmin() || isTeacher();
-    }
 
-    match /bibleAcademyStudents/{uid} {
-      allow read: if isAcademyStudent(uid) || isAcademyStaff();
-      allow create: if isAcademyStudent(uid) &&
-        request.resource.data.keys().hasOnly(['studentName', 'rollNumber', 'className', 'identityVerified', 'createdAt', 'lastActiveAt']) &&
-        request.resource.data.studentName is string &&
-        request.resource.data.studentName.size() >= 2 && request.resource.data.studentName.size() <= 80 &&
-        request.resource.data.rollNumber is string &&
-        request.resource.data.rollNumber.size() >= 1 && request.resource.data.rollNumber.size() <= 20 &&
-        request.resource.data.className == 'Seniors' &&
-        request.resource.data.identityVerified == false;
-      allow update: if
-        (isAcademyStudent(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastActiveAt'])) ||
-        (isAcademyStaff() && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['identityVerified', 'verifiedBy', 'verifiedByName', 'verifiedAt', 'verificationNote', 'studentName', 'rollNumber', 'className']));
+    // =========================================================
+    // 15. BETHEL BIBLE ACADEMY (exam-revision website) — NEW, append-only
+    // Students never sign in to Firebase: the website's server checks their
+    // name + Student ID against /students (classType Secondary) and does all
+    // student reads/writes with the Admin SDK. Clients here are staff only.
+    // =========================================================
+    match /bibleAcademyStudents/{sessionId} {
+      allow read: if isAdmin() || isTeacher();
+      allow update: if (isAdmin() || isTeacher()) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['identityVerified', 'verifiedBy', 'verifiedByName', 'verifiedAt', 'verificationNote']);
+      allow create: if false;
       allow delete: if isAdmin();
 
-      match /lessonProgress/{lessonId} {
-        allow read: if isAcademyStudent(uid) || isAcademyStaff();
-        allow create: if isAcademyStudent(uid) && request.resource.data.lessonId == lessonId &&
-          request.resource.data.keys().hasOnly(['lessonId', 'readingCompleted', 'readAt', 'lastOpenedAt']);
-        allow update: if isAcademyStudent(uid) &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lessonId', 'readingCompleted', 'readAt', 'lastOpenedAt']);
+      match /{subcollection}/{docId} {
+        allow read: if isAdmin() || isTeacher();
+        allow write: if false;
       }
-
-      match /mockTests/{attemptId} {
-        allow read: if isAcademyStudent(uid) || isAcademyStaff();
-        allow create: if isAcademyStudent(uid) &&
-          request.resource.data.keys().hasOnly(['lessonId', 'status', 'answers', 'flagged', 'startedAt', 'updatedAt']) &&
-          request.resource.data.status == 'in_progress' &&
-          request.resource.data.lessonId is string &&
-          request.resource.data.startedAt == request.time;
-        // Autosave while the attempt is open; once submitted it is locked.
-        allow update: if isAcademyStudent(uid) && resource.data.status == 'in_progress' &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answers', 'flagged', 'updatedAt']);
-      }
-
-      match /scorecards/{attemptId} {
-        allow read: if isAcademyStudent(uid) || isAcademyStaff();
-        allow write: if false; // server only
-      }
-
-      match /activityResults/{activityId} {
-        allow read: if isAcademyStudent(uid) || isAcademyStaff();
-        allow create, update: if isAcademyStudent(uid) && request.resource.data.activityId == activityId &&
-          request.resource.data.keys().size() <= 10;
-      }
-    }
-
-    // Private roster: never readable by students (checked server-side).
-    match /bibleAcademyRoster/{rollNumber} {
-      allow read: if isAcademyStaff();
-      allow write: if isAdmin();
     }
 
     match /bibleAcademySettings/{settingId} {
-      allow read: if request.auth != null;
+      allow read: if isAdmin() || isTeacher();
       allow write: if isAdmin();
     }
 
     match /bibleAcademyLessons/{lessonId} {
-      allow read: if request.auth != null;
+      allow read: if isAdmin() || isTeacher();
       allow write: if isAdmin();
     }
+
     match /bibleAcademyQuestionBanks/{lessonId}/questions/{questionId} {
-      allow read: if request.auth != null;
+      allow read: if isAdmin() || isTeacher();
       allow write: if isAdmin();
     }
-    // Answer keys are only ever read by the server (Admin SDK bypasses rules).
+
+    // Answer keys: server (Admin SDK) only.
     match /bibleAcademyPrivateAnswerKeys/{document=**} {
       allow read, write: if false;
     }

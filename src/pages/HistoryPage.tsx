@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useSession } from '../lib/session';
 import { useScorecards } from '../lib/studentData';
 import { EmptyState, PageTitle, Spinner } from '../components/Layout';
 import { formatDateTime, formatDuration } from '../lib/format';
 
 export default function HistoryPage() {
-  const { user } = useSession();
-  const { cards, loading } = useScorecards(user?.uid);
+  const { cards, loading } = useScorecards();
   if (loading) return <Spinner />;
   return (
     <div>

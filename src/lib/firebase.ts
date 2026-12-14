@@ -20,6 +20,5 @@ export const db = getFirestore(app);
 /** Collection names — all prefixed so the existing Bethel AMS data is never touched. */
 export const COL = {
   students: 'bibleAcademyStudents',
-  roster: 'bibleAcademyRoster',
   settings: 'bibleAcademySettings',
 } as const;

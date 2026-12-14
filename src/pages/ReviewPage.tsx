@@ -1,14 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
-import { useSession } from '../lib/session';
 import { useScorecard } from '../lib/studentData';
 import { AnswerReview } from '../components/AnswerReview';
 import { EmptyState, PageTitle, Spinner } from '../components/Layout';
 
 export default function ReviewPage() {
   const { attemptId } = useParams();
-  const { user } = useSession();
-  const { card, state } = useScorecard(user?.uid, attemptId);
+  const { card, state } = useScorecard(attemptId);
   if (state === 'loading') return <Spinner />;
   if (!card) return <EmptyState title="Answers not found" />;
   return (

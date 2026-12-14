@@ -2,11 +2,11 @@
 
 **THE BETHEL CHURCH – VIJAYAWADA · Senior Sunday School**
 
-This is the revision and mock-test website for the Senior Sunday School. Students enter only their **full name and roll number**. They don't need a password, PIN, email or OTP. They can then read every lesson, practise the memory verse and take a timed 25-mark mock test for each lesson. Answers are graded on the server, and the student gets a scorecard straight away.
+This is the revision and mock-test website for the Senior Sunday School. Only students in the **Secondary** class of The Bethel AMS can use it. Students enter only their **full name and Student ID**. They don't need a password, PIN, email or OTP. They can then read every lesson, practise the memory verse and take a timed 25-mark mock test for each lesson. Answers are graded on the server, and the student gets a scorecard straight away.
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Recharts
 - **Backend:** Vercel serverless functions (`/api`) using Firebase Admin
-- **Database / Auth:** Cloud Firestore and Firebase Anonymous Auth (project `the-bethel-ams`)
+- **Database / Auth:** Cloud Firestore (project `the-bethel-ams`). Students get signed server sessions; teachers use their AMS Firebase accounts
 - **Hosting:** Vercel
 
 ---
@@ -15,21 +15,21 @@ This is the revision and mock-test website for the Senior Sunday School. Student
 
 | Area | What's included |
 | --- | --- |
-| Student entry | Full name + roll number → **Start Learning & Mock Tests**. Anonymous Firebase auth runs in the background. The session persists on the student's own browser. **Switch Student** signs the previous session out on shared devices. |
+| Student entry | Full name + Student ID → **Start Learning & Mock Tests**. The server checks the AMS `students` register (`classType` must be Secondary) and returns a signed session that persists on the student's browser. **Switch Student** ends it on shared devices. |
 | Lessons | A reading page for every lesson: story, Bible readings, memory verse, key truths, workbook pages, a memory-verse activity and a scroll-progress bar. There is also a schedule view of all curriculum entries. |
 | Mock tests | 25 questions per lesson (10 MCQ · 5 fill-in · 5 match · 3 Bible reference · 2 true/false). It includes instructions, a configurable timer, a question palette, previous/next buttons, mark-for-review, autosave (device + Firestore), interactive matching, a submit confirmation and auto-submit at time-out. |
 | Grading | Done **server-side** in `api/exam/submit.ts`. Answer keys are never sent to the browser. Every attempt is saved separately and never overwritten. |
 | Scorecard | Shows name, roll, lesson, attempt number, maximum and obtained marks, correct/incorrect/unanswered counts, %, grade, pass/revision status, time taken, category-wise marks and date. Buttons: **Download PDF, Print, View Answers, Retake, Next Lesson**. |
 | Dashboard | Completed and pending lessons, attempts, highest marks, average %, a progress chart and scorecard history. |
 | Teachers | Search by name or roll number. Verify or unverify identities and add a note. Review every attempt with full answers. Export CSV or PDF class reports. Profiles that share a roll number are flagged. |
-| Admins | Set the exam timer and pass marks. Import or remove students on the private roster (CSV). |
+| Admins | Set the exam timer, pass marks and which AMS classes may sign in (default: Secondary). |
 
 ## Identity model (important)
 
-- Each student session is a separate **anonymous Firebase UID**. Names and roll numbers are **never** used as credentials. Typing someone else's name and roll number creates a *new* practice profile. It never opens the other student's records.
-- Profiles start as **practice profiles** (`identityVerified: false`). Only teachers can verify them.
-- The roster check (`/api/student/roster-check`) runs on the server. It stores only a `rosterMatched` true/false flag. The roster itself is never sent to students.
-- Without a password, a student can't recover their profile on another device. Their scorecards remain visible to teachers.
+- Students **do not sign in to Firebase**. This keeps the existing AMS rules untouched, because those rules let any Firebase-signed-in user read AMS data.
+- `POST /api/academy/login` looks up the Student ID in the AMS `students` collection. It checks that `classType` is an allowed class (Secondary) and that the typed name matches the registered `name`. Initials, letter case and word order are ignored.
+- On success the server creates a **new private practice profile** and returns an HMAC-signed session (60 days). All student reads and writes go through `/api/academy/*` with the Admin SDK.
+- A name and Student ID never reopen another session's records. Teachers see every profile and can **Verify** results.
 
 ---
 
@@ -37,15 +37,13 @@ This is the revision and mock-test website for the Senior Sunday School. Student
 
 ### 1. Firebase Console (project `the-bethel-ams`)
 
-1. **Authentication → Sign-in method → Anonymous → Enable.**
-2. **Deploy the merged Firestore rules in `firestore.rules`.** Firestore has one ruleset per project, so this file is the full Bethel AMS ruleset with two changes:
-   - Bible Academy collections are added.
-   - `isAuthenticated()` / `isOwner()` now exclude anonymous sign-ins. **Without this change, enabling Anonymous Auth would let any student read AMS chats, homeworks and students.**
+1. **No Anonymous sign-in is needed.** Leave it off.
+2. **Deploy `firestore.rules`.** It is your existing AMS ruleset with every original line unchanged, plus one new section (*15. BETHEL BIBLE ACADEMY*) added at the end. That section is also in `firebase/bible-academy.rules.snippet`, so you can paste it into the TheBethel repo's rules.
 
    ```bash
    npx firebase-tools deploy --only firestore:rules --project the-bethel-ams
    ```
-   > ⚠️ Copy this same `firestore.rules` into the **TheBethel** repo too. Otherwise a later rules deploy from that repo would remove the Bible Academy rules and the anonymous-user protection.
+   > ⚠️ If you deploy rules from the **TheBethel** repo later, include section 15 there too.
 
 3. **Project settings → Service accounts → Generate new private key.** Keep the JSON file private and never commit it.
 
@@ -64,7 +62,8 @@ This is the revision and mock-test website for the Senior Sunday School. Student
 
 | Name | Value |
 | --- | --- |
-| `FIREBASE_SERVICE_ACCOUNT_JSON` | The whole service-account JSON (server only, **no** `VITE_` prefix) |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | The whole service-account JSON (server only, **no** `VITE_` prefix). Required — sign-in and grading use it. |
+| `ACADEMY_SESSION_SECRET` | Optional. A long random string used to sign student sessions (otherwise derived from the service account). |
 
 The public Firebase web config is built in. You can override it with the `VITE_FIREBASE_*` variables listed in `.env.example`.
 
@@ -79,7 +78,7 @@ Teachers sign in at **`/staff/login`** with their existing **Bethel AMS** email 
 ```bash
 npm install
 npm run dev            # frontend at http://localhost:5173
-npx vercel dev         # (optional) frontend + /api together, needs FIREBASE_SERVICE_ACCOUNT_JSON in .env
+npx vercel dev         # frontend + /api together (student sign-in needs this), with FIREBASE_SERVICE_ACCOUNT_JSON in .env
 npm test               # grading + content-integrity tests
 npm run test:rules     # Firestore security-rules tests (starts the emulator; needs Java)
 npm run build          # validates content, type-checks, builds to dist/
@@ -128,16 +127,15 @@ Lessons are authored as JSON in `content/lessons/NN.json`. The year's curriculum
 ## Firestore structure
 
 ```
-bibleAcademyStudents/{uid}                       profile, stats, identityVerified, rosterMatched
-bibleAcademyStudents/{uid}/lessonProgress/{lessonId}
-bibleAcademyStudents/{uid}/mockTests/{attemptId}  in_progress → submitted (locked)
-bibleAcademyStudents/{uid}/scorecards/{attemptId} server-written only
-bibleAcademyStudents/{uid}/activityResults/{activityId}
-bibleAcademyRoster/{ROLL}                        private roster (staff only)
-bibleAcademySettings/exam                        durationMinutes, passMarks (admin)
+bibleAcademyStudents/{sessionId}                       profile (AMS name, Student ID, class), stats, identityVerified
+bibleAcademyStudents/{sessionId}/lessonProgress/{lessonId}
+bibleAcademyStudents/{sessionId}/mockTests/{attemptId}  in_progress → submitted (locked)
+bibleAcademyStudents/{sessionId}/scorecards/{attemptId} server-written only
+bibleAcademyStudents/{sessionId}/activityResults/{activityId}
+bibleAcademySettings/exam                              durationMinutes, passMarks, allowedClasses (admin)
 bibleAcademyLessons/{lessonId}                   optional mirror
 bibleAcademyQuestionBanks/{lessonId}/questions/{questionId}
 bibleAcademyPrivateAnswerKeys/{lessonId}/answers/{questionId}   no client access
 ```
 
-Existing Bethel AMS collections are untouched.
+Existing Bethel AMS collections are untouched. The server only *reads* `students` to check the Student ID and class.
