@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.local
+.vercel
+.DS_Store
+coverage
+# Firebase Admin credentials and exported student records must never be committed
+service-account*.json
+*-firebase-adminsdk-*.json
+exports/

@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { @apply bg-ivory text-navy-900 font-sans; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #cfa03c; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-[transform,background-color,box-shadow,color] duration-150 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-gold { @apply btn bg-gradient-to-b from-gold-400 to-gold-600 text-navy-950 shadow-gold hover:from-gold-300 hover:to-gold-500; }
+  .btn-navy { @apply btn bg-navy-900 text-ivory hover:bg-navy-800 shadow-card; }
+  .btn-ghost { @apply btn bg-white/70 text-navy-900 ring-1 ring-navy-900/10 hover:bg-white; }
+  .btn-sm { @apply px-3 py-2 text-xs rounded-lg; }
+  .card { @apply rounded-2xl bg-white shadow-card ring-1 ring-navy-900/5; }
+  .input { @apply w-full rounded-xl border-0 bg-white px-4 py-3 text-navy-900 ring-1 ring-navy-900/15 placeholder:text-navy-900/40 focus:ring-2 focus:ring-gold-500 outline-none transition-shadow; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[.14em] text-navy-700; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold; }
+  .gold-text { @apply bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .prose-lesson p { @apply text-[17px] leading-8 text-navy-900/85 mb-5; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-card { box-shadow: none !important; }
+}
