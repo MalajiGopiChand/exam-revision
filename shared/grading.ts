@@ -15,8 +15,10 @@ export function normaliseText(value: string): string {
   return value
     .toLowerCase()
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
+    // keep letters, combining marks (Telugu vowel signs) and digits from any script
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
     .replace(/\b(the|a|an)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -33,6 +35,14 @@ export function gradeFor(percentage: number): string {
 
 function isBlank(value: unknown): boolean {
   return value === null || value === undefined || (typeof value === 'string' && value.trim() === '');
+}
+
+function describeGivenTe(q: PublicQuestion, given: unknown, matchOptions: MatchOption[]): string | undefined {
+  if (isBlank(given)) return undefined;
+  if ((q.category === 'mcq' || q.category === 'bible') && typeof given === 'number') return q.te?.options?.[given];
+  if (q.category === 'tf') return given === true ? 'ఒప్పు' : given === false ? 'తప్పు' : undefined;
+  if (q.category === 'match') return matchOptions.find((o) => o.id === given)?.te;
+  return undefined;
 }
 
 function describeGiven(q: PublicQuestion, given: unknown, matchOptions: MatchOption[]): string | null {
@@ -97,10 +107,14 @@ export function gradeAttempt(
       questionId: q.id,
       category: q.category,
       prompt: q.prompt,
+      ...(q.te?.prompt ? { promptTe: q.te.prompt } : {}),
       given: describeGiven(q, given, matchOptions),
+      ...(describeGivenTe(q, given, matchOptions) ? { givenTe: describeGivenTe(q, given, matchOptions) } : {}),
       correctAnswer: k.display,
+      ...(k.displayTe ? { correctAnswerTe: k.displayTe } : {}),
       status,
       explanation: k.explanation,
+      ...(k.explanationTe ? { explanationTe: k.explanationTe } : {}),
       ...(k.reference ? { reference: k.reference } : {}),
       ...(k.page !== undefined ? { page: k.page } : {}),
     };

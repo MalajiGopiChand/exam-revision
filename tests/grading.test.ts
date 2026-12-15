@@ -65,3 +65,10 @@ describe('gradeAttempt', () => {
 describe('gradeFor', () => {
   it.each([[95, 'A+'], [85, 'A'], [72, 'B+'], [60, 'B'], [52, 'C'], [40, 'D']])('%i%% → %s', (p, g) => expect(gradeFor(p)).toBe(g));
 });
+
+describe('Telugu answers', () => {
+  it('keeps Telugu letters and vowel signs', () => {
+    expect(normaliseText('యెరూషలేము.')).toBe('యెరూషలేము');
+    expect(normaliseText(' దావీదు ')).toBe(normaliseText('దావీదు'));
+  });
+});

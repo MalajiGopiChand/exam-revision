@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { SessionProvider } from './lib/session';
+import { LangProvider } from './lib/i18n';
+import '@fontsource/noto-sans-telugu/telugu-400.css';
+import '@fontsource/noto-sans-telugu/telugu-600.css';
+import '@fontsource/noto-sans-telugu/telugu-700.css';
 import './styles/index.css';
 
 // After a new deployment, an open tab may request old code chunks that no longer exist.
@@ -20,9 +24,11 @@ window.addEventListener('load', () => setTimeout(() => sessionStorage.removeItem
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <SessionProvider>
-        <App />
-      </SessionProvider>
+      <LangProvider>
+        <SessionProvider>
+          <App />
+        </SessionProvider>
+      </LangProvider>
     </BrowserRouter>
   </React.StrictMode>,
 );

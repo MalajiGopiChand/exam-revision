@@ -3,12 +3,14 @@ import type { VercelRequest } from '@vercel/node';
 import { adminDb, handler, HttpError, newSessionId, signSession, verifyStudent, type StudentSession } from '../_lib/admin.js';
 import { getBankLesson } from '../_lib/bank.js';
 import { gradeAttempt } from '../../shared/grading.js';
-import { namesMatch, sameClass } from '../../shared/names.js';
-import { DEFAULT_DURATION_MINUTES, DEFAULT_PASS_MARKS, type PublicQuestion, type Scorecard, type SubmittedAnswers } from '../../shared/types.js';
+import { namesMatch } from '../../shared/names.js';
+import { BOOKS, bookForClass, DEFAULT_PASS_PERCENT, passMarksFor, type BookId } from '../../shared/books.js';
+import { type PublicQuestion, type Scorecard, type SubmittedAnswers } from '../../shared/types.js';
 
 const STUDENTS = 'bibleAcademyStudents';
 const AMS_STUDENTS = 'students'; // The Bethel AMS student register (read-only here)
-const DEFAULT_ALLOWED_CLASSES = ['Secondary'];
+const DEFAULT_ALLOWED_CLASSES = ['Secondary', 'Primary'];
+const DEFAULT_DURATIONS: Record<BookId, number> = { senior: 30, junior: 20 };
 
 type Body = Record<string, unknown>;
 const body = (req: VercelRequest): Body => (req.body && typeof req.body === 'object' ? (req.body as Body) : {});
@@ -17,9 +19,13 @@ const str = (v: unknown, max = 100) => (typeof v === 'string' ? v.trim().slice(0
 async function settings() {
   const s = await adminDb().collection('bibleAcademySettings').doc('exam').get();
   const allowed = s.get('allowedClasses');
+  const durations = (s.get('durations') ?? {}) as Partial<Record<BookId, number>>;
   return {
-    durationMinutes: Number(s.get('durationMinutes')) || DEFAULT_DURATION_MINUTES,
-    passMarks: Number(s.get('passMarks')) || DEFAULT_PASS_MARKS,
+    durations: {
+      senior: Number(durations.senior ?? s.get('durationMinutes')) || DEFAULT_DURATIONS.senior,
+      junior: Number(durations.junior) || DEFAULT_DURATIONS.junior,
+    } as Record<BookId, number>,
+    passPercent: Number(s.get('passPercent')) || DEFAULT_PASS_PERCENT,
     allowedClasses: Array.isArray(allowed) && allowed.length ? allowed.map(String) : DEFAULT_ALLOWED_CLASSES,
   };
 }
@@ -54,19 +60,22 @@ async function login(req: VercelRequest) {
   const found = await db.collection(AMS_STUDENTS).where('studentId', 'in', variants).limit(5).get();
   if (found.empty) throw new HttpError(404, 'This Student ID was not found. Please check it with your teacher.');
 
-  const inClass = found.docs.filter((d) => sameClass(d.get('classType'), cfg.allowedClasses));
+  const allowed = new Set(cfg.allowedClasses.map((c) => c.toLowerCase()));
+  const inClass = found.docs.filter((d) => allowed.has(String(d.get('classType') ?? '').trim().toLowerCase()) && bookForClass(d.get('classType')));
   if (!inClass.length) {
-    throw new HttpError(403, `This website is only for ${cfg.allowedClasses.join(' / ')} class students.`);
+    throw new HttpError(403, `This website is only for ${cfg.allowedClasses.join(' and ')} class students.`);
   }
   const match = inClass.find((d) => namesMatch(typedName, String(d.get('name') ?? '')));
   if (!match) throw new HttpError(403, 'Your name does not match the Student ID. Type your name as it is registered in Sunday School.');
 
   // A new private practice profile per sign-in: name + ID never reopens someone else's records.
   const sid = newSessionId();
+  const book = bookForClass(match.get('classType')) as BookId;
   const profile = {
     studentName: String(match.get('name') ?? typedName),
     rollNumber: String(match.get('studentId') ?? typedId),
     className: String(match.get('classType') ?? ''),
+    book,
     amsStudentDocId: match.id,
     rosterMatched: true,
     identityVerified: false,
@@ -76,36 +85,57 @@ async function login(req: VercelRequest) {
   await db.collection(STUDENTS).doc(sid).set(profile);
   return {
     token: signSession({ sid, studentId: profile.rollNumber }),
-    student: { sid, studentName: profile.studentName, rollNumber: profile.rollNumber, className: profile.className, identityVerified: false },
+    student: { sid, studentName: profile.studentName, rollNumber: profile.rollNumber, className: profile.className, book, identityVerified: false },
   };
+}
+
+/** The book of the signed-in student (older profiles without one fall back to their class). */
+async function studentBook(s: StudentSession): Promise<BookId> {
+  const p = await adminDb().collection(STUDENTS).doc(s.sid).get();
+  if (!p.exists) throw new HttpError(401, 'Your profile was removed. Please start again.');
+  const book = (p.get('book') as BookId | undefined) ?? bookForClass(p.get('className'));
+  if (!book || !BOOKS[book]) throw new HttpError(403, 'Your class does not have a workbook on this website.');
+  return book;
+}
+
+/** A lesson is only available to students of its own book. */
+async function lessonFor(s: StudentSession, lessonId: string) {
+  const lesson = getBankLesson(lessonId);
+  if (!lesson) throw new HttpError(404, 'This lesson does not exist.');
+  const book = await studentBook(s);
+  if (lesson.book !== book) throw new HttpError(403, 'This lesson belongs to another class workbook.');
+  return { lesson, book };
 }
 
 async function me(s: StudentSession) {
   const ref = adminDb().collection(STUDENTS).doc(s.sid);
-  const [profile, progress, cards, cfg] = await Promise.all([
+  const [profile, progress, cards, cfg, acts] = await Promise.all([
     ref.get(),
     ref.collection('lessonProgress').get(),
     ref.collection('scorecards').orderBy('submittedAt', 'desc').get(),
     settings(),
+    ref.collection('activityResults').get(),
   ]);
   if (!profile.exists) throw new HttpError(401, 'Your profile was removed. Please start again.');
   ref.update({ lastActiveAt: FieldValue.serverTimestamp() }).catch(() => undefined);
   const p = profile.data()!;
+  const book = (p.book as BookId | undefined) ?? bookForClass(p.className) ?? 'senior';
   return {
-    student: { sid: s.sid, studentName: p.studentName, rollNumber: p.rollNumber, className: p.className, identityVerified: p.identityVerified === true },
+    student: { sid: s.sid, studentName: p.studentName, rollNumber: p.rollNumber, className: p.className, book, identityVerified: p.identityVerified === true },
     progress: Object.fromEntries(progress.docs.map((d) => {
       const x = d.data();
       return [d.id, { lessonId: d.id, readingCompleted: x.readingCompleted === true, attempts: x.attempts, bestScore: x.bestScore, lastScore: x.lastScore, passed: x.passed === true, readAt: iso(x.readAt) }];
     })),
     scorecards: cards.docs.map((d) => d.data() as Scorecard),
-    settings: { durationMinutes: cfg.durationMinutes, passMarks: cfg.passMarks },
+    activities: Object.fromEntries(acts.docs.map((d) => [d.id, { completedAt: iso(d.get('completedAt')), score: d.get('score'), total: d.get('total') }])),
+    settings: { durationMinutes: cfg.durations[book], passPercent: cfg.passPercent },
   };
 }
 
 async function progress(req: VercelRequest, s: StudentSession) {
   const b = body(req);
   const lessonId = str(b.lessonId, 60);
-  if (!lessonId || !getBankLesson(lessonId)) throw new HttpError(400, 'Unknown lesson.');
+  await lessonFor(s, lessonId);
   await adminDb().collection(STUDENTS).doc(s.sid).collection('lessonProgress').doc(lessonId).set(
     { lessonId, lastOpenedAt: FieldValue.serverTimestamp(), ...(b.readingCompleted === true ? { readingCompleted: true, readAt: FieldValue.serverTimestamp() } : {}) },
     { merge: true },
@@ -117,9 +147,14 @@ async function activity(req: VercelRequest, s: StudentSession) {
   const b = body(req);
   const activityId = str(b.activityId, 80);
   const lessonId = str(b.lessonId, 60);
-  if (!/^[\w-]+$/.test(activityId) || !getBankLesson(lessonId)) throw new HttpError(400, 'Invalid activity.');
+  if (!/^[\w-]+$/.test(activityId)) throw new HttpError(400, 'Invalid activity.');
+  await lessonFor(s, lessonId);
+  const answers = Array.isArray(b.answers) ? b.answers.slice(0, 30).map((a) => str(a, 800)) : undefined;
   await adminDb().collection(STUDENTS).doc(s.sid).collection('activityResults').doc(activityId).set({
-    activityId, lessonId, type: str(b.type, 30), mistakes: Number(b.mistakes) || 0, words: Number(b.words) || 0,
+    activityId, lessonId, type: str(b.type, 30),
+    mistakes: Number(b.mistakes) || 0, words: Number(b.words) || 0,
+    score: Number(b.score) || 0, total: Number(b.total) || 0,
+    ...(answers ? { answers } : {}),
     completedAt: FieldValue.serverTimestamp(),
   });
   return { ok: true };
@@ -127,11 +162,11 @@ async function activity(req: VercelRequest, s: StudentSession) {
 
 async function examStart(req: VercelRequest, s: StudentSession) {
   const lessonId = str(body(req).lessonId, 60);
-  if (!getBankLesson(lessonId)) throw new HttpError(404, 'This lesson test does not exist.');
+  const { lesson, book } = await lessonFor(s, lessonId);
   const cfg = await settings();
   const ref = adminDb().collection(STUDENTS).doc(s.sid).collection('mockTests').doc();
   await ref.set({ lessonId, status: 'in_progress', answers: {}, flagged: [], startedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
-  return { attemptId: ref.id, startedAtMs: Date.now(), durationMinutes: cfg.durationMinutes, passMarks: cfg.passMarks };
+  return { attemptId: ref.id, startedAtMs: Date.now(), durationMinutes: cfg.durations[book], passMarks: passMarksFor(lesson.questions.length, cfg.passPercent) };
 }
 
 async function examSave(req: VercelRequest, s: StudentSession) {
@@ -142,8 +177,7 @@ async function examSave(req: VercelRequest, s: StudentSession) {
   const snap = await ref.get();
   if (!snap.exists) throw new HttpError(404, 'Attempt not found.');
   if (snap.get('status') !== 'in_progress') return { ok: true, locked: true };
-  const lesson = getBankLesson(String(snap.get('lessonId')));
-  if (!lesson) throw new HttpError(404, 'Lesson not found.');
+  const { lesson } = await lessonFor(s, String(snap.get('lessonId')));
   const ids = new Set(lesson.questions.map((q) => q.id));
   const flagged = Array.isArray(b.flagged) ? b.flagged.filter((f): f is string => typeof f === 'string' && ids.has(f)) : [];
   await ref.update({ answers: sanitise(lesson.questions, b.answers), flagged, updatedAt: FieldValue.serverTimestamp() });
@@ -154,11 +188,12 @@ async function examSubmit(req: VercelRequest, s: StudentSession) {
   const { attemptId, lessonId, answers, clientElapsedSeconds } = body(req);
   if (typeof attemptId !== 'string' || !/^[A-Za-z0-9]{8,40}$/.test(attemptId)) throw new HttpError(400, 'Invalid attempt.');
   if (typeof lessonId !== 'string') throw new HttpError(400, 'Invalid lesson.');
-  const lesson = getBankLesson(lessonId);
-  if (!lesson) throw new HttpError(404, 'This lesson test does not exist.');
+  const { lesson, book } = await lessonFor(s, lessonId);
 
   const db = adminDb();
   const cfg = await settings();
+  const passMarks = passMarksFor(lesson.questions.length, cfg.passPercent);
+  const durationMinutes = cfg.durations[book];
   const studentRef = db.collection(STUDENTS).doc(s.sid);
   const attemptRef = studentRef.collection('mockTests').doc(attemptId);
   const progRef = studentRef.collection('lessonProgress').doc(lessonId);
@@ -183,20 +218,20 @@ async function examSubmit(req: VercelRequest, s: StudentSession) {
 
     const profile = profileSnap.data()!;
     const clean = sanitise(lesson.questions, answers ?? attempt.answers);
-    const graded = gradeAttempt(lesson.questions, lesson.matchOptions, lesson.key, clean, cfg.passMarks);
+    const graded = gradeAttempt(lesson.questions, lesson.matchOptions, lesson.key, clean, passMarks);
     const startedAt = attempt.startedAt instanceof Timestamp ? attempt.startedAt.toMillis() : Date.now();
     const serverElapsed = Math.max(0, Math.round((Date.now() - startedAt) / 1000));
     const clientElapsed = typeof clientElapsedSeconds === 'number' && clientElapsedSeconds > 0 ? clientElapsedSeconds : serverElapsed;
-    const timeTakenSeconds = Math.min(serverElapsed, clientElapsed, cfg.durationMinutes * 60 + 60) || serverElapsed;
+    const timeTakenSeconds = Math.min(serverElapsed, clientElapsed, durationMinutes * 60 + 60) || serverElapsed;
     const submittedAt = new Date().toISOString();
     const attemptNumber = priorSnap.size + 1;
 
     const card: Scorecard = {
       ...graded,
       attemptId, attemptNumber, lessonId,
-      lessonNumber: lesson.number, lessonTitle: lesson.title,
+      lessonNumber: lesson.number, lessonTitle: lesson.title, ...(lesson.titleTe ? { lessonTitleTe: lesson.titleTe } : {}), book,
       studentName: String(profile.studentName ?? ''), rollNumber: String(profile.rollNumber ?? ''), className: String(profile.className ?? ''),
-      passMarks: cfg.passMarks, timeTakenSeconds, submittedAt, identityVerified: profile.identityVerified === true,
+      passMarks, timeTakenSeconds, submittedAt, identityVerified: profile.identityVerified === true,
     };
     const prev = progSnap.data() ?? {};
     const stats = (profile.stats ?? {}) as { attempts?: number; totalPercentage?: number; best?: number };

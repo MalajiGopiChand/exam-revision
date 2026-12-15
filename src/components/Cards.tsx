@@ -6,6 +6,7 @@ import type { LessonSummary } from '../../shared/types';
 import type { LessonProgress } from '../lib/studentData';
 import { LessonArt } from './Illustrations';
 import { cn } from '../lib/format';
+import { useI18n, useT } from '../lib/i18n';
 
 export function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
   const [shown, setShown] = useState(0);
@@ -36,32 +37,35 @@ export function statusOf(p?: LessonProgress): 'passed' | 'attempted' | 'read' | 
 }
 
 const STATUS = {
-  passed: { label: 'Passed', cls: 'bg-emerald-100 text-emerald-800' },
-  attempted: { label: 'Revise', cls: 'bg-amber-100 text-amber-800' },
-  read: { label: 'Read', cls: 'bg-navy-100 text-navy-800' },
-  new: { label: 'Not started', cls: 'bg-ivory-300 text-navy-700' },
+  passed: { cls: 'bg-emerald-100 text-emerald-800' },
+  attempted: { cls: 'bg-amber-100 text-amber-800' },
+  read: { cls: 'bg-navy-100 text-navy-800' },
+  new: { cls: 'bg-ivory-300 text-navy-700' },
 };
 
 export function LessonCard({ lesson, progress, index }: { lesson: LessonSummary; progress?: LessonProgress; index: number }) {
   const s = statusOf(progress);
+  const { tr } = useI18n();
+  const t = useT();
+  const label = { passed: t('passed'), attempted: t('revise'), read: t('read'), new: t('notStarted') }[s];
   return (
     <motion.div layout variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 26 }}>
       <Link to={`/lessons/${lesson.id}`} className="card group flex h-full flex-col overflow-hidden hover:shadow-lift">
         <div className="relative h-28 overflow-hidden">
           <LessonArt kind={lesson.kind} seed={index} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
-          <span className="absolute left-3 top-3 rounded-lg bg-ivory/95 px-2 py-1 text-[11px] font-bold tabular text-navy-900">Lesson {lesson.number}</span>
+          <span className="absolute left-3 top-3 rounded-lg bg-ivory/95 px-2 py-1 text-[11px] font-bold tabular text-navy-900">{t('lesson')} {lesson.number}</span>
           <span className={cn('chip absolute right-3 top-3', STATUS[s].cls)}>
-            {s === 'passed' ? <CheckCircle2 className="h-3 w-3" /> : <Circle className="h-3 w-3" />} {STATUS[s].label}
+            {s === 'passed' ? <CheckCircle2 className="h-3 w-3" /> : <Circle className="h-3 w-3" />} {label}
           </span>
         </div>
         <div className="flex flex-1 flex-col p-4">
           {lesson.theme && <div className="text-[10px] font-semibold uppercase tracking-[.16em] text-gold-700">{lesson.theme}</div>}
-          <h3 className="mt-1 text-xl font-bold leading-snug">{lesson.title}</h3>
-          <p className="mt-1.5 line-clamp-2 text-sm text-navy-800/70">{lesson.summary}</p>
+          <h3 className="mt-1 text-xl font-bold leading-snug">{tr(lesson.title, lesson.titleTe)}</h3>
+          <p className="mt-1.5 line-clamp-2 text-sm text-navy-800/70">{tr(lesson.summary, lesson.summaryTe)}</p>
           <div className="mt-auto flex items-center justify-between pt-4 text-xs text-navy-700/70">
-            <span className="flex items-center gap-1.5"><BookOpen className="h-3.5 w-3.5" /> {lesson.bibleReadings[0] ?? 'Lesson'}</span>
-            {progress?.bestScore !== undefined && <span className="font-semibold tabular text-navy-900">Best {progress.bestScore}/25</span>}
+            <span className="flex min-w-0 items-center gap-1.5 truncate"><BookOpen className="h-3.5 w-3.5 shrink-0" /> {lesson.bibleReadings[0] ?? `${lesson.questionCount} ${t('questions')}`}</span>
+            {progress?.bestScore !== undefined && <span className="shrink-0 font-semibold tabular text-navy-900">{t('best')} {progress.bestScore}/{lesson.questionCount}</span>}
           </div>
         </div>
       </Link>

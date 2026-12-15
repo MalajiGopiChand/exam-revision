@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardCheck, Loader2, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
 import { useSession } from '../lib/session';
-import { catalog } from '../lib/content';
+import { CATALOGS } from '../lib/content';
+import { LangToggle, useI18n } from '../lib/i18n';
 import { HeroBible } from '../components/Illustrations';
 import { Brand } from '../components/Layout';
 
@@ -34,7 +35,8 @@ export default function Entry() {
   };
 
   const returning = ready && student;
-  const lessonCount = catalog.lessons.length;
+  const lessonCount = CATALOGS.senior.lessons.length + CATALOGS.junior.lessons.length;
+  const { tr } = useI18n();
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-navy-950 text-ivory">
@@ -53,9 +55,9 @@ export default function Entry() {
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-4">
         <header className="flex h-16 items-center justify-between gap-3 pt-[env(safe-area-inset-top)] sm:h-20">
           <Brand light />
-          <Link to="/staff/login" className="shrink-0 whitespace-nowrap rounded-full border border-gold-400/30 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-gold-300 hover:bg-gold-400/10">
-            Teachers
-          </Link>
+          <div className="flex shrink-0 items-center gap-2"><LangToggle dark /><Link to="/staff/login" className="shrink-0 whitespace-nowrap rounded-full border border-gold-400/30 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-gold-300 hover:bg-gold-400/10">
+            {tr('Teachers', 'టీచర్లు')}
+          </Link></div>
         </header>
 
         <div className="grid flex-1 items-center gap-6 py-4 sm:gap-10 sm:py-8 lg:grid-cols-[1.05fr_1fr] lg:py-0">
@@ -70,7 +72,7 @@ export default function Entry() {
                 BIBLE ACADEMY
               </h1>
               <p className="mt-4 max-w-md text-base text-ivory/70 sm:mt-5 sm:text-lg">
-                Senior Sunday School – Exam Revision. Read every lesson, learn the memory verses and practise with mock tests.
+                {tr('Sunday School – Exam Revision 2026. Seniors (Secondary) and Juniors (Primary): read every lesson, do the workbook tasks and practise mock tests — in English or Telugu.', 'సండే స్కూల్ – పరీక్ష రివిజన్ 2026. సీనియర్స్ (సెకండరీ), జూనియర్స్ (ప్రైమరీ): పాఠాలు చదవండి, టాస్క్‌లు చేయండి, మాక్ టెస్ట్‌లు రాయండి — ఇంగ్లీష్ లేదా తెలుగులో.')}
               </p>
             </motion.div>
 
@@ -82,29 +84,29 @@ export default function Entry() {
             >
               {returning ? (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[.16em] text-gold-700">Welcome back</div>
+                  <div className="text-xs font-semibold uppercase tracking-[.16em] text-gold-700">{tr('Welcome back', 'మళ్ళీ స్వాగతం')}</div>
                   <div className="mt-1 font-display text-3xl font-bold">{student.studentName}</div>
-                  <div className="text-sm text-navy-700/70">Student ID {student.rollNumber}</div>
+                  <div className="text-sm text-navy-700/70">ID {student.rollNumber} · {student.book === 'junior' ? tr('Juniors workbook', 'జూనియర్స్ వర్క్‌బుక్') : tr('Seniors workbook', 'సీనియర్స్ వర్క్‌బుక్')}</div>
                   <button className="btn-gold mt-6 w-full py-3.5 text-base" onClick={() => navigate(from)}>
-                    Continue Learning <ArrowRight className="h-4 w-4" />
+                    {tr('Continue Learning', 'కొనసాగించండి')} <ArrowRight className="h-4 w-4" />
                   </button>
                   <button className="mt-3 w-full text-center text-sm font-medium text-navy-700 underline-offset-4 hover:underline" onClick={() => switchStudent()}>
-                    Not you? Switch student
+                    {tr('Not you? Switch student', 'మీరు కాదా? విద్యార్థిని మార్చండి')}
                   </button>
                 </div>
               ) : (
                 <form onSubmit={onSubmit} noValidate>
-                  <label className="label" htmlFor="name">Student full name</label>
+                  <label className="label" htmlFor="name">{tr('Student full name', 'విద్యార్థి పూర్తి పేరు')}</label>
                   <input id="name" className="input" autoComplete="name" autoCapitalize="words" placeholder="e.g. Grace Kumari" value={name}
                     onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={80} />
-                  <label className="label mt-4" htmlFor="roll">Student ID</label>
-                  <input id="roll" className="input tabular" autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="Your Sunday School Student ID" value={roll}
+                  <label className="label mt-4" htmlFor="roll">{tr('Student ID (registration number)', 'విద్యార్థి ID (రిజిస్ట్రేషన్ నంబర్)')}</label>
+                  <input id="roll" className="input tabular" autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder={tr('Your Sunday School Student ID', 'మీ సండే స్కూల్ ID')} value={roll}
                     onChange={(e) => setRoll(e.target.value)} required maxLength={20} />
                   {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
                   <button type="submit" className="btn-gold mt-6 w-full py-3.5 text-base" disabled={busy || !ready}>
-                    {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Start Learning &amp; Mock Tests <ArrowRight className="h-4 w-4" /></>}
+                    {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <>{tr('Start Learning & Mock Tests', 'నేర్చుకోవడం ప్రారంభించండి')} <ArrowRight className="h-4 w-4" /></>}
                   </button>
-                  <p className="mt-4 text-center text-xs font-medium text-navy-700/60">No password • No PIN • No email required</p>
+                  <p className="mt-4 text-center text-xs font-medium text-navy-700/60">{tr('No password • No PIN • No email required', 'పాస్‌వర్డ్ • PIN • ఈమెయిల్ అవసరం లేదు')}</p>
                 </form>
               )}
             </motion.div>
@@ -119,10 +121,10 @@ export default function Entry() {
         <motion.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } } }}
           className="grid grid-cols-2 gap-2.5 pb-8 sm:gap-3 lg:grid-cols-4">
           {[
-            { icon: BookOpenCheck, title: `${lessonCount || 'All'} lessons`, text: 'Full stories, verses and teachings' },
-            { icon: ClipboardCheck, title: '25-mark mock tests', text: 'For every lesson, with a timer' },
-            { icon: Trophy, title: 'Instant scorecards', text: 'Grades, answers and explanations' },
-            { icon: ShieldCheck, title: 'Private progress', text: 'Your results stay on your profile' },
+            { icon: BookOpenCheck, title: tr(`${lessonCount} lessons · 2 books`, `${lessonCount} పాఠాలు · 2 పుస్తకాలు`), text: tr('Seniors for Secondary, Juniors for Primary', 'సెకండరీకి సీనియర్స్, ప్రైమరీకి జూనియర్స్') },
+            { icon: ClipboardCheck, title: tr('Mock tests & tasks', 'మాక్ టెస్ట్‌లు & టాస్క్‌లు'), text: tr('For every lesson, with a timer', 'ప్రతి పాఠానికి, టైమర్‌తో') },
+            { icon: Trophy, title: tr('Instant scorecards', 'వెంటనే స్కోర్‌కార్డ్'), text: tr('Grades, answers and explanations', 'గ్రేడ్, జవాబులు, వివరణలు') },
+            { icon: ShieldCheck, title: tr('English & తెలుగు', 'ఇంగ్లీష్ & తెలుగు'), text: tr('Prepare in the language you like', 'మీకు నచ్చిన భాషలో చదవండి') },
           ].map(({ icon: Icon, title, text }) => (
             <motion.li key={title} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
               className="flex flex-col items-start gap-2 rounded-2xl border border-ivory/10 bg-ivory/[.04] p-3.5 backdrop-blur sm:flex-row sm:gap-3 sm:p-4">
@@ -135,7 +137,7 @@ export default function Entry() {
           ))}
         </motion.ul>
         <p className="flex items-start justify-center gap-1.5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-center text-[11px] text-ivory/40">
-          <CheckCircle2 className="h-3.5 w-3.5" /> For Secondary class students. Use your name and Student ID as registered in Sunday School.
+          <CheckCircle2 className="h-3.5 w-3.5" /> {tr('For Secondary (Seniors) and Primary (Juniors) students. Use your name and Student ID as registered in Sunday School.', 'సెకండరీ (సీనియర్స్), ప్రైమరీ (జూనియర్స్) విద్యార్థుల కోసం. సండే స్కూల్‌లో నమోదైన పేరు, ID వాడండి.')}
         </p>
       </div>
     </div>

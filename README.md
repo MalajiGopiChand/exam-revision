@@ -2,7 +2,14 @@
 
 **THE BETHEL CHURCH – VIJAYAWADA · Senior Sunday School**
 
-This is the revision and mock-test website for the Senior Sunday School. Only students in the **Secondary** class of The Bethel AMS can use it. Students enter only their **full name and Student ID**. They don't need a password, PIN, email or OTP. They can then read every lesson, practise the memory verse and take a timed 25-mark mock test for each lesson. Answers are graded on the server, and the student gets a scorecard straight away.
+This is the revision and mock-test website for the Sunday School workbooks of 2026, in **English and Telugu** (EN/తె switch on every page).
+
+| Workbook | Who can open it (AMS `classType`) | Lessons | Mock test |
+|---|---|---|---|
+| **Senior Work Book 2026** (`senior`) | Secondary | 26 teaching lessons + 8 missionary stories | 25 marks per lesson (10 per story), 30 min |
+| **Juniors Work Book 2026** (`junior`) | Primary | one per story lesson | 15 marks, 20 min |
+
+Each student sees only their own class's workbook; the server refuses a lesson from the other book. Students enter only their **full name and Student ID**. They don't need a password, PIN, email or OTP. They can then read every lesson, practise the memory verse and take a timed 25-mark mock test for each lesson. Answers are graded on the server, and the student gets a scorecard straight away.
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Recharts
 - **Backend:** Vercel serverless functions (`/api`) using Firebase Admin
@@ -79,7 +86,7 @@ Teachers sign in at **`/staff/login`** with their existing **Bethel AMS** email 
 npm install
 npm run dev            # frontend at http://localhost:5173
 npx vercel dev         # frontend + /api together (student sign-in needs this), with FIREBASE_SERVICE_ACCOUNT_JSON in .env
-npm test               # grading, content integrity (38 lessons / 950 questions) and full API-flow tests
+npm test               # grading, per-book content integrity and full API-flow tests
 npm run test:rules     # Firestore security-rules tests (starts the emulator; needs Java)
 npm run build          # validates content, type-checks, builds to dist/
 ```
@@ -90,14 +97,14 @@ The site contains **all 38 written lessons** of the *Sunday School Workbook Seni
 
 ### Keeping the answers secret (public repository)
 
-- `content/lessons/*.json` are the authored lesson files. They contain the answers, so they are **git-ignored** and must be kept privately.
+- `content/<book>/lessons/*.json` (book = `senior` or `junior`) are the authored, bilingual lesson files; `content/<book>/schedule.json` is the 52-week plan. They contain the answers, so they are **git-ignored** and must be kept privately.
 - `npm run build` (`scripts/build-content.mjs`) checks every lesson against the blueprint and writes two kinds of output:
   - `src/data/generated/` — lesson pages and questions **without answers**. These are committed.
   - `api/_lib/generated/exam-bank.ts` — the answer keys, **AES-256-GCM encrypted** with `ACADEMY_SESSION_SECRET`. Only the Vercel server can decrypt them. This file is also committed.
-- If the private `content/lessons` folder is missing (as on Vercel), the build uses the committed output.
+- If the private `content/<book>/lessons` folders are missing (as on Vercel), the build uses the committed output.
 - **Vercel's `ACADEMY_SESSION_SECRET` must be the same value that was used to build.** If it doesn't match, grading reports a clear configuration error.
 
-To edit questions: put the lesson-source files in `content/lessons/`, edit them, run `npm run build` (with `.env` present), then commit the regenerated files.
+To edit questions: put the lesson-source files in `content/<book>/lessons/`, edit them, run `npm run build` (with `.env` present), then commit the regenerated files.
 
 <details>
 <summary>Lesson file format</summary>

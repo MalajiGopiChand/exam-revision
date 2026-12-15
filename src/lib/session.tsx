@@ -4,11 +4,14 @@ import { auth } from './firebase';
 import { api, ApiError, sessionToken } from './api';
 import { normaliseName } from './format';
 import type { Scorecard } from '../../shared/types';
+import type { BookId } from '../../shared/books';
+import { CATALOGS, type Catalog } from './content';
 
-export type StudentProfile = { sid: string; studentName: string; rollNumber: string; className: string; identityVerified: boolean };
+export type StudentProfile = { sid: string; studentName: string; rollNumber: string; className: string; book: BookId; identityVerified: boolean };
 export type LessonProgress = { lessonId: string; readingCompleted?: boolean; attempts?: number; bestScore?: number; lastScore?: number; passed?: boolean };
-export type ExamSettings = { durationMinutes: number; passMarks: number };
-type MeResponse = { student: StudentProfile; progress: Record<string, LessonProgress>; scorecards: Scorecard[]; settings: ExamSettings };
+export type ExamSettings = { durationMinutes: number; passPercent: number };
+export type ActivityRecord = { completedAt?: string; score?: number; total?: number };
+type MeResponse = { student: StudentProfile; progress: Record<string, LessonProgress>; scorecards: Scorecard[]; settings: ExamSettings; activities?: Record<string, ActivityRecord> };
 
 type SessionState = {
   /** Firebase user — only teachers/admins sign in to Firebase. */
@@ -18,6 +21,7 @@ type SessionState = {
   progress: Record<string, LessonProgress>;
   scorecards: Scorecard[];
   settings: ExamSettings | null;
+  activities: Record<string, ActivityRecord>;
   ready: boolean;
   /** True when the last refresh could not reach the server (cached data shown). */
   offline: boolean;
@@ -83,6 +87,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     progress: me?.progress ?? {},
     scorecards: me?.scorecards ?? [],
     settings: me?.settings ?? null,
+    activities: me?.activities ?? {},
     ready: authReady && studentReady,
     offline,
     refresh,
@@ -106,4 +111,11 @@ export function useSession(): SessionState {
   const ctx = useContext(SessionContext);
   if (!ctx) throw new Error('useSession must be used inside SessionProvider');
   return ctx;
+}
+
+/** The workbook of the signed-in student (Seniors for Secondary, Juniors for Primary). */
+export function useBook(): { book: BookId; catalog: Catalog } {
+  const { student } = useSession();
+  const book: BookId = student?.book ?? 'senior';
+  return { book, catalog: CATALOGS[book] };
 }

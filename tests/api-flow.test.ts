@@ -98,23 +98,38 @@ describe.runIf(!!secret)('student API flow', () => {
     process.env.ACADEMY_SESSION_SECRET = secret;
     store.set('students/a1', { studentId: 'SEC01', name: 'K. Grace Kumari', classType: 'Secondary' });
     store.set('students/a2', { studentId: 'PRI07', name: 'John Paul', classType: 'Primary' });
+    store.set('students/a3', { studentId: 'BEG02', name: 'Little Mary', classType: 'Beginner' });
     handler = (await import('../api/academy/[action]')).default as never;
   });
 
   let token = '';
-  it('rejects unknown IDs, other classes and wrong names', async () => {
+  let juniorToken = '';
+  const SR = 'sr-b1';
+  const SR2 = 'sr-d1';
+
+  it('rejects unknown IDs, classes without a workbook and wrong names', async () => {
     expect((await call('login', { studentName: 'Grace', studentId: 'NOPE' })).status).toBe(404);
-    const primary = await call('login', { studentName: 'John Paul', studentId: 'PRI07' });
-    expect(primary.status).toBe(403);
-    expect(primary.json.error).toMatch(/Secondary/);
+    const beginner = await call('login', { studentName: 'Little Mary', studentId: 'BEG02' });
+    expect(beginner.status).toBe(403);
     expect((await call('login', { studentName: 'Mary Rose', studentId: 'SEC01' })).status).toBe(403);
   });
 
-  it('signs in a Secondary student (case-insensitive ID, initials ignored)', async () => {
+  it('signs in a Secondary student to the Senior book (case-insensitive ID, initials ignored)', async () => {
     const r = await call('login', { studentName: 'grace kumari', studentId: 'sec01' });
     expect(r.status).toBe(200);
-    expect(r.json.student).toMatchObject({ studentName: 'K. Grace Kumari', rollNumber: 'SEC01', className: 'Secondary' });
+    expect(r.json.student).toMatchObject({ studentName: 'K. Grace Kumari', rollNumber: 'SEC01', className: 'Secondary', book: 'senior' });
     token = r.json.token;
+  });
+
+  it('signs in a Primary student to the Junior book only', async () => {
+    const r = await call('login', { studentName: 'John Paul', studentId: 'pri07' });
+    expect(r.status).toBe(200);
+    expect(r.json.student).toMatchObject({ className: 'Primary', book: 'junior' });
+    juniorToken = r.json.token;
+    const me = await call('me', {}, juniorToken);
+    expect(me.json.settings.durationMinutes).toBe(20);
+    const cross = await call('exam-start', { lessonId: SR }, juniorToken);
+    expect(cross.status).toBe(403);
   });
 
   it('refuses tampered sessions', async () => {
@@ -122,15 +137,16 @@ describe.runIf(!!secret)('student API flow', () => {
     expect((await call('me')).status).toBe(401);
   });
 
-  it('runs a full mock test and grades it on the server', async () => {
+  it('runs a full senior mock test and grades it on the server', async () => {
     const me = await call('me', {}, token);
-    expect(me.json.settings).toEqual({ durationMinutes: 30, passMarks: 15 });
-    expect((await call('progress', { lessonId: 'lesson-03', readingCompleted: true }, token)).status).toBe(200);
+    expect(me.json.settings).toEqual({ durationMinutes: 30, passPercent: 60 });
+    expect((await call('progress', { lessonId: SR, readingCompleted: true }, token)).status).toBe(200);
 
-    const start = await call('exam-start', { lessonId: 'lesson-03' }, token);
+    const start = await call('exam-start', { lessonId: SR }, token);
     expect(start.status).toBe(200);
+    expect(start.json.passMarks).toBe(15);
     const { openBank } = await import('../api/_lib/bank');
-    const L = openBank(secret!)['lesson-03'];
+    const L = openBank(secret!)[SR];
     const answers: Record<string, unknown> = {};
     L.questions.forEach((q, i) => {
       const k = L.key[q.id].answer;
@@ -138,28 +154,39 @@ describe.runIf(!!secret)('student API flow', () => {
     });
     expect((await call('exam-save', { attemptId: start.json.attemptId, answers, flagged: ['bogus', L.questions[0].id] }, token)).status).toBe(200);
 
-    const card = await call('exam-submit', { attemptId: start.json.attemptId, lessonId: 'lesson-03', answers, clientElapsedSeconds: 300 }, token);
+    const card = await call('exam-submit', { attemptId: start.json.attemptId, lessonId: SR, answers, clientElapsedSeconds: 300 }, token);
     expect(card.status).toBe(200);
-    expect(card.json).toMatchObject({ obtained: 20, maxMarks: 25, unanswered: 5, passed: true, attemptNumber: 1, grade: 'A', rollNumber: 'SEC01' });
+    expect(card.json).toMatchObject({ obtained: 20, maxMarks: 25, unanswered: 5, passed: true, attemptNumber: 1, rollNumber: 'SEC01', book: 'senior' });
     expect(card.json.results[0].explanation).toBeTruthy();
+    expect(card.json.lessonTitleTe).toBeTruthy();
 
-    // idempotent resubmit, and locked autosave afterwards
-    expect((await call('exam-submit', { attemptId: start.json.attemptId, lessonId: 'lesson-03', answers: {} }, token)).json.obtained).toBe(20);
+    expect((await call('exam-submit', { attemptId: start.json.attemptId, lessonId: SR, answers: {} }, token)).json.obtained).toBe(20);
     expect((await call('exam-save', { attemptId: start.json.attemptId, answers: {} }, token)).json.locked).toBe(true);
 
-    // second attempt is numbered separately and never overwrites the first
-    const start2 = await call('exam-start', { lessonId: 'lesson-03' }, token);
-    const card2 = await call('exam-submit', { attemptId: start2.json.attemptId, lessonId: 'lesson-03', answers: {} }, token);
+    const start2 = await call('exam-start', { lessonId: SR }, token);
+    const card2 = await call('exam-submit', { attemptId: start2.json.attemptId, lessonId: SR, answers: {} }, token);
     expect(card2.json).toMatchObject({ attemptNumber: 2, obtained: 0, passed: false });
 
     const after = await call('me', {}, token);
     expect(after.json.scorecards).toHaveLength(2);
-    expect(after.json.progress['lesson-03']).toMatchObject({ readingCompleted: true, attempts: 2, bestScore: 20, passed: true });
+    expect(after.json.progress[SR]).toMatchObject({ readingCompleted: true, attempts: 2, bestScore: 20, passed: true });
+  });
+
+  it('accepts Telugu fill-in answers', async () => {
+    const { openBank } = await import('../api/_lib/bank');
+    const L = openBank(secret!)[SR];
+    const fill = L.questions.find((q) => q.category === 'fill')!;
+    const k = L.key[fill.id].answer as string[];
+    const te = k.find((a) => /[ఀ-౿]/.test(a));
+    expect(te).toBeTruthy();
+    const start = await call('exam-start', { lessonId: SR }, token);
+    const card = await call('exam-submit', { attemptId: start.json.attemptId, lessonId: SR, answers: { [fill.id]: te } }, token);
+    expect(card.json.obtained).toBe(1);
   });
 
   it("can't touch another student's attempt", async () => {
     const other = (await call('login', { studentName: 'Grace Kumari', studentId: 'SEC01' })).json.token;
-    const start = await call('exam-start', { lessonId: 'lesson-04' }, token);
-    expect((await call('exam-submit', { attemptId: start.json.attemptId, lessonId: 'lesson-04', answers: {} }, other)).status).toBe(404);
+    const start = await call('exam-start', { lessonId: SR2 }, token);
+    expect((await call('exam-submit', { attemptId: start.json.attemptId, lessonId: SR2, answers: {} }, other)).status).toBe(404);
   });
 });

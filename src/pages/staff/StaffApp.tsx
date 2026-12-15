@@ -10,13 +10,14 @@ import {
 import { COL, db } from '../../lib/firebase';
 import { useSession } from '../../lib/session';
 import { useStaffRole, type StaffRole } from '../../lib/staff';
-import { catalog } from '../../lib/content';
+import { CATALOGS } from '../../lib/content';
+import { BOOKS, bookForClass, DEFAULT_PASS_PERCENT, type BookId } from '../../../shared/books';
 import { cn, formatDateTime } from '../../lib/format';
 import { downloadClassReportPdf, downloadScorecardPdf, type ReportRow } from '../../lib/pdf';
 import { Brand, EmptyState, Spinner } from '../../components/Layout';
 import { AnswerReview } from '../../components/AnswerReview';
 import { ScorecardView } from '../ScorecardPage';
-import { DEFAULT_DURATION_MINUTES, DEFAULT_PASS_MARKS, type Scorecard } from '../../../shared/types';
+import { type Scorecard } from '../../../shared/types';
 
 type StudentRow = {
   uid: string;
@@ -31,7 +32,10 @@ type StudentRow = {
   lastActiveAt?: Timestamp;
   stats?: { attempts?: number; totalPercentage?: number; best?: number };
   passedLessons?: string[];
+  book?: BookId;
 };
+const bookOf = (r: { book?: BookId; className?: string }): BookId => r.book ?? bookForClass(r.className) ?? 'senior';
+const lessonTotal = (r: { book?: BookId; className?: string }) => CATALOGS[bookOf(r)].lessons.length;
 
 const AMS_CLASSES = ['Beginner', 'Primary', 'Secondary'];
 const avgOf = (s: StudentRow) => (s.stats?.attempts ? (s.stats.totalPercentage ?? 0) / s.stats.attempts : 0);
@@ -100,6 +104,7 @@ function StudentsList() {
   const { rows, error } = useStudents();
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<'all' | 'unverified' | 'verified'>('all');
+  const [bookFilter, setBookFilter] = useState<'all' | BookId>('all');
 
   const dupRolls = useMemo(() => {
     const c = new Map<string, number>();
@@ -112,9 +117,10 @@ function StudentsList() {
     return (rows ?? []).filter((r) => {
       if (filter === 'verified' && !r.identityVerified) return false;
       if (filter === 'unverified' && r.identityVerified) return false;
+      if (bookFilter !== 'all' && bookOf(r) !== bookFilter) return false;
       return !n || r.studentName.toLowerCase().includes(n) || r.rollNumber.toLowerCase().includes(n);
     });
-  }, [rows, q, filter]);
+  }, [rows, q, filter, bookFilter]);
 
   if (error) return <EmptyState title="Cannot load students">{error}</EmptyState>;
   if (!rows) return <Spinner />;
@@ -131,13 +137,13 @@ function StudentsList() {
         <div>
           <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">Teacher dashboard</div>
           <h1 className="text-4xl font-bold">Student records</h1>
-          <p className="text-sm text-navy-700/70">{rows.length} practice profiles · {verifiedCount} verified · {catalog.lessons.length} lessons</p>
+          <p className="text-sm text-navy-700/70">{rows.length} practice profiles · {verifiedCount} verified · Seniors {CATALOGS.senior.lessons.length} lessons · Juniors {CATALOGS.junior.lessons.length} lessons</p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex">
           <button className="btn-ghost btn-sm" onClick={() => downloadCsv('bethel-bible-academy-students.csv', [
-            ['Student ID', 'Name', 'Class', 'Verified', 'Matched AMS', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active'],
+            ['Student ID', 'Name', 'Class', 'Verified', 'Matched AMS', 'Attempts', 'Lessons passed', 'Average %', 'Best marks', 'Last active', 'Workbook'],
             ...shown.map((r) => [r.rollNumber, r.studentName, r.className, r.identityVerified ? 'Yes' : 'No', r.rosterMatched ? 'Yes' : 'No',
-              r.stats?.attempts ?? 0, r.passedLessons?.length ?? 0, avgOf(r).toFixed(1), r.stats?.best ?? 0, tsText(r.lastActiveAt)]),
+              r.stats?.attempts ?? 0, r.passedLessons?.length ?? 0, avgOf(r).toFixed(1), r.stats?.best ?? 0, tsText(r.lastActiveAt), bookOf(r) === 'junior' ? 'Juniors' : 'Seniors']),
           ])}><FileSpreadsheet className="h-4 w-4" /> Export CSV</button>
           <button className="btn-navy btn-sm" onClick={() => downloadClassReportPdf(reportRows, 'Class Report')}><Download className="h-4 w-4" /> Export PDF</button>
         </div>
@@ -148,6 +154,11 @@ function StudentsList() {
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-700/50" />
           <input className="input pl-10" placeholder="Search by student name or Student ID" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
+        <select className="input sm:w-56" value={bookFilter} onChange={(e) => setBookFilter(e.target.value as typeof bookFilter)} aria-label="Workbook">
+          <option value="all">Both workbooks</option>
+          <option value="senior">Seniors (Secondary)</option>
+          <option value="junior">Juniors (Primary)</option>
+        </select>
         <select className="input sm:w-56" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
           <option value="all">All profiles</option>
           <option value="unverified">Awaiting verification</option>
@@ -161,7 +172,7 @@ function StudentsList() {
             <div className="flex items-start justify-between gap-3">
               <Link to={`/staff/student/${r.uid}`} className="min-w-0">
                 <div className="truncate font-semibold">{r.studentName}</div>
-                <div className="text-xs text-navy-700/70">ID {r.rollNumber} · {r.className}{(dupRolls.get(r.rollNumber) ?? 0) > 1 ? ` · ${dupRolls.get(r.rollNumber)} profiles` : ''}</div>
+                <div className="text-xs text-navy-700/70">ID {r.rollNumber} · {r.className} · {bookOf(r) === 'junior' ? 'Juniors' : 'Seniors'}{(dupRolls.get(r.rollNumber) ?? 0) > 1 ? ` · ${dupRolls.get(r.rollNumber)} profiles` : ''}</div>
               </Link>
               <VerifyButton s={r} />
             </div>
@@ -192,12 +203,12 @@ function StudentsList() {
                 <td className="px-4 py-3">
                   {r.identityVerified ? <span className="chip bg-emerald-100 text-emerald-800"><ShieldCheck className="h-3 w-3" /> Verified</span>
                     : <span className="chip bg-ivory-300 text-navy-700"><ShieldAlert className="h-3 w-3" /> Practice</span>}
-                  <span className="chip ml-1 bg-navy-100 text-navy-800">{r.className}</span>
+                  <span className={cn('chip ml-1', bookOf(r) === 'junior' ? 'bg-gold-100 text-gold-700' : 'bg-navy-100 text-navy-800')}>{bookOf(r) === 'junior' ? 'Juniors' : 'Seniors'}</span>
                 </td>
                 <td className="px-4 py-3 tabular">{r.stats?.attempts ?? 0}</td>
-                <td className="px-4 py-3 tabular">{r.passedLessons?.length ?? 0}/{catalog.lessons.length}</td>
+                <td className="px-4 py-3 tabular">{r.passedLessons?.length ?? 0}/{lessonTotal(r)}</td>
                 <td className="px-4 py-3 tabular">{avgOf(r).toFixed(1)}%</td>
-                <td className="px-4 py-3 tabular">{r.stats?.best ?? 0}/25</td>
+                <td className="px-4 py-3 tabular">{r.stats?.best ?? 0}</td>
                 <td className="px-4 py-3 text-navy-700/70">{tsText(r.lastActiveAt)}</td>
                 <td className="px-4 py-3 text-right"><VerifyButton s={r} /></td>
               </tr>
@@ -318,16 +329,17 @@ function AttemptView() {
 }
 
 function AdminPanel({ role }: { role: StaffRole }) {
-  const [duration, setDuration] = useState(DEFAULT_DURATION_MINUTES);
-  const [pass, setPass] = useState(DEFAULT_PASS_MARKS);
-  const [classes, setClasses] = useState<string[]>(['Secondary']);
+  const [durations, setDurations] = useState<Record<BookId, number>>({ senior: 30, junior: 20 });
+  const [passPercent, setPassPercent] = useState(DEFAULT_PASS_PERCENT);
+  const [classes, setClasses] = useState<string[]>(['Secondary', 'Primary']);
   const [saved, setSaved] = useState('');
 
   useEffect(() => {
     getDoc(doc(db, COL.settings, 'exam')).then((d) => {
       if (!d.exists()) return;
-      setDuration(Number(d.get('durationMinutes')) || DEFAULT_DURATION_MINUTES);
-      setPass(Number(d.get('passMarks')) || DEFAULT_PASS_MARKS);
+      const du = (d.get('durations') ?? {}) as Partial<Record<BookId, number>>;
+      setDurations({ senior: Number(du.senior ?? d.get('durationMinutes')) || 30, junior: Number(du.junior) || 20 });
+      setPassPercent(Number(d.get('passPercent')) || DEFAULT_PASS_PERCENT);
       const c = d.get('allowedClasses');
       if (Array.isArray(c) && c.length) setClasses(c.map(String));
     });
@@ -337,20 +349,23 @@ function AdminPanel({ role }: { role: StaffRole }) {
 
   const saveSettings = async () => {
     if (!classes.length) return setSaved('Choose at least one class.');
-    const d = Math.min(180, Math.max(5, Math.round(duration)));
-    const p = Math.min(25, Math.max(1, Math.round(pass)));
-    await setDoc(doc(db, COL.settings, 'exam'), { durationMinutes: d, passMarks: p, allowedClasses: classes, updatedAt: serverTimestamp() });
-    setDuration(d); setPass(p); setSaved('Saved. New sign-ins and attempts use these settings.');
+    const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(n)));
+    const du = { senior: clamp(durations.senior, 5, 180), junior: clamp(durations.junior, 5, 180) };
+    const pp = clamp(passPercent, 10, 100);
+    await setDoc(doc(db, COL.settings, 'exam'), { durations: du, passPercent: pp, allowedClasses: classes, updatedAt: serverTimestamp() });
+    setDurations(du); setPassPercent(pp); setSaved('Saved. New sign-ins and attempts use these settings.');
   };
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="card p-6">
         <h2 className="text-3xl font-bold">Examination settings</h2>
-        <p className="text-sm text-navy-700/70">Applies to every lesson mock test (25 questions, 25 marks).</p>
+        <p className="text-sm text-navy-700/70">Seniors: {BOOKS.senior.title} (25-question tests). Juniors: {BOOKS.junior.title} (15-question tests).</p>
         <div className="mt-5 grid grid-cols-2 gap-4">
-          <div><label className="label">Timer (minutes)</label><input type="number" className="input" min={5} max={180} value={duration} onChange={(e) => setDuration(Number(e.target.value))} /></div>
-          <div><label className="label">Passing marks</label><input type="number" className="input" min={1} max={25} value={pass} onChange={(e) => setPass(Number(e.target.value))} /></div>
+          <div><label className="label">Seniors timer (min)</label><input type="number" className="input" min={5} max={180} value={durations.senior} onChange={(e) => setDurations({ ...durations, senior: Number(e.target.value) })} /></div>
+          <div><label className="label">Juniors timer (min)</label><input type="number" className="input" min={5} max={180} value={durations.junior} onChange={(e) => setDurations({ ...durations, junior: Number(e.target.value) })} /></div>
+          <div className="col-span-2"><label className="label">Pass mark (% of the paper)</label><input type="number" className="input" min={10} max={100} value={passPercent} onChange={(e) => setPassPercent(Number(e.target.value))} />
+            <p className="mt-1 text-xs text-navy-700/60">60% = 15 of 25 for Seniors, 9 of 15 for Juniors.</p></div>
         </div>
         <label className="label mt-6">Classes allowed to use this website</label>
         <div className="flex flex-wrap gap-2">
@@ -368,7 +383,8 @@ function AdminPanel({ role }: { role: StaffRole }) {
         <h2 className="text-3xl font-bold">How students sign in</h2>
         <ul className="mt-4 space-y-3 text-sm text-navy-800/85">
           <li>• Students type their <b>name</b> and <b>Student ID</b> exactly as registered in The Bethel AMS.</li>
-          <li>• The server checks the AMS <code>students</code> register. Only students whose class is <b>{classes.join(' / ')}</b> can enter.</li>
+          <li>• The server checks the AMS <code>students</code> register. Only <b>{classes.join(' / ')}</b> students can enter.</li>
+          <li>• <b>Secondary</b> students see only the <b>Seniors</b> workbook; <b>Primary</b> students see only the <b>Juniors</b> workbook. Lessons, tasks, mock tests and scorecards are kept separate.</li>
           <li>• Students do not sign in to Firebase, so they can never read AMS data. Add or correct students in The Bethel AMS.</li>
           <li>• Every sign-in opens a new private practice profile. Use <b>Verify</b> on the Students page to confirm results you have checked.</li>
           <li>• Teachers approved in The Bethel AMS can use the teacher dashboard with the same email and password. Signed in as <b className="capitalize">{role}</b>.</li>

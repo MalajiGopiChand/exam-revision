@@ -3,7 +3,7 @@ import sealed from './generated/exam-bank.js';
 import { HttpError } from './admin.js';
 import type { LessonAnswerKey, MatchOption, PublicQuestion } from '../../shared/types.js';
 
-export type BankLesson = { number: number; title: string; questions: PublicQuestion[]; matchOptions: MatchOption[]; key: LessonAnswerKey };
+export type BankLesson = { book: 'senior' | 'junior'; number: number; title: string; titleTe?: string; questions: PublicQuestion[]; matchOptions: MatchOption[]; key: LessonAnswerKey };
 type Sealed = { v: number; iv: string; tag: string; data: string };
 
 let cache: Record<string, BankLesson> | undefined;

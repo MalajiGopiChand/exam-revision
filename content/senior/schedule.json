@@ -1,0 +1,409 @@
+[
+ {
+  "week": 1,
+  "date": "04 Jan 2026",
+  "title": "Promise Card",
+  "titleTe": "వాగ్దాన కార్డు",
+  "type": "programme"
+ },
+ {
+  "week": 2,
+  "date": "11 Jan 2026",
+  "title": "The Bible — Poetry",
+  "titleTe": "బైబిల్ — కావ్య గ్రంథాలు",
+  "type": "lesson",
+  "lessonId": "sr-b1"
+ },
+ {
+  "week": 3,
+  "date": "18 Jan 2026",
+  "title": "David Is Anointed King",
+  "titleTe": "దావీదు రాజుగా అభిషేకించబడుట",
+  "type": "lesson",
+  "lessonId": "sr-d1"
+ },
+ {
+  "week": 4,
+  "date": "25 Jan 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A1"
+ },
+ {
+  "week": 5,
+  "date": "01 Feb 2026",
+  "title": "The Bible — The Major Prophets",
+  "titleTe": "బైబిల్ — ప్రధాన ప్రవక్తలు",
+  "type": "lesson",
+  "lessonId": "sr-b2"
+ },
+ {
+  "week": 6,
+  "date": "08 Feb 2026",
+  "title": "Jesus Begins His Ministry",
+  "titleTe": "యేసు తన పరిచర్యను ప్రారంభించుట",
+  "type": "lesson",
+  "lessonId": "sr-j1"
+ },
+ {
+  "week": 7,
+  "date": "15 Feb 2026",
+  "title": "Isobel Kuhn — Learn to Put God First",
+  "titleTe": "ఇసబెల్ కూన్ — దేవునికి మొదటి స్థానం ఇవ్వడం నేర్చుకో",
+  "type": "lesson",
+  "lessonId": "sr-mn1"
+ },
+ {
+  "week": 8,
+  "date": "22 Feb 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A2"
+ },
+ {
+  "week": 9,
+  "date": "01 Mar 2026",
+  "title": "The Bible — The Gospels",
+  "titleTe": "బైబిల్ — సువార్తలు",
+  "type": "lesson",
+  "lessonId": "sr-b3"
+ },
+ {
+  "week": 10,
+  "date": "08 Mar 2026",
+  "title": "The Purpose of Jesus' Ministry",
+  "titleTe": "యేసు పరిచర్య ఉద్దేశం",
+  "type": "lesson",
+  "lessonId": "sr-j2"
+ },
+ {
+  "week": 11,
+  "date": "15 Mar 2026",
+  "title": "Jesus Spreads His Teaching",
+  "titleTe": "యేసు తన బోధను వ్యాపింపజేయుట",
+  "type": "lesson",
+  "lessonId": "sr-j3"
+ },
+ {
+  "week": 12,
+  "date": "22 Mar 2026",
+  "title": "Missionary (Teacher Choice)",
+  "titleTe": "మిషనరీ (ఉపాధ్యాయుని ఎంపిక)",
+  "type": "programme"
+ },
+ {
+  "week": 13,
+  "date": "29 Mar 2026",
+  "title": "Palm Sunday and Holy Week",
+  "titleTe": "మట్టల ఆదివారం, పరిశుద్ధ వారం",
+  "type": "programme"
+ },
+ {
+  "week": 14,
+  "date": "05 Apr 2026",
+  "title": "Good Friday and Easter — Jesus' Death and Resurrection",
+  "titleTe": "గుడ్ ఫ్రైడే, ఈస్టర్ — యేసు మరణం, పునరుత్థానం",
+  "type": "programme"
+ },
+ {
+  "week": 15,
+  "date": "12 Apr 2026",
+  "title": "Moses Dishonors God",
+  "titleTe": "మోషే దేవుని ఘనపరచకపోవుట",
+  "type": "lesson",
+  "lessonId": "sr-m1"
+ },
+ {
+  "week": 16,
+  "date": "19 Apr 2026",
+  "title": "Dr. Henry Harris Jessup — Missionary to Syria",
+  "titleTe": "డా. హెన్రీ హారిస్ జెస్సప్ — సిరియా మిషనరీ",
+  "type": "lesson",
+  "lessonId": "sr-mn2"
+ },
+ {
+  "week": 17,
+  "date": "26 Apr 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A3"
+ },
+ {
+  "week": 18,
+  "date": "03 May 2026",
+  "title": "David Made King of Israel",
+  "titleTe": "దావీదు ఇశ్రాయేలు అంతటికి రాజగుట",
+  "type": "lesson",
+  "lessonId": "sr-d2"
+ },
+ {
+  "week": 19,
+  "date": "10 May 2026",
+  "title": "Principles of Jesus' Kingdom",
+  "titleTe": "యేసు రాజ్య సూత్రాలు",
+  "type": "lesson",
+  "lessonId": "sr-j4"
+ },
+ {
+  "week": 20,
+  "date": "17 May 2026",
+  "title": "Disaster While Moving the Ark",
+  "titleTe": "మందసమును తరలించుచుండగా విపత్తు",
+  "type": "lesson",
+  "lessonId": "sr-d3"
+ },
+ {
+  "week": 21,
+  "date": "24 May 2026",
+  "title": "Dr. John Dreisbach — Modern Missionary & Surgeon",
+  "titleTe": "డా. జాన్ డ్రైస్‌బాక్ — ఆధునిక మిషనరీ, శస్త్రవైద్యుడు",
+  "type": "lesson",
+  "lessonId": "sr-mn3"
+ },
+ {
+  "week": 22,
+  "date": "31 May 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A4"
+ },
+ {
+  "week": 23,
+  "date": "07 Jun 2026",
+  "title": "God's Way for Moving the Ark",
+  "titleTe": "మందసమును తరలించుటకు దేవుని మార్గం",
+  "type": "lesson",
+  "lessonId": "sr-d4"
+ },
+ {
+  "week": 24,
+  "date": "14 Jun 2026",
+  "title": "A House for God, a House for David",
+  "titleTe": "దేవునికి ఒక మందిరం, దావీదుకు ఒక సంతతి",
+  "type": "lesson",
+  "lessonId": "sr-d5"
+ },
+ {
+  "week": 25,
+  "date": "21 Jun 2026",
+  "title": "James Hannington — The Lion-hearted Bishop of Africa",
+  "titleTe": "జేమ్స్ హానింగ్టన్ — ఆఫ్రికా సింహహృదయ బిషప్",
+  "type": "lesson",
+  "lessonId": "sr-mn4"
+ },
+ {
+  "week": 26,
+  "date": "28 Jun 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A5"
+ },
+ {
+  "week": 27,
+  "date": "05 Jul 2026",
+  "title": "Death by Fiery Serpents",
+  "titleTe": "తాపకరమైన సర్పముల వలన మరణం",
+  "type": "lesson",
+  "lessonId": "sr-m2"
+ },
+ {
+  "week": 28,
+  "date": "12 Jul 2026",
+  "title": "The Death of Moses",
+  "titleTe": "మోషే మరణం",
+  "type": "lesson",
+  "lessonId": "sr-m3"
+ },
+ {
+  "week": 29,
+  "date": "19 Jul 2026",
+  "title": "Thomas Mayhew — Age Is No Barrier",
+  "titleTe": "థామస్ మేహ్యూ — సేవకు వయసు అడ్డు కాదు",
+  "type": "lesson",
+  "lessonId": "sr-mn5"
+ },
+ {
+  "week": 30,
+  "date": "26 Jul 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A6"
+ },
+ {
+  "week": 31,
+  "date": "02 Aug 2026",
+  "title": "Joshua Becomes Leader",
+  "titleTe": "యెహోషువ నాయకుడగుట",
+  "type": "lesson",
+  "lessonId": "sr-m4"
+ },
+ {
+  "week": 32,
+  "date": "09 Aug 2026",
+  "title": "Victory at Jericho",
+  "titleTe": "యెరికో వద్ద విజయం",
+  "type": "lesson",
+  "lessonId": "sr-m5"
+ },
+ {
+  "week": 33,
+  "date": "16 Aug 2026",
+  "title": "King David Keeps a Promise",
+  "titleTe": "దావీదు రాజు తన మాట నిలుపుకొనుట",
+  "type": "lesson",
+  "lessonId": "sr-d6"
+ },
+ {
+  "week": 34,
+  "date": "23 Aug 2026",
+  "title": "Rosalind Goforth — Answer to a Mother's Prayer",
+  "titleTe": "రోసలిండ్ గోఫోర్త్ — తల్లి ప్రార్థనకు జవాబు",
+  "type": "lesson",
+  "lessonId": "sr-mn6"
+ },
+ {
+  "week": 35,
+  "date": "30 Aug 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A7"
+ },
+ {
+  "week": 36,
+  "date": "06 Sep 2026",
+  "title": "The Bible — The Minor Prophets",
+  "titleTe": "బైబిల్ — చిన్న ప్రవక్తలు",
+  "type": "lesson",
+  "lessonId": "sr-b5"
+ },
+ {
+  "week": 37,
+  "date": "13 Sep 2026",
+  "title": "Jesus Meets Opposition",
+  "titleTe": "యేసు వ్యతిరేకతను ఎదుర్కొనుట",
+  "type": "lesson",
+  "lessonId": "sr-j5"
+ },
+ {
+  "week": 38,
+  "date": "20 Sep 2026",
+  "title": "Martin and Gracia Burnham — Faith Through Trial",
+  "titleTe": "మార్టిన్, గ్రేసియా బర్న్‌హామ్ — శ్రమలో విశ్వాసం",
+  "type": "lesson",
+  "lessonId": "sr-mn7"
+ },
+ {
+  "week": 39,
+  "date": "27 Sep 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A8"
+ },
+ {
+  "week": 40,
+  "date": "04 Oct 2026",
+  "title": "The Bible — The Epistles of Paul",
+  "titleTe": "బైబిల్ — పౌలు పత్రికలు",
+  "type": "lesson",
+  "lessonId": "sr-b6"
+ },
+ {
+  "week": 41,
+  "date": "11 Oct 2026",
+  "title": "Faith Brings Action",
+  "titleTe": "విశ్వాసం క్రియను తెస్తుంది",
+  "type": "lesson",
+  "lessonId": "sr-j6"
+ },
+ {
+  "week": 42,
+  "date": "18 Oct 2026",
+  "title": "Gladys Aylward — The Small Woman with Big Faith",
+  "titleTe": "గ్లాడిస్ ఐల్వర్డ్ — గొప్ప విశ్వాసం గల చిన్న స్త్రీ",
+  "type": "lesson",
+  "lessonId": "sr-mn8"
+ },
+ {
+  "week": 43,
+  "date": "25 Oct 2026",
+  "title": "Activity Day",
+  "titleTe": "కార్యకలాపాల దినం",
+  "type": "programme",
+  "note": "A9"
+ },
+ {
+  "week": 44,
+  "date": "01 Nov 2026",
+  "title": "The Bible — The General Epistles",
+  "titleTe": "బైబిల్ — సాధారణ పత్రికలు",
+  "type": "lesson",
+  "lessonId": "sr-b7"
+ },
+ {
+  "week": 45,
+  "date": "08 Nov 2026",
+  "title": "Punishment for Numbering Israel",
+  "titleTe": "ఇశ్రాయేలును లెక్కించినందుకు శిక్ష",
+  "type": "lesson",
+  "lessonId": "sr-m7"
+ },
+ {
+  "week": 46,
+  "date": "15 Nov 2026",
+  "title": "Jesus Sowed Good Seed (Part 1)",
+  "titleTe": "యేసు మంచి విత్తనం విత్తెను (1వ భాగం)",
+  "type": "lesson",
+  "lessonId": "sr-j7-1"
+ },
+ {
+  "week": 47,
+  "date": "22 Nov 2026",
+  "title": "Jesus Sowed Good Seed (Part 2)",
+  "titleTe": "యేసు మంచి విత్తనం విత్తెను (2వ భాగం)",
+  "type": "lesson",
+  "lessonId": "sr-j7-2"
+ },
+ {
+  "week": 48,
+  "date": "29 Nov 2026",
+  "title": "Revision",
+  "titleTe": "పునశ్చరణ",
+  "type": "review"
+ },
+ {
+  "week": 49,
+  "date": "06 Dec 2026",
+  "title": "Revision",
+  "titleTe": "పునశ్చరణ",
+  "type": "review"
+ },
+ {
+  "week": 50,
+  "date": "13 Dec 2026",
+  "title": "Exam Day",
+  "titleTe": "పరీక్ష దినం",
+  "type": "review"
+ },
+ {
+  "week": 51,
+  "date": "20 Dec 2026",
+  "title": "Christmas Special Lesson (Teacher Choice)",
+  "titleTe": "క్రిస్మస్ ప్రత్యేక పాఠం (ఉపాధ్యాయుని ఎంపిక)",
+  "type": "programme"
+ },
+ {
+  "week": 52,
+  "date": "27 Dec 2026",
+  "title": "Teacher Choice",
+  "titleTe": "ఉపాధ్యాయుని ఎంపిక",
+  "type": "programme"
+ }
+]

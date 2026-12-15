@@ -3,8 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Clock, Cloud, CloudOff, Flag, Loader2, Send, X } from 'lucide-react';
 import {
-  CATEGORY_BLUEPRINT,
   CATEGORY_LABELS,
+  CATEGORY_LABELS_TE,
+  CATEGORY_ORDER,
   DEFAULT_DURATION_MINUTES,
   DEFAULT_PASS_MARKS,
   type PublicLesson,
@@ -15,7 +16,9 @@ import {
   type SubmittedAnswers,
 } from '../../shared/types';
 import { loadLesson } from '../lib/content';
-import { useSession } from '../lib/session';
+import { useBook, useSession } from '../lib/session';
+import { LangToggle, useI18n, useT } from '../lib/i18n';
+import { passMarksFor, DEFAULT_PASS_PERCENT } from '../../shared/books';
 import { api } from '../lib/api';
 import { cn, formatClock } from '../lib/format';
 import { EmptyState, Modal, Spinner } from '../components/Layout';
@@ -32,6 +35,9 @@ function isAnswered(v: SubmittedAnswer) {
 export default function ExamPage() {
   const { lessonId = '' } = useParams();
   const { student, settings: liveSettings, refresh } = useSession();
+  const { book } = useBook();
+  const { tr } = useI18n();
+  const t = useT();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState<PublicLesson | null | undefined>(undefined);
   const [settings, setSettings] = useState<Settings>({ durationMinutes: DEFAULT_DURATION_MINUTES, passMarks: DEFAULT_PASS_MARKS });
@@ -47,12 +53,12 @@ export default function ExamPage() {
   const submittedRef = useRef(false);
 
   useEffect(() => {
-    loadLesson(lessonId).then(setLesson);
-  }, [lessonId]);
+    loadLesson(book, lessonId).then(setLesson);
+  }, [book, lessonId]);
 
   useEffect(() => {
-    if (liveSettings) setSettings(liveSettings);
-  }, [liveSettings]);
+    if (liveSettings && lesson) setSettings({ durationMinutes: liveSettings.durationMinutes, passMarks: passMarksFor(lesson.questions.length, liveSettings.passPercent ?? DEFAULT_PASS_PERCENT) });
+  }, [liveSettings, lesson]);
 
   useEffect(() => {
     if (!student) return;
@@ -163,32 +169,32 @@ export default function ExamPage() {
         <div className="mx-auto max-w-3xl px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] sm:py-8">
           <div className="flex items-center justify-between gap-3"><Brand light /><Link to={`/lessons/${lesson.id}`} className="shrink-0 text-sm text-ivory/70 hover:text-ivory"><ArrowLeft className="inline h-4 w-4" /> Lesson</Link></div>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-6 rounded-3xl bg-ivory p-5 text-navy-900 shadow-lift sm:mt-10 sm:p-10">
-            <div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">Mock test · Lesson {lesson.number}</div>
-            <h1 className="mt-1 text-[2rem] font-bold leading-tight sm:text-5xl">{lesson.title}</h1>
+            <div className="flex items-center justify-between gap-2"><div className="text-xs font-semibold uppercase tracking-[.2em] text-gold-700">{t('mockTest')} · {t('lesson')} {lesson.number}</div><LangToggle /></div>
+            <h1 className="mt-1 text-[2rem] font-bold leading-tight sm:text-5xl">{tr(lesson.title, lesson.titleTe)}</h1>
             <p className="mt-2 text-sm text-navy-700/70">{student?.studentName} · Student ID {student?.rollNumber}</p>
 
-            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-              {[['25', 'Questions'], ['25', 'Total marks'], [String(settings.passMarks), 'Pass marks']].map(([v, l]) => (
-                <div key={l} className="rounded-2xl bg-ivory-200 p-4"><div className="font-display text-3xl font-bold tabular">{v}</div><div className="text-[11px] font-semibold uppercase tracking-wider text-navy-700/60">{l}</div></div>
+            <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
+              {[[String(questions.length), tr('Questions', 'ప్రశ్నలు')], [String(questions.length), tr('Total marks', 'మొత్తం మార్కులు')], [String(settings.passMarks), tr('Pass marks', 'పాస్ మార్కులు')]].map(([v, l]) => (
+                <div key={l} className="rounded-2xl bg-ivory-200 p-3 sm:p-4"><div className="font-display text-3xl font-bold tabular">{v}</div><div className="text-[10px] font-semibold uppercase tracking-wider text-navy-700/60 sm:text-[11px]">{l}</div></div>
               ))}
             </div>
 
-            <h2 className="mt-8 text-2xl font-bold">Examination instructions</h2>
+            <h2 className="mt-8 text-2xl font-bold">{t('instructions')}</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-navy-800/85">
-              <li>You have <b>{settings.durationMinutes} minutes</b>. The timer starts when you press <i>Begin test</i>. The test submits itself when time runs out.</li>
-              <li>Every question carries <b>1 mark</b>. There is no negative marking — try every question.</li>
-              <li>Sections: {(Object.keys(CATEGORY_BLUEPRINT) as QuestionCategory[]).map((c) => `${CATEGORY_BLUEPRINT[c]} ${CATEGORY_LABELS[c]}`).join(', ')}.</li>
-              <li>Use <b>Previous</b>, <b>Next</b> or the question numbers to move around. Use <b>Mark for review</b> to come back to a question.</li>
-              <li>Your answers are saved automatically, even if the page closes.</li>
-              <li>Press <b>Submit examination</b> when you finish. Answers are checked securely on the server, and your scorecard appears immediately.</li>
+              <li>{tr(`You have ${settings.durationMinutes} minutes. The timer starts when you press Begin test, and the test submits itself when time runs out.`, `మీకు ${settings.durationMinutes} నిమిషాలు ఉన్నాయి. “టెస్ట్ ప్రారంభించు” నొక్కగానే టైమర్ మొదలవుతుంది. సమయం అయిపోతే టెస్ట్ దానంతట అదే సమర్పించబడుతుంది.`)}</li>
+              <li>{tr('Every question carries 1 mark. There is no negative marking — try every question.', 'ప్రతి ప్రశ్నకు 1 మార్కు. తప్పు జవాబుకు మార్కులు తగ్గవు — అన్ని ప్రశ్నలు ప్రయత్నించండి.')}</li>
+              <li>{CATEGORY_ORDER.map((c) => [c, questions.filter((q) => q.category === c).length] as const).filter(([, n]) => n).map(([c, n]) => `${n} ${tr(CATEGORY_LABELS[c], CATEGORY_LABELS_TE[c])}`).join(' · ')}</li>
+              <li>{tr('Use Previous, Next or the question numbers to move around. Use Review to come back to a question.', '“ముందు”, “తర్వాత” లేదా ప్రశ్న సంఖ్యలతో కదలండి. మళ్ళీ చూడాలనుకున్న ప్రశ్నకు “రివ్యూ” నొక్కండి.')}</li>
+              <li>{tr('Your answers are saved automatically, even if the page closes.', 'మీ జవాబులు ఆటోమేటిక్‌గా సేవ్ అవుతాయి.')}</li>
+              <li>{tr('You can switch between English and Telugu at any time with the EN / తె button.', 'EN / తె బటన్‌తో ఎప్పుడైనా ఇంగ్లీష్ లేదా తెలుగుకు మారవచ్చు.')}</li>
             </ol>
             {submitError && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{submitError}</p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {savedValid && (
-                <button className="btn-navy flex-1" disabled={starting} onClick={() => begin(savedDraft)}>Resume saved attempt</button>
+                <button className="btn-navy flex-1" disabled={starting} onClick={() => begin(savedDraft)}>{t('resume')}</button>
               )}
               <button className="btn-gold flex-1 py-3.5 text-base" disabled={starting} onClick={() => begin(null)}>
-                {starting ? <Loader2 className="h-5 w-5 animate-spin" /> : <>Begin test <ArrowRight className="h-4 w-4" /></>}
+                {starting ? <Loader2 className="h-5 w-5 animate-spin" /> : <>{t('beginTest')} <ArrowRight className="h-4 w-4" /></>}
               </button>
             </div>
           </motion.div>
@@ -200,9 +206,9 @@ export default function ExamPage() {
   /* ---------------- Exam ---------------- */
   const palette = (
     <>
-          {(Object.keys(CATEGORY_BLUEPRINT) as QuestionCategory[]).map((cat) => (
+          {(CATEGORY_ORDER as QuestionCategory[]).filter((cat) => questions.some((qq) => qq.category === cat)).map((cat) => (
             <div key={cat} className="mt-4">
-              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">{CATEGORY_LABELS[cat]}</div>
+              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">{tr(CATEGORY_LABELS[cat], CATEGORY_LABELS_TE[cat])}</div>
               <div className="grid grid-cols-5 gap-1.5">
                 {questions.map((qq, i) => qq.category !== cat ? null : (
                   <button key={qq.id} onClick={() => { go(i); setSheet(false); }}
@@ -233,7 +239,7 @@ export default function ExamPage() {
       <header className="sticky top-0 z-30 border-b border-navy-900/10 bg-navy-900 pt-[env(safe-area-inset-top)] text-ivory">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16">
           <div className="min-w-0">
-            <div className="truncate text-sm font-semibold">L{lesson.number}. {lesson.title}</div>
+            <div className="truncate text-sm font-semibold">L{lesson.number}. {tr(lesson.title, lesson.titleTe)}</div>
             <div className="flex items-center gap-1.5 text-[11px] text-ivory/60">
               {syncState === 'offline' ? <CloudOff className="h-3 w-3" /> : <Cloud className="h-3 w-3" />}
               {syncState === 'saving' ? 'Saving…' : syncState === 'offline' ? 'Saved on this device' : 'All answers saved'}
@@ -243,7 +249,7 @@ export default function ExamPage() {
             className={cn('flex items-center gap-2 rounded-xl px-3 py-2 font-mono text-lg font-bold tabular', low ? 'bg-red-500 text-white' : 'bg-ivory/10')}>
             <Clock className="h-4 w-4" /> {formatClock(remaining)}
           </motion.div>
-          <button className="btn-gold btn-sm hidden sm:inline-flex" onClick={() => setConfirm(true)}><Send className="h-3.5 w-3.5" /> Submit</button>
+          <div className="flex items-center gap-2"><LangToggle dark /><button className="btn-gold btn-sm hidden lg:inline-flex" onClick={() => setConfirm(true)}><Send className="h-3.5 w-3.5" /> {t('submit')}</button></div>
         </div>
         <div className="h-1 bg-ivory/10">
           <motion.div className="h-full bg-gold-400" animate={{ width: `${(answeredCount / questions.length) * 100}%` }} />
@@ -257,13 +263,12 @@ export default function ExamPage() {
               transition={{ duration: 0.22 }} className="card p-4 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="chip bg-gold-100 text-gold-700">{CATEGORY_LABELS[q.category]}</span>
-                  <div className="mt-2 text-xs font-semibold text-navy-700/60">Question {draft.current + 1} of {questions.length} · 1 mark</div>
+                  <span className="chip bg-gold-100 text-gold-700">{tr(CATEGORY_LABELS[q.category], CATEGORY_LABELS_TE[q.category])}</span>
+                  <div className="mt-2 text-xs font-semibold text-navy-700/60">{tr(`Question ${draft.current + 1} of ${questions.length} · 1 mark`, `ప్రశ్న ${draft.current + 1} / ${questions.length} · 1 మార్కు`)}</div>
                 </div>
                 <button onClick={() => toggleFlag(q.id)} aria-pressed={flagged} className={cn('btn-sm btn shrink-0', flagged ? 'bg-amber-100 text-amber-800' : 'btn-ghost')}>
                   {flagged ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-                  <span className="sm:hidden">{flagged ? 'Marked' : 'Review'}</span>
-                  <span className="hidden sm:inline">{flagged ? 'Marked for review' : 'Mark for review'}</span>
+                  <span>{flagged ? t('marked') : t('review')}</span>
                 </button>
               </div>
               <QuestionBody q={q} lesson={lesson} answers={draft.answers} onAnswer={(v) => setAnswer(q.id, v)} />
@@ -300,13 +305,13 @@ export default function ExamPage() {
           <button className="btn-ghost h-11 flex-1 px-2 text-xs" onClick={() => setSheet(true)}>
             <span className="tabular">Q{draft.current + 1}/{questions.length}</span>
             <span className="text-navy-700/60">·</span>
-            <span className="tabular">{answeredCount} done</span>
+            <span className="tabular">{answeredCount} {tr('done', 'పూర్తి')}</span>
             {draft.flagged.length > 0 && <span className="flex items-center gap-0.5 text-amber-700"><Flag className="h-3 w-3 fill-amber-400" />{draft.flagged.length}</span>}
           </button>
           {draft.current < questions.length - 1 ? (
-            <button className="btn-navy h-11 shrink-0 px-4" onClick={() => go(draft.current + 1)}>Next <ArrowRight className="h-4 w-4" /></button>
+            <button className="btn-navy h-11 shrink-0 px-4" onClick={() => go(draft.current + 1)}>{t('next')} <ArrowRight className="h-4 w-4" /></button>
           ) : (
-            <button className="btn-gold h-11 shrink-0 px-4" onClick={() => setConfirm(true)}><Send className="h-4 w-4" /> Submit</button>
+            <button className="btn-gold h-11 shrink-0 px-4" onClick={() => setConfirm(true)}><Send className="h-4 w-4" /> {t('submit')}</button>
           )}
         </div>
       </div>
@@ -318,22 +323,22 @@ export default function ExamPage() {
         </div>
         <p className="text-xs text-navy-700/70">{answeredCount}/{questions.length} answered · tap a number to jump</p>
         {palette}
-        <button className="btn-gold mt-5 w-full" onClick={() => { setSheet(false); setConfirm(true); }}><Send className="h-4 w-4" /> Submit examination</button>
+        <button className="btn-gold mt-5 w-full" onClick={() => { setSheet(false); setConfirm(true); }}><Send className="h-4 w-4" /> {t('submitExam')}</button>
       </Modal>
 
       <Modal open={confirm && !submitting} onClose={() => setConfirm(false)}>
-        <div className="flex items-start justify-between"><h3 className="text-2xl font-bold">Submit examination?</h3><button onClick={() => setConfirm(false)} aria-label="Close"><X className="h-5 w-5" /></button></div>
+        <div className="flex items-start justify-between"><h3 className="text-2xl font-bold">{tr('Submit examination?', 'పరీక్షను సమర్పించాలా?')}</h3><button onClick={() => setConfirm(false)} aria-label="Close"><X className="h-5 w-5" /></button></div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-emerald-50 p-3"><div className="text-2xl font-bold tabular text-emerald-700">{answeredCount}</div><div className="text-[10px] font-semibold uppercase text-emerald-700/70">Answered</div></div>
           <div className="rounded-xl bg-red-50 p-3"><div className="text-2xl font-bold tabular text-red-700">{questions.length - answeredCount}</div><div className="text-[10px] font-semibold uppercase text-red-700/70">Unanswered</div></div>
           <div className="rounded-xl bg-amber-50 p-3"><div className="text-2xl font-bold tabular text-amber-700">{draft.flagged.length}</div><div className="text-[10px] font-semibold uppercase text-amber-700/70">For review</div></div>
         </div>
         {questions.length - answeredCount > 0 && (
-          <p className="mt-3 flex items-center gap-2 text-sm text-amber-800"><AlertTriangle className="h-4 w-4" /> Unanswered questions get 0 marks.</p>
+          <p className="mt-3 flex items-center gap-2 text-sm text-amber-800"><AlertTriangle className="h-4 w-4" /> {tr('Unanswered questions get 0 marks.', 'జవాబు ఇవ్వని ప్రశ్నలకు 0 మార్కులు.')}</p>
         )}
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button className="btn-ghost" onClick={() => setConfirm(false)}>Keep working</button>
-          <button className="btn-gold" onClick={() => { setConfirm(false); submit(); }}><CheckCircle2 className="h-4 w-4" /> Submit now</button>
+          <button className="btn-ghost" onClick={() => setConfirm(false)}>{tr('Keep working', 'కొనసాగించు')}</button>
+          <button className="btn-gold" onClick={() => { setConfirm(false); submit(); }}><CheckCircle2 className="h-4 w-4" /> {tr('Submit now', 'ఇప్పుడే సమర్పించు')}</button>
         </div>
       </Modal>
 
@@ -343,8 +348,8 @@ export default function ExamPage() {
             {submitting ? (
               <div className="text-center">
                 <Loader2 className="mx-auto h-12 w-12 animate-spin text-gold-400" />
-                <div className="mt-4 font-display text-3xl font-bold">Checking your answers…</div>
-                <div className="text-sm text-ivory/60">Preparing your scorecard</div>
+                <div className="mt-4 font-display text-3xl font-bold">{tr('Checking your answers…', 'జవాబులు సరిచూస్తున్నాం…')}</div>
+                <div className="text-sm text-ivory/60">{tr('Preparing your scorecard', 'స్కోర్‌కార్డ్ సిద్ధమవుతోంది')}</div>
               </div>
             ) : (
               <div className="card max-w-sm p-6 text-center text-navy-900">
@@ -364,19 +369,25 @@ export default function ExamPage() {
 }
 
 function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; lesson: PublicLesson; answers: SubmittedAnswers; onAnswer: (v: SubmittedAnswer) => void }) {
+  const { tr, lang } = useI18n();
+  const t = useT();
   const value = answers[q.id];
+  const prompt = tr(q.prompt, q.te?.prompt);
+  const alt = lang === 'te' && q.te?.prompt ? q.prompt : null; // small English hint under Telugu text
+  const heading = 'mt-3 font-display text-[1.4rem] font-semibold leading-snug sm:mt-4 sm:text-3xl';
 
   if (q.category === 'mcq' || q.category === 'bible') {
     return (
       <>
-        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-snug sm:mt-4 sm:text-3xl">{q.prompt}</h2>
-        <div className="mt-6 grid gap-3">
+        <h2 className={heading}>{prompt}</h2>
+        {alt && <p className="mt-1 text-xs text-navy-700/60">{alt}</p>}
+        <div className="mt-5 grid gap-2.5 sm:gap-3">
           {q.options.map((opt, i) => (
             <motion.button key={i} whileTap={{ scale: 0.98 }} onClick={() => onAnswer(i)}
               className={cn('flex items-center gap-3 rounded-xl p-3.5 text-left ring-1 transition-colors sm:gap-4 sm:p-4',
                 value === i ? 'bg-navy-900 text-ivory ring-navy-900' : 'bg-white ring-navy-900/10 hover:bg-gold-100/60 hover:ring-gold-400')}>
               <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm font-bold', value === i ? 'bg-gold-400 text-navy-950' : 'bg-ivory-200')}>{String.fromCharCode(65 + i)}</span>
-              <span className="font-medium">{opt}</span>
+              <span className="font-medium">{tr(opt, q.te?.options?.[i])}</span>
             </motion.button>
           ))}
         </div>
@@ -387,13 +398,14 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   if (q.category === 'tf') {
     return (
       <>
-        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-snug sm:mt-4 sm:text-3xl">{q.prompt}</h2>
-        <div className="mt-6 grid grid-cols-2 gap-3">
+        <h2 className={heading}>{prompt}</h2>
+        {alt && <p className="mt-1 text-xs text-navy-700/60">{alt}</p>}
+        <div className="mt-5 grid grid-cols-2 gap-3">
           {[true, false].map((v) => (
             <motion.button key={String(v)} whileTap={{ scale: 0.97 }} onClick={() => onAnswer(v)}
-              className={cn('rounded-2xl p-6 text-xl font-bold ring-1 transition-colors',
+              className={cn('rounded-2xl p-5 text-xl font-bold ring-1 transition-colors sm:p-6',
                 value === v ? 'bg-navy-900 text-ivory ring-navy-900' : 'bg-white ring-navy-900/10 hover:bg-gold-100/60')}>
-              {v ? 'True' : 'False'}
+              {v ? t('trueWord') : t('falseWord')}
             </motion.button>
           ))}
         </div>
@@ -402,17 +414,19 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   }
 
   if (q.category === 'fill') {
-    const [before, after] = q.prompt.split('____');
+    const [before, after] = prompt.split('____');
     return (
       <>
-        <h2 className="mt-3 font-display text-[1.45rem] font-semibold leading-relaxed sm:mt-4 sm:text-3xl">
+        <h2 className={cn(heading, 'leading-relaxed')}>
           {before}
-          <span className="mx-1 inline-block min-w-[120px] border-b-2 border-gold-500 px-1 text-gold-700">{typeof value === 'string' && value ? value : ' '}</span>
+          <span className="mx-1 inline-block min-w-[110px] border-b-2 border-gold-500 px-1 text-gold-700">{typeof value === 'string' && value ? value : '\u00a0'}</span>
           {after}
         </h2>
-        <label className="label mt-6" htmlFor={`fill-${q.id}`}>Your answer</label>
-        <input id={`fill-${q.id}`} className="input text-lg" autoComplete="off" placeholder="Type the missing word(s)"
+        {alt && <p className="mt-1 text-xs text-navy-700/60">{alt}</p>}
+        <label className="label mt-5" htmlFor={`fill-${q.id}`}>{t('yourAnswer')}</label>
+        <input id={`fill-${q.id}`} className="input text-lg" autoComplete="off" placeholder={t('typeAnswer')}
           value={typeof value === 'string' ? value : ''} onChange={(e) => onAnswer(e.target.value)} maxLength={80} />
+        <p className="mt-1.5 text-[11px] text-navy-700/60">{tr('English or Telugu answers are both accepted.', 'ఇంగ్లీష్ లేదా తెలుగులో జవాబు రాయవచ్చు.')}</p>
       </>
     );
   }
@@ -422,10 +436,10 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
   const usedBy = (optId: string) => matchQs.find((m) => m.id !== q.id && answers[m.id] === optId);
   return (
     <>
-      <p className="mt-4 text-sm text-navy-700/70">Match the item on the left with the correct answer on the right.</p>
+      <p className="mt-3 text-sm text-navy-700/70">{t('matchHelp')}</p>
       <div className="mt-3 rounded-2xl bg-navy-900 p-4 text-ivory sm:p-5">
-        <div className="text-[10px] font-semibold uppercase tracking-[.16em] text-gold-300">Match</div>
-        <h2 className="mt-1 font-display text-[1.45rem] font-semibold leading-snug sm:text-3xl">{q.prompt}</h2>
+        <div className="text-[10px] font-semibold uppercase tracking-[.16em] text-gold-300">{tr('Match', 'జత')}</div>
+        <h2 className="mt-1 font-display text-[1.4rem] font-semibold leading-snug sm:text-3xl">{prompt}</h2>
       </div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {lesson.matchOptions.map((o) => {
@@ -433,23 +447,26 @@ function QuestionBody({ q, lesson, answers, onAnswer }: { q: PublicQuestion; les
           const selected = value === o.id;
           return (
             <motion.button key={o.id} whileTap={{ scale: 0.97 }} onClick={() => onAnswer(selected ? null : o.id)}
-              className={cn('relative rounded-xl p-4 text-left text-sm font-medium ring-1 transition-colors',
+              className={cn('relative rounded-xl p-3.5 text-left text-sm font-medium ring-1 transition-colors sm:p-4',
                 selected ? 'bg-gold-400 text-navy-950 ring-gold-500' : taken ? 'bg-ivory-200 text-navy-700/50 ring-navy-900/5' : 'bg-white ring-navy-900/10 hover:bg-gold-100/60')}>
-              {o.text}
-              {taken && !selected && <span className="mt-1 block text-[10px] font-semibold uppercase">Used for: {taken.prompt}</span>}
+              {tr(o.text, o.te)}
+              {taken && !selected && <span className="mt-1 block text-[10px] font-semibold uppercase">{tr('Used for', 'వాడారు')}: {tr(taken.prompt, taken.te?.prompt)}</span>}
             </motion.button>
           );
         })}
       </div>
       <div className="mt-5 rounded-xl bg-ivory-200 p-4">
-        <div className="mb-2 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">Your matches so far</div>
+        <div className="mb-2 text-[10px] font-semibold uppercase tracking-[.14em] text-navy-700/60">{tr('Your matches so far', 'ఇప్పటివరకు మీ జతలు')}</div>
         <ul className="space-y-1 text-sm">
-          {matchQs.map((m) => (
-            <li key={m.id} className={cn('flex justify-between gap-3', m.id === q.id && 'font-semibold')}>
-              <span>{m.prompt}</span>
-              <span className="text-right text-navy-700/80">{lesson.matchOptions.find((o) => o.id === answers[m.id])?.text ?? '—'}</span>
-            </li>
-          ))}
+          {matchQs.map((m) => {
+            const o = lesson.matchOptions.find((x) => x.id === answers[m.id]);
+            return (
+              <li key={m.id} className={cn('flex justify-between gap-3', m.id === q.id && 'font-semibold')}>
+                <span>{tr(m.prompt, m.te?.prompt)}</span>
+                <span className="text-right text-navy-700/80">{o ? tr(o.text, o.te) : '—'}</span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>

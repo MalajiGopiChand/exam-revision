@@ -3,10 +3,16 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, History, LayoutDashboard, LogOut, Repeat2 } from 'lucide-react';
 import { useSession } from '../lib/session';
+import { LangToggle, useI18n, useT } from '../lib/i18n';
+import { BOOKS } from '../../shared/books';
 import { cn } from '../lib/format';
 import { Cross } from './Illustrations';
 
 export function Brand({ light = false }: { light?: boolean }) {
+  const { student } = useSession();
+  const { tr } = useI18n();
+  const book = student ? BOOKS[student.book] : null;
+  const sub = book ? tr(`${book.id === 'senior' ? 'Seniors' : 'Juniors'} · ${book.grades.replace('Classes ', '')}`, `${book.id === 'senior' ? 'సీనియర్స్' : 'జూనియర్స్'} · ${book.gradesTe}`) : tr('Sunday School', 'సండే స్కూల్');
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 shadow-gold">
@@ -14,20 +20,21 @@ export function Brand({ light = false }: { light?: boolean }) {
       </span>
       <span className="min-w-0 leading-none">
         <span className={cn('block truncate font-display text-[17px] font-bold tracking-wide sm:text-lg', light ? 'text-ivory' : 'text-navy-900')}>Bethel Bible Academy</span>
-        <span className={cn('block truncate text-[9px] font-semibold uppercase tracking-[.2em] sm:text-[10px]', light ? 'text-gold-300' : 'text-gold-700')}>Senior Sunday School</span>
+        <span className={cn('block truncate text-[9px] font-semibold uppercase tracking-[.16em] sm:text-[10px]', light ? 'text-gold-300' : 'text-gold-700')}>{sub}</span>
       </span>
     </Link>
   );
 }
 
 const NAV = [
-  { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
-  { to: '/lessons', label: 'Lessons', short: 'Lessons', icon: BookOpen },
-  { to: '/history', label: 'Scorecards', short: 'Results', icon: History },
-];
+  { to: '/dashboard', label: 'dashboard', short: 'home', icon: LayoutDashboard },
+  { to: '/lessons', label: 'lessons', short: 'lessons', icon: BookOpen },
+  { to: '/history', label: 'scorecards', short: 'results', icon: History },
+] as const;
 
 export function StudentLayout({ children }: { children: ReactNode }) {
   const { student, switchStudent, offline, refresh } = useSession();
+  const t = useT();
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
 
@@ -47,24 +54,25 @@ export function StudentLayout({ children }: { children: ReactNode }) {
               <NavLink key={to} to={to}
                 className={({ isActive }) => cn('flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                   isActive ? 'bg-navy-900 text-ivory' : 'text-navy-800 hover:bg-navy-900/5')}>
-                <Icon className="h-4 w-4" /> {label}
+                <Icon className="h-4 w-4" /> {t(label)}
               </NavLink>
             ))}
           </nav>
           <div className="hidden items-center gap-3 md:flex">
+            <LangToggle />
             {student && (
               <div className="text-right leading-tight">
                 <div className="text-sm font-semibold">{student.studentName}</div>
-                <div className="text-[11px] text-navy-700/70">ID {student.rollNumber}</div>
+                <div className="text-[11px] text-navy-700/70">{t('studentId')} {student.rollNumber}</div>
               </div>
             )}
             <button className="btn-ghost btn-sm" onClick={() => setConfirming(true)}>
-              <Repeat2 className="h-4 w-4" /> Switch Student
+              <Repeat2 className="h-4 w-4" /> {t('switchStudent')}
             </button>
           </div>
           {student && (
             <div className="flex shrink-0 items-center gap-2 md:hidden" title={student.studentName}>
-              <span className="text-right text-[11px] leading-tight text-navy-700/70">ID<br /><b className="text-navy-900">{student.rollNumber}</b></span>
+              <LangToggle />
               <span className="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-xs font-bold text-gold-300">{initials}</span>
             </div>
           )}
@@ -93,13 +101,13 @@ export function StudentLayout({ children }: { children: ReactNode }) {
                 <>
                   {isActive && <motion.span layoutId="tab-pill" className="absolute inset-x-5 top-0 h-[3px] rounded-b-full bg-gold-500" />}
                   <Icon className={cn('h-5 w-5', isActive && 'text-gold-600')} />
-                  {short}
+                  {t(short)}
                 </>
               )}
             </NavLink>
           ))}
           <button onClick={() => setConfirming(true)} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold text-navy-700/55">
-            <Repeat2 className="h-5 w-5" /> Switch
+            <Repeat2 className="h-5 w-5" /> {t('switch')}
           </button>
         </div>
       </nav>

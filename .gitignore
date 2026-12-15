@@ -12,4 +12,4 @@ service-account*.json
 *-firebase-adminsdk-*.json
 exports/
 # Authored lessons include the answer keys — keep them private (encrypted copy is built into api/_lib/generated)
-content/lessons/
+content/*/lessons/

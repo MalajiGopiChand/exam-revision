@@ -5,6 +5,12 @@
 @layer base {
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   body { @apply bg-ivory text-navy-900 font-sans; }
+  /* Telugu text: a font with full Telugu glyphs, and a little more line height for vowel signs */
+  .lang-te body, .te { font-family: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif; }
+  .lang-te h1, .lang-te h2, .lang-te h3, .lang-te .font-display, .te-display { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 0; }
+  .lang-te .prose-lesson p { line-height: 1.9; }
+  /* letter-spacing splits Telugu conjuncts — keep it off in Telugu mode */
+  .lang-te *, .te { letter-spacing: 0 !important; }
   h1, h2, h3 { @apply font-display; text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid #cfa03c; outline-offset: 2px; }

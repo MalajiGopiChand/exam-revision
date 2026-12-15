@@ -1,0 +1,1109 @@
+{
+ "book": "senior",
+ "schedule": [
+  {
+   "week": 1,
+   "date": "04 Jan 2026",
+   "title": "Promise Card",
+   "titleTe": "వాగ్దాన కార్డు",
+   "type": "programme"
+  },
+  {
+   "week": 2,
+   "date": "11 Jan 2026",
+   "title": "The Bible — Poetry",
+   "titleTe": "బైబిల్ — కావ్య గ్రంథాలు",
+   "type": "lesson",
+   "lessonId": "sr-b1"
+  },
+  {
+   "week": 3,
+   "date": "18 Jan 2026",
+   "title": "David Is Anointed King",
+   "titleTe": "దావీదు రాజుగా అభిషేకించబడుట",
+   "type": "lesson",
+   "lessonId": "sr-d1"
+  },
+  {
+   "week": 4,
+   "date": "25 Jan 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A1"
+  },
+  {
+   "week": 5,
+   "date": "01 Feb 2026",
+   "title": "The Bible — The Major Prophets",
+   "titleTe": "బైబిల్ — ప్రధాన ప్రవక్తలు",
+   "type": "lesson",
+   "lessonId": "sr-b2"
+  },
+  {
+   "week": 6,
+   "date": "08 Feb 2026",
+   "title": "Jesus Begins His Ministry",
+   "titleTe": "యేసు తన పరిచర్యను ప్రారంభించుట",
+   "type": "lesson",
+   "lessonId": "sr-j1"
+  },
+  {
+   "week": 7,
+   "date": "15 Feb 2026",
+   "title": "Isobel Kuhn — Learn to Put God First",
+   "titleTe": "ఇసబెల్ కూన్ — దేవునికి మొదటి స్థానం ఇవ్వడం నేర్చుకో",
+   "type": "lesson",
+   "lessonId": "sr-mn1"
+  },
+  {
+   "week": 8,
+   "date": "22 Feb 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A2"
+  },
+  {
+   "week": 9,
+   "date": "01 Mar 2026",
+   "title": "The Bible — The Gospels",
+   "titleTe": "బైబిల్ — సువార్తలు",
+   "type": "lesson",
+   "lessonId": "sr-b3"
+  },
+  {
+   "week": 10,
+   "date": "08 Mar 2026",
+   "title": "The Purpose of Jesus' Ministry",
+   "titleTe": "యేసు పరిచర్య ఉద్దేశం",
+   "type": "lesson",
+   "lessonId": "sr-j2"
+  },
+  {
+   "week": 11,
+   "date": "15 Mar 2026",
+   "title": "Jesus Spreads His Teaching",
+   "titleTe": "యేసు తన బోధను వ్యాపింపజేయుట",
+   "type": "lesson",
+   "lessonId": "sr-j3"
+  },
+  {
+   "week": 12,
+   "date": "22 Mar 2026",
+   "title": "Missionary (Teacher Choice)",
+   "titleTe": "మిషనరీ (ఉపాధ్యాయుని ఎంపిక)",
+   "type": "programme"
+  },
+  {
+   "week": 13,
+   "date": "29 Mar 2026",
+   "title": "Palm Sunday and Holy Week",
+   "titleTe": "మట్టల ఆదివారం, పరిశుద్ధ వారం",
+   "type": "programme"
+  },
+  {
+   "week": 14,
+   "date": "05 Apr 2026",
+   "title": "Good Friday and Easter — Jesus' Death and Resurrection",
+   "titleTe": "గుడ్ ఫ్రైడే, ఈస్టర్ — యేసు మరణం, పునరుత్థానం",
+   "type": "programme"
+  },
+  {
+   "week": 15,
+   "date": "12 Apr 2026",
+   "title": "Moses Dishonors God",
+   "titleTe": "మోషే దేవుని ఘనపరచకపోవుట",
+   "type": "lesson",
+   "lessonId": "sr-m1"
+  },
+  {
+   "week": 16,
+   "date": "19 Apr 2026",
+   "title": "Dr. Henry Harris Jessup — Missionary to Syria",
+   "titleTe": "డా. హెన్రీ హారిస్ జెస్సప్ — సిరియా మిషనరీ",
+   "type": "lesson",
+   "lessonId": "sr-mn2"
+  },
+  {
+   "week": 17,
+   "date": "26 Apr 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A3"
+  },
+  {
+   "week": 18,
+   "date": "03 May 2026",
+   "title": "David Made King of Israel",
+   "titleTe": "దావీదు ఇశ్రాయేలు అంతటికి రాజగుట",
+   "type": "lesson",
+   "lessonId": "sr-d2"
+  },
+  {
+   "week": 19,
+   "date": "10 May 2026",
+   "title": "Principles of Jesus' Kingdom",
+   "titleTe": "యేసు రాజ్య సూత్రాలు",
+   "type": "lesson",
+   "lessonId": "sr-j4"
+  },
+  {
+   "week": 20,
+   "date": "17 May 2026",
+   "title": "Disaster While Moving the Ark",
+   "titleTe": "మందసమును తరలించుచుండగా విపత్తు",
+   "type": "lesson",
+   "lessonId": "sr-d3"
+  },
+  {
+   "week": 21,
+   "date": "24 May 2026",
+   "title": "Dr. John Dreisbach — Modern Missionary & Surgeon",
+   "titleTe": "డా. జాన్ డ్రైస్‌బాక్ — ఆధునిక మిషనరీ, శస్త్రవైద్యుడు",
+   "type": "lesson",
+   "lessonId": "sr-mn3"
+  },
+  {
+   "week": 22,
+   "date": "31 May 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A4"
+  },
+  {
+   "week": 23,
+   "date": "07 Jun 2026",
+   "title": "God's Way for Moving the Ark",
+   "titleTe": "మందసమును తరలించుటకు దేవుని మార్గం",
+   "type": "lesson",
+   "lessonId": "sr-d4"
+  },
+  {
+   "week": 24,
+   "date": "14 Jun 2026",
+   "title": "A House for God, a House for David",
+   "titleTe": "దేవునికి ఒక మందిరం, దావీదుకు ఒక సంతతి",
+   "type": "lesson",
+   "lessonId": "sr-d5"
+  },
+  {
+   "week": 25,
+   "date": "21 Jun 2026",
+   "title": "James Hannington — The Lion-hearted Bishop of Africa",
+   "titleTe": "జేమ్స్ హానింగ్టన్ — ఆఫ్రికా సింహహృదయ బిషప్",
+   "type": "lesson",
+   "lessonId": "sr-mn4"
+  },
+  {
+   "week": 26,
+   "date": "28 Jun 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A5"
+  },
+  {
+   "week": 27,
+   "date": "05 Jul 2026",
+   "title": "Death by Fiery Serpents",
+   "titleTe": "తాపకరమైన సర్పముల వలన మరణం",
+   "type": "lesson",
+   "lessonId": "sr-m2"
+  },
+  {
+   "week": 28,
+   "date": "12 Jul 2026",
+   "title": "The Death of Moses",
+   "titleTe": "మోషే మరణం",
+   "type": "lesson",
+   "lessonId": "sr-m3"
+  },
+  {
+   "week": 29,
+   "date": "19 Jul 2026",
+   "title": "Thomas Mayhew — Age Is No Barrier",
+   "titleTe": "థామస్ మేహ్యూ — సేవకు వయసు అడ్డు కాదు",
+   "type": "lesson",
+   "lessonId": "sr-mn5"
+  },
+  {
+   "week": 30,
+   "date": "26 Jul 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A6"
+  },
+  {
+   "week": 31,
+   "date": "02 Aug 2026",
+   "title": "Joshua Becomes Leader",
+   "titleTe": "యెహోషువ నాయకుడగుట",
+   "type": "lesson",
+   "lessonId": "sr-m4"
+  },
+  {
+   "week": 32,
+   "date": "09 Aug 2026",
+   "title": "Victory at Jericho",
+   "titleTe": "యెరికో వద్ద విజయం",
+   "type": "lesson",
+   "lessonId": "sr-m5"
+  },
+  {
+   "week": 33,
+   "date": "16 Aug 2026",
+   "title": "King David Keeps a Promise",
+   "titleTe": "దావీదు రాజు తన మాట నిలుపుకొనుట",
+   "type": "lesson",
+   "lessonId": "sr-d6"
+  },
+  {
+   "week": 34,
+   "date": "23 Aug 2026",
+   "title": "Rosalind Goforth — Answer to a Mother's Prayer",
+   "titleTe": "రోసలిండ్ గోఫోర్త్ — తల్లి ప్రార్థనకు జవాబు",
+   "type": "lesson",
+   "lessonId": "sr-mn6"
+  },
+  {
+   "week": 35,
+   "date": "30 Aug 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A7"
+  },
+  {
+   "week": 36,
+   "date": "06 Sep 2026",
+   "title": "The Bible — The Minor Prophets",
+   "titleTe": "బైబిల్ — చిన్న ప్రవక్తలు",
+   "type": "lesson",
+   "lessonId": "sr-b5"
+  },
+  {
+   "week": 37,
+   "date": "13 Sep 2026",
+   "title": "Jesus Meets Opposition",
+   "titleTe": "యేసు వ్యతిరేకతను ఎదుర్కొనుట",
+   "type": "lesson",
+   "lessonId": "sr-j5"
+  },
+  {
+   "week": 38,
+   "date": "20 Sep 2026",
+   "title": "Martin and Gracia Burnham — Faith Through Trial",
+   "titleTe": "మార్టిన్, గ్రేసియా బర్న్‌హామ్ — శ్రమలో విశ్వాసం",
+   "type": "lesson",
+   "lessonId": "sr-mn7"
+  },
+  {
+   "week": 39,
+   "date": "27 Sep 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A8"
+  },
+  {
+   "week": 40,
+   "date": "04 Oct 2026",
+   "title": "The Bible — The Epistles of Paul",
+   "titleTe": "బైబిల్ — పౌలు పత్రికలు",
+   "type": "lesson",
+   "lessonId": "sr-b6"
+  },
+  {
+   "week": 41,
+   "date": "11 Oct 2026",
+   "title": "Faith Brings Action",
+   "titleTe": "విశ్వాసం క్రియను తెస్తుంది",
+   "type": "lesson",
+   "lessonId": "sr-j6"
+  },
+  {
+   "week": 42,
+   "date": "18 Oct 2026",
+   "title": "Gladys Aylward — The Small Woman with Big Faith",
+   "titleTe": "గ్లాడిస్ ఐల్వర్డ్ — గొప్ప విశ్వాసం గల చిన్న స్త్రీ",
+   "type": "lesson",
+   "lessonId": "sr-mn8"
+  },
+  {
+   "week": 43,
+   "date": "25 Oct 2026",
+   "title": "Activity Day",
+   "titleTe": "కార్యకలాపాల దినం",
+   "type": "programme",
+   "note": "A9"
+  },
+  {
+   "week": 44,
+   "date": "01 Nov 2026",
+   "title": "The Bible — The General Epistles",
+   "titleTe": "బైబిల్ — సాధారణ పత్రికలు",
+   "type": "lesson",
+   "lessonId": "sr-b7"
+  },
+  {
+   "week": 45,
+   "date": "08 Nov 2026",
+   "title": "Punishment for Numbering Israel",
+   "titleTe": "ఇశ్రాయేలును లెక్కించినందుకు శిక్ష",
+   "type": "lesson",
+   "lessonId": "sr-m7"
+  },
+  {
+   "week": 46,
+   "date": "15 Nov 2026",
+   "title": "Jesus Sowed Good Seed (Part 1)",
+   "titleTe": "యేసు మంచి విత్తనం విత్తెను (1వ భాగం)",
+   "type": "lesson",
+   "lessonId": "sr-j7-1"
+  },
+  {
+   "week": 47,
+   "date": "22 Nov 2026",
+   "title": "Jesus Sowed Good Seed (Part 2)",
+   "titleTe": "యేసు మంచి విత్తనం విత్తెను (2వ భాగం)",
+   "type": "lesson",
+   "lessonId": "sr-j7-2"
+  },
+  {
+   "week": 48,
+   "date": "29 Nov 2026",
+   "title": "Revision",
+   "titleTe": "పునశ్చరణ",
+   "type": "review"
+  },
+  {
+   "week": 49,
+   "date": "06 Dec 2026",
+   "title": "Revision",
+   "titleTe": "పునశ్చరణ",
+   "type": "review"
+  },
+  {
+   "week": 50,
+   "date": "13 Dec 2026",
+   "title": "Exam Day",
+   "titleTe": "పరీక్ష దినం",
+   "type": "review"
+  },
+  {
+   "week": 51,
+   "date": "20 Dec 2026",
+   "title": "Christmas Special Lesson (Teacher Choice)",
+   "titleTe": "క్రిస్మస్ ప్రత్యేక పాఠం (ఉపాధ్యాయుని ఎంపిక)",
+   "type": "programme"
+  },
+  {
+   "week": 52,
+   "date": "27 Dec 2026",
+   "title": "Teacher Choice",
+   "titleTe": "ఉపాధ్యాయుని ఎంపిక",
+   "type": "programme"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "sr-b1",
+   "book": "senior",
+   "number": 2,
+   "title": "The Bible — Poetry",
+   "titleTe": "బైబిల్ — కావ్య గ్రంథాలు",
+   "theme": "The Bible",
+   "date": "11 January 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "The five books of poetry — Job, Psalms, Proverbs, Ecclesiastes and Song of Solomon — are the 'Books of Wisdom'. They teach God-given wisdom ('skill for living') for everyday life.",
+   "summaryTe": "యోబు, కీర్తనలు, సామెతలు, ప్రసంగి, పరమగీతము — ఈ ఐదు కావ్య గ్రంథాలను 'జ్ఞాన గ్రంథాలు' అంటారు. దేవుడు ఇచ్చే జ్ఞానంతో ('జీవించే నైపుణ్యం') ప్రతిరోజూ ఎలా బ్రతకాలో ఇవి నేర్పుతాయి.",
+   "workbookPages": [
+    5,
+    6,
+    7
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-d1",
+   "book": "senior",
+   "number": 3,
+   "title": "David Is Anointed King",
+   "titleTe": "దావీదు రాజుగా అభిషేకించబడుట",
+   "theme": "David",
+   "date": "18 January 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "1 Samuel 16"
+   ],
+   "summary": "God sent Samuel to Jesse's house in Bethlehem. Seven sons passed by, but God chose the youngest, David the shepherd, because the LORD looks on the heart.",
+   "summaryTe": "దేవుడు సమూయేలును బేత్లెహేములోని యెష్షయి ఇంటికి పంపాడు. ఏడుగురు కుమారులు ముందుకు వచ్చారు, కానీ యెహోవా హృదయాన్ని చూస్తాడు కాబట్టి చిన్నవాడైన గొర్రెల కాపరి దావీదును దేవుడు ఎన్నుకున్నాడు.",
+   "workbookPages": [
+    9,
+    10
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-b2",
+   "book": "senior",
+   "number": 5,
+   "title": "The Bible — The Major Prophets",
+   "titleTe": "బైబిల్ — ప్రధాన ప్రవక్తలు",
+   "theme": "The Bible",
+   "date": "01 February 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "The last 17 books of the Old Testament are books of prophecy. The first five — Isaiah, Jeremiah, Lamentations, Ezekiel and Daniel — are the Major Prophets. Prophets were God's mouthpiece and watchmen over Israel.",
+   "summaryTe": "పాత నిబంధనలోని చివరి 17 గ్రంథాలు ప్రవచన గ్రంథాలు. మొదటి ఐదు — యెషయా, యిర్మీయా, విలాపవాక్యములు, యెహెజ్కేలు, దానియేలు — ప్రధాన ప్రవక్తలు. ప్రవక్తలు దేవుని నోరుగా, ఇశ్రాయేలుకు కావలివారుగా ఉన్నారు.",
+   "workbookPages": [
+    13,
+    14,
+    15
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-j1",
+   "book": "senior",
+   "number": 6,
+   "title": "Jesus Begins His Ministry",
+   "titleTe": "యేసు తన పరిచర్యను ప్రారంభించుట",
+   "theme": "Jesus",
+   "date": "08 February 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 1"
+   ],
+   "summary": "In Mark 1, John the Baptist prepares the way. Jesus is baptized, receives the Holy Spirit, overcomes temptation, preaches 'repent and believe', calls four fishermen and shows His power.",
+   "summaryTe": "మార్కు 1 లో బాప్తిస్మమిచ్చు యోహాను మార్గం సిద్ధపరుస్తాడు. యేసు బాప్తిస్మం పొంది, పరిశుద్ధాత్మను పొంది, శోధనను జయించి, 'మారుమనస్సు పొంది సువార్త నమ్ముడి' అని ప్రకటించి, నలుగురు జాలరులను పిలిచి, తన శక్తిని చూపాడు.",
+   "workbookPages": [
+    16,
+    17
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn1",
+   "book": "senior",
+   "number": 7,
+   "title": "Isobel Kuhn — Learn to Put God First",
+   "titleTe": "ఇసబెల్ కూన్ — దేవునికి మొదటి స్థానం ఇవ్వడం నేర్చుకో",
+   "theme": "Missionary",
+   "date": "15 February 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Isobel Kuhn, born in Canada in 1901, doubted God as a teenager but surrendered her life to Jesus at university. She spent an hour every day with God, overcame rejection, and served the Lisu tribe in China, where a strong church was born.",
+   "summaryTe": "1901 లో కెనడాలో పుట్టిన ఇసబెల్ కూన్ యుక్తవయసులో దేవుని గురించి సందేహించింది, కానీ విశ్వవిద్యాలయంలో తన జీవితాన్ని యేసుకు అర్పించింది. ప్రతిరోజూ ఒక గంట దేవునితో గడిపింది, తిరస్కరణలను అధిగమించి చైనాలోని లీసు తెగ మధ్య సేవ చేసింది; అక్కడ బలమైన సంఘం ఏర్పడింది.",
+   "workbookPages": [
+    124
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-b3",
+   "book": "senior",
+   "number": 9,
+   "title": "The Bible — The Gospels",
+   "titleTe": "బైబిల్ — సువార్తలు",
+   "theme": "The Bible",
+   "date": "01 March 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "The first four New Testament books — Matthew, Mark, Luke and John — are the Gospels, the 'good news' of Jesus Christ. Four writers with four audiences give one complete picture of Christ.",
+   "summaryTe": "కొత్త నిబంధనలోని మొదటి నాలుగు గ్రంథాలు — మత్తయి, మార్కు, లూకా, యోహాను — సువార్తలు, అంటే యేసుక్రీస్తు గురించిన 'శుభవార్త'. నలుగురు రచయితలు, నాలుగు వేర్వేరు ప్రజల కోసం రాసి, క్రీస్తు సంపూర్ణ చిత్రాన్ని ఇస్తారు.",
+   "workbookPages": [
+    23,
+    24,
+    25
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-j2",
+   "book": "senior",
+   "number": 10,
+   "title": "The Purpose of Jesus' Ministry",
+   "titleTe": "యేసు పరిచర్య ఉద్దేశం",
+   "theme": "Jesus",
+   "date": "08 March 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 2"
+   ],
+   "summary": "In Mark 2, four friends lower a palsied man through a roof. Jesus forgives his sins and heals him, eats with sinners, and explains the new dispensation — the Son of man is Lord of the Sabbath.",
+   "summaryTe": "మార్కు 2 లో నలుగురు స్నేహితులు పక్షవాయువు గలవానిని పైకప్పు ద్వారా దించారు. యేసు అతని పాపాలు క్షమించి స్వస్థపరిచాడు, పాపులతో భోజనం చేశాడు, కొత్త యుగం గురించి వివరించాడు — మనుష్యకుమారుడు విశ్రాంతి దినానికి ప్రభువు.",
+   "workbookPages": [
+    26,
+    27
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-j3",
+   "book": "senior",
+   "number": 11,
+   "title": "Jesus Spreads His Teaching",
+   "titleTe": "యేసు తన బోధను వ్యాపింపజేయుట",
+   "theme": "Jesus",
+   "date": "15 March 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 6:1-29"
+   ],
+   "summary": "In Mark 6, unbelief in Nazareth hinders Jesus' mighty works. He sends out the twelve to preach repentance and heal, and Herod, troubled by guilt, fears that John the Baptist has risen.",
+   "summaryTe": "మార్కు 6 లో నజరేతులోని అవిశ్వాసం యేసు గొప్ప కార్యాలకు అడ్డుపడింది. ఆయన పన్నెండుమందిని మారుమనస్సు ప్రకటించడానికి, స్వస్థపరచడానికి పంపాడు. అపరాధ భావంతో హేరోదు, బాప్తిస్మమిచ్చు యోహాను లేచాడని భయపడ్డాడు.",
+   "workbookPages": [
+    29,
+    30
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-m1",
+   "book": "senior",
+   "number": 15,
+   "title": "Moses Dishonors God",
+   "titleTe": "మోషే దేవుని ఘనపరచకపోవుట",
+   "theme": "Moses",
+   "date": "12 April 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Numbers 20:1-13"
+   ],
+   "summary": "At Meribah, Israel complained for water. God told Moses to speak to the rock, but in anger Moses struck it twice. Because he did not sanctify God, he could not lead Israel into Canaan.",
+   "summaryTe": "మెరీబా దగ్గర ఇశ్రాయేలీయులు నీళ్ళ కోసం సణిగారు. బండతో మాట్లాడమని దేవుడు మోషేకు చెప్పాడు, కానీ కోపంతో మోషే దానిని రెండుసార్లు కొట్టాడు. దేవుని పరిశుద్ధపరచనందుకు అతడు ఇశ్రాయేలును కనానులోకి నడిపించలేకపోయాడు.",
+   "workbookPages": [
+    38,
+    39
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn2",
+   "book": "senior",
+   "number": 16,
+   "title": "Dr. Henry Harris Jessup — Missionary to Syria",
+   "titleTe": "డా. హెన్రీ హారిస్ జెస్సప్ — సిరియా మిషనరీ",
+   "theme": "Missionary",
+   "date": "19 April 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Henry Harris Jessup, born in 1832 in Pennsylvania to a praying family, was called to missions at 20. He studied theology, medicine and dentistry, then served in Syria for 54 years — preaching, teaching, organizing churches and printing the Scriptures in Arabic.",
+   "summaryTe": "1832 లో పెన్సిల్వేనియాలో ప్రార్థన గల కుటుంబంలో పుట్టిన హెన్రీ హారిస్ జెస్సప్ 20 ఏళ్ళ వయసులో మిషనరీ పిలుపు పొందాడు. దైవశాస్త్రం, వైద్యం, దంతవైద్యం చదివి సిరియాలో 54 సంవత్సరాలు సేవ చేశాడు — ప్రకటించాడు, బోధించాడు, సంఘాలు ఏర్పాటు చేశాడు, అరబిక్‌లో లేఖనాలు ముద్రించాడు.",
+   "workbookPages": [
+    124,
+    125
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-d2",
+   "book": "senior",
+   "number": 18,
+   "title": "David Made King of Israel",
+   "titleTe": "దావీదు ఇశ్రాయేలు అంతటికి రాజగుట",
+   "theme": "David",
+   "date": "03 May 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "2 Samuel 3:8-11, 27-32",
+    "5:1-12"
+   ],
+   "summary": "Abner turned the kingdom toward David but was slain by Joab; David mourned him. The elders of Israel anointed David king at Hebron, and he took Zion. David grew great because the LORD of hosts was with him.",
+   "summaryTe": "అబ్నేరు రాజ్యాన్ని దావీదు వైపు తిప్పాడు, కానీ యోవాబు అతన్ని చంపాడు; దావీదు అతని కోసం దుఃఖించాడు. ఇశ్రాయేలు పెద్దలు హెబ్రోనులో దావీదును రాజుగా అభిషేకించారు, అతడు సీయోనును పట్టుకున్నాడు. సైన్యముల దేవుడైన యెహోవా తోడుగా ఉన్నందున దావీదు గొప్పవాడయ్యాడు.",
+   "workbookPages": [
+    45,
+    46
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-j4",
+   "book": "senior",
+   "number": 19,
+   "title": "Principles of Jesus' Kingdom",
+   "titleTe": "యేసు రాజ్య సూత్రాలు",
+   "theme": "Jesus",
+   "date": "10 May 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 3:22-35"
+   ],
+   "summary": "In Mark 3, critics say Jesus casts out devils by Beelzebub. Jesus teaches that a divided kingdom cannot stand, warns against blasphemy of the Holy Ghost, and says whoever does God's will is His true family.",
+   "summaryTe": "మార్కు 3 లో, బయెల్జెబూలు ద్వారా యేసు దయ్యాలను వెళ్ళగొడుతున్నాడని విమర్శకులు అన్నారు. తనలో తాను వేరుపడిన రాజ్యం నిలువదని, పరిశుద్ధాత్మ దూషణకు క్షమాపణ లేదని, దేవుని చిత్తం చేసేవారే తన నిజమైన కుటుంబమని యేసు బోధించాడు.",
+   "workbookPages": [
+    48,
+    49
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-d3",
+   "book": "senior",
+   "number": 20,
+   "title": "Disaster While Moving the Ark",
+   "titleTe": "మందసమును తరలించుచుండగా విపత్తు",
+   "theme": "David",
+   "date": "17 May 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "1 Chronicles 13:1-14"
+   ],
+   "summary": "David planned with all Israel to bring the Ark from Kirjath-jearim, but carried it on a new cart. When the oxen stumbled, Uzza touched the Ark and God struck him dead. The Ark stayed at Obededom's house, and God blessed it.",
+   "summaryTe": "కిర్యత్యారీము నుండి మందసమును తేవడానికి దావీదు ఇశ్రాయేలంతటితో ఆలోచించాడు, కానీ దానిని కొత్త బండి మీద మోయించాడు. ఎద్దులు తడబడగా ఉజ్జా మందసమును ముట్టుకున్నాడు, దేవుడు అతన్ని మొత్తాడు. మందసము ఓబేదెదోము ఇంట్లో ఉండి, ఆ ఇల్లు ఆశీర్వదించబడింది.",
+   "workbookPages": [
+    51,
+    52
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn3",
+   "book": "senior",
+   "number": 21,
+   "title": "Dr. John Dreisbach — Modern Missionary & Surgeon",
+   "titleTe": "డా. జాన్ డ్రైస్‌బాక్ — ఆధునిక మిషనరీ, శస్త్రవైద్యుడు",
+   "theme": "Missionary",
+   "date": "24 May 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "After losing his father and brother young, John Dreisbach gave his life to Christ and became a medical missionary. With his wife Bettie he served in a leprosy hospital in Nigeria, restored hands and feet by surgery, founded Project Compassion, and served faithfully until 2009.",
+   "summaryTe": "చిన్నతనంలోనే తండ్రిని, సహోదరుని కోల్పోయిన జాన్ డ్రైస్‌బాక్ తన జీవితాన్ని క్రీస్తుకు అర్పించి వైద్య మిషనరీ అయ్యాడు. భార్య బెట్టీతో కలిసి నైజీరియాలో కుష్ఠు వైద్యశాలలో సేవ చేశాడు, శస్త్రచికిత్సలతో చేతులు, కాళ్ళు బాగుచేశాడు, ప్రాజెక్ట్ కంపాషన్ స్థాపించాడు, 2009 వరకు నమ్మకంగా సేవ చేశాడు.",
+   "workbookPages": [
+    125
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-d4",
+   "book": "senior",
+   "number": 23,
+   "title": "God's Way for Moving the Ark",
+   "titleTe": "మందసమును తరలించుటకు దేవుని మార్గం",
+   "theme": "David",
+   "date": "07 June 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "1 Chronicles 15:1-5, 11-15, 25-26",
+    "16:1",
+    "Romans 8:8-9"
+   ],
+   "summary": "David searched God's Law and learned that only the Levites should carry the Ark. Sanctified Levites carried it on their shoulders with the staves, and Israel brought it to Jerusalem with joy and worship.",
+   "summaryTe": "దావీదు దేవుని ధర్మశాస్త్రం పరిశోధించి లేవీయులు మాత్రమే మందసమును మోయాలని తెలుసుకున్నాడు. ప్రతిష్ఠించుకున్న లేవీయులు దండెలతో దానిని భుజాల మీద మోశారు; ఇశ్రాయేలు సంతోషంతో, ఆరాధనతో దానిని యెరూషలేముకు తెచ్చింది.",
+   "workbookPages": [
+    57,
+    58
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-d5",
+   "book": "senior",
+   "number": 24,
+   "title": "A House for God, a House for David",
+   "titleTe": "దేవునికి ఒక మందిరం, దావీదుకు ఒక సంతతి",
+   "theme": "David",
+   "date": "14 June 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "1 Chronicles 17:1-12, 16, 23-24",
+    "Isaiah 9:6-7",
+    "Luke 1:32"
+   ],
+   "summary": "David wanted to build a house for the Ark, but God said no through Nathan. Instead, God promised to build David a 'house' — a line of descendants ending in Jesus Christ, whose throne and kingdom (the Church) last forever.",
+   "summaryTe": "మందసము కోసం మందిరం కట్టాలని దావీదు కోరుకున్నాడు, కానీ నాతాను ద్వారా దేవుడు వద్దన్నాడు. బదులుగా దావీదుకు ఒక 'ఇల్లు' — యేసుక్రీస్తులో ముగిసే సంతతి — కడతానని దేవుడు వాగ్దానం చేశాడు; ఆయన సింహాసనం, రాజ్యం (సంఘం) నిత్యం నిలుస్తాయి.",
+   "workbookPages": [
+    60,
+    61
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn4",
+   "book": "senior",
+   "number": 25,
+   "title": "James Hannington — The Lion-hearted Bishop of Africa",
+   "titleTe": "జేమ్స్ హానింగ్టన్ — ఆఫ్రికా సింహహృదయ బిషప్",
+   "theme": "Missionary",
+   "date": "21 June 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "James Hannington, born in England in 1847 and nicknamed 'Mad Jim', surrendered to God at 21. He led a mission team to Africa in 1882, became Bishop of Equatorial Africa, and was killed in 1885 while opening a road to Uganda — declaring he gave his life for its people.",
+   "summaryTe": "1847 లో ఇంగ్లాండ్‌లో పుట్టి 'మ్యాడ్ జిమ్' అని పిలువబడిన జేమ్స్ హానింగ్టన్ 21 ఏళ్ళప్పుడు దేవునికి లొంగిపోయాడు. 1882 లో ఆఫ్రికాకు మిషన్ బృందాన్ని నడిపించి, భూమధ్య ఆఫ్రికా బిషప్ అయ్యాడు. 1885 లో ఉగాండాకు కొత్త మార్గం తెరుస్తుండగా చంపబడ్డాడు — ఉగాండా ప్రజల కోసం ప్రాణం అర్పిస్తున్నానని ప్రకటించాడు.",
+   "workbookPages": [
+    126
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-m2",
+   "book": "senior",
+   "number": 27,
+   "title": "Death by Fiery Serpents",
+   "titleTe": "తాపకరమైన సర్పముల వలన మరణం",
+   "theme": "Moses",
+   "date": "05 July 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Numbers 21:4-9",
+    "John 3:14-16"
+   ],
+   "summary": "Discouraged on the way around Edom, Israel spoke against God and Moses. God sent fiery serpents; the people confessed and Moses prayed. God told Moses to lift up a brass serpent — whoever looked lived. Jesus said He too must be lifted up (John 3:14-16).",
+   "summaryTe": "ఎదోము చుట్టూ తిరిగే దారిలో నిరుత్సాహపడిన ఇశ్రాయేలీయులు దేవునికి, మోషేకు విరోధంగా మాట్లాడారు. దేవుడు తాపకరమైన సర్పాలను పంపాడు; ప్రజలు పాపం ఒప్పుకోగా మోషే ప్రార్థించాడు. ఇత్తడి సర్పాన్ని స్తంభం మీద పెట్టమని దేవుడు చెప్పాడు — చూసినవారు బ్రతికారు. తాను కూడా ఎత్తబడాలని యేసు చెప్పాడు (యోహాను 3:14-16).",
+   "workbookPages": [
+    67,
+    68
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-m3",
+   "book": "senior",
+   "number": 28,
+   "title": "The Death of Moses",
+   "titleTe": "మోషే మరణం",
+   "theme": "Moses",
+   "date": "12 July 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Deuteronomy 34"
+   ],
+   "summary": "From Mount Nebo, God showed Moses the Promised Land. Moses died at 120, with eyes not dim, and the Lord buried him. Joshua, full of the spirit of wisdom, succeeded him. No prophet arose like Moses, whom the Lord knew face to face.",
+   "summaryTe": "నెబో కొండ మీది నుండి దేవుడు మోషేకు వాగ్దాన దేశాన్ని చూపించాడు. 120 ఏళ్ళ వయసులో, కన్ను మందగించకుండానే మోషే చనిపోయాడు; యెహోవా అతన్ని పాతిపెట్టాడు. జ్ఞానాత్మతో నిండిన యెహోషువ అతని స్థానంలో వచ్చాడు. యెహోవా ముఖాముఖిగా ఎరిగిన మోషే వంటి ప్రవక్త మరెవరూ లేడు.",
+   "workbookPages": [
+    70,
+    71
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn5",
+   "book": "senior",
+   "number": 29,
+   "title": "Thomas Mayhew — Age Is No Barrier",
+   "titleTe": "థామస్ మేహ్యూ — సేవకు వయసు అడ్డు కాదు",
+   "theme": "Missionary",
+   "date": "19 July 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Thomas Mayhew, Governor of Martha's Vineyard, dedicated his son to serve the Native Indians. After his son was lost at sea, he took over the mission at seventy, built the first Indian church with a native pastor, and served until ninety-three. Four generations continued the work.",
+   "summaryTe": "మార్తాస్ వినియార్డ్ గవర్నర్ థామస్ మేహ్యూ తన కుమారుని స్థానిక ఇండియన్లకు సేవ చేయడానికి సమర్పించాడు. కుమారుడు సముద్రంలో తప్పిపోయిన తర్వాత డెబ్బై ఏళ్ళ వయసులో మిషన్ బాధ్యత తీసుకుని, స్థానిక కాపరితో మొదటి ఇండియన్ సంఘాన్ని స్థాపించి, తొంభై మూడు ఏళ్ళ వరకు సేవ చేశాడు. నాలుగు తరాలు ఈ పని కొనసాగించాయి.",
+   "workbookPages": [
+    127
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-m4",
+   "book": "senior",
+   "number": 31,
+   "title": "Joshua Becomes Leader",
+   "titleTe": "యెహోషువ నాయకుడగుట",
+   "theme": "Moses",
+   "date": "02 August 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Joshua 1:1-9"
+   ],
+   "summary": "After Moses died, God spoke to Joshua: go over Jordan; every place your foot treads I have given you; as I was with Moses, so I will be with you. Be strong and courageous, keep the Law, meditate in it day and night.",
+   "summaryTe": "మోషే చనిపోయిన తర్వాత దేవుడు యెహోషువతో మాట్లాడాడు: యొర్దాను దాటుము; మీ అరకాలు మోపు ప్రతి స్థలం మీకు ఇచ్చితిని; నేను మోషేకు తోడైయున్నట్లు నీకును తోడైయుందును. బలము కలిగి ధైర్యముగా ఉండుము, ధర్మశాస్త్రాన్ని పాటించి దివారాత్రులు ధ్యానించుము.",
+   "workbookPages": [
+    77,
+    78
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-m5",
+   "book": "senior",
+   "number": 32,
+   "title": "Victory at Jericho",
+   "titleTe": "యెరికో వద్ద విజయం",
+   "theme": "Moses",
+   "date": "09 August 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Joshua 5:13-15",
+    "Joshua 6:1-24"
+   ],
+   "summary": "Israel crossed Jordan on dry ground. The Lord gave Joshua His plan: march around Jericho once a day for six days and seven times on the seventh, with priests blowing trumpets. When the people shouted, the walls fell flat. Only Rahab and her house were saved.",
+   "summaryTe": "ఇశ్రాయేలు యొర్దానును ఆరిన నేల మీద దాటింది. యెహోవా యెహోషువకు తన ప్రణాళిక ఇచ్చాడు: ఆరు దినాలు రోజుకు ఒకసారి, ఏడవ దినాన ఏడుసార్లు యాజకులు బూరలు ఊదుతుండగా యెరికో చుట్టూ తిరగాలి. ప్రజలు కేకలు వేయగా గోడలు కూలిపోయాయి. రాహాబు, ఆమె ఇంటివారు మాత్రమే రక్షించబడ్డారు.",
+   "workbookPages": [
+    80,
+    81
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-d6",
+   "book": "senior",
+   "number": 33,
+   "title": "King David Keeps a Promise",
+   "titleTe": "దావీదు రాజు తన మాట నిలుపుకొనుట",
+   "theme": "David",
+   "date": "16 August 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "2 Samuel 8:1-18",
+    "9:1-10"
+   ],
+   "summary": "The LORD preserved David wherever he went, and he subdued his enemies and ruled with justice. At the height of his power David remembered his vow to Jonathan and showed kindness to Jonathan's lame son Mephibosheth, giving him Saul's land and a seat at the king's table.",
+   "summaryTe": "దావీదు ఎక్కడికి వెళ్ళినా యెహోవా అతన్ని కాపాడాడు; అతడు శత్రువులను జయించి న్యాయంగా పాలించాడు. తన శక్తి శిఖరాగ్రంలో యోనాతానుకు చేసిన ప్రమాణాన్ని జ్ఞాపకం చేసుకుని, యోనాతాను కుంటి కుమారుడైన మెఫీబోషెతుకు దయ చూపి, సౌలు భూమిని ఇచ్చి, రాజు బల్ల దగ్గర స్థానం ఇచ్చాడు.",
+   "workbookPages": [
+    83,
+    84,
+    85
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn6",
+   "book": "senior",
+   "number": 34,
+   "title": "Rosalind Goforth — Answer to a Mother's Prayer",
+   "titleTe": "రోసలిండ్ గోఫోర్త్ — తల్లి ప్రార్థనకు జవాబు",
+   "theme": "Missionary",
+   "date": "23 August 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Rosalind and Jonathan Goforth were missionaries in China. After escaping the Boxer Rebellion, Rosalind's children were in rags with no money. She prayed, and God sent two women to sew clothes and later a full bundle of baby clothes from a grieving mother.",
+   "summaryTe": "రోసలిండ్, జోనాథన్ గోఫోర్త్ చైనాలో మిషనరీలు. బాక్సర్ తిరుగుబాటు నుండి తప్పించుకున్న తర్వాత రోసలిండ్ పిల్లలు చిరిగిన బట్టలతో, డబ్బు లేకుండా ఉన్నారు. ఆమె ప్రార్థించగా దేవుడు బట్టలు కుట్టడానికి ఇద్దరు స్త్రీలను, తర్వాత బిడ్డను కోల్పోయిన ఒక తల్లి నుండి పసిబిడ్డ బట్టల మూటను పంపాడు.",
+   "workbookPages": [
+    127,
+    128
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-b5",
+   "book": "senior",
+   "number": 36,
+   "title": "The Bible — The Minor Prophets",
+   "titleTe": "బైబిల్ — చిన్న ప్రవక్తలు",
+   "theme": "The Bible",
+   "date": "06 September 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "The last 12 Old Testament books — Hosea to Malachi — were once one scroll, the 'Book of the Twelve'. Their common theme is 'Thus saith the LORD'. After Malachi came about 400 'years of silence' until John the Baptist. Jesus is the greatest Prophet.",
+   "summaryTe": "పాత నిబంధనలోని చివరి 12 గ్రంథాలు — హోషేయ నుండి మలాకీ వరకు — ఒకప్పుడు 'పన్నెండుమంది గ్రంథం' అనే ఒకే చుట్టగా ఉండేవి. వాటి సాధారణ అంశం 'యెహోవా సెలవిచ్చునదేమనగా'. మలాకీ తర్వాత బాప్తిస్మమిచ్చు యోహాను వరకు సుమారు 400 'మౌన సంవత్సరాలు'. యేసే అందరికంటే గొప్ప ప్రవక్త.",
+   "workbookPages": [
+    90,
+    91,
+    92
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-j5",
+   "book": "senior",
+   "number": 37,
+   "title": "Jesus Meets Opposition",
+   "titleTe": "యేసు వ్యతిరేకతను ఎదుర్కొనుట",
+   "theme": "Jesus",
+   "date": "13 September 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 3:1-21"
+   ],
+   "summary": "In Mark 3, Pharisees watch to accuse Jesus for healing a withered hand on the Sabbath, then plot with the Herodians to kill Him. Jesus continues His work, unclean spirits confess Him, He ordains the twelve, and even His friends think He is beside Himself.",
+   "summaryTe": "మార్కు 3 లో, విశ్రాంతి దినాన ఎండిన చేయి గలవానిని స్వస్థపరిచినందుకు యేసుపై నేరం మోపాలని పరిసయ్యులు కనిపెట్టారు; తర్వాత హేరోదీయులతో కలిసి ఆయనను చంపాలని ఆలోచించారు. యేసు తన పని కొనసాగించాడు; అపవిత్రాత్మలు ఆయనను ఒప్పుకున్నాయి; ఆయన పన్నెండుమందిని నియమించాడు; ఆయన స్నేహితులు కూడా ఆయనకు మతిస్థిమితం లేదనుకున్నారు.",
+   "workbookPages": [
+    94,
+    95
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn7",
+   "book": "senior",
+   "number": 38,
+   "title": "Martin and Gracia Burnham — Faith Through Trial",
+   "titleTe": "మార్టిన్, గ్రేసియా బర్న్‌హామ్ — శ్రమలో విశ్వాసం",
+   "theme": "Missionary",
+   "date": "20 September 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Martin and Gracia Burnham, New Tribes missionaries in the Philippines, were taken hostage for over a year. They chose to love their enemies and pray for them. Martin was killed in a rescue attempt; Gracia chose to trust God's Word and still testifies of His faithfulness.",
+   "summaryTe": "ఫిలిప్పీన్స్‌లో న్యూ ట్రైబ్స్ మిషనరీలైన మార్టిన్, గ్రేసియా బర్న్‌హామ్ ఒక సంవత్సరానికి పైగా బందీలుగా ఉన్నారు. శత్రువులను ప్రేమించి వారి కోసం ప్రార్థించాలని ఎంచుకున్నారు. రక్షణ ప్రయత్నంలో మార్టిన్ చంపబడ్డాడు; గ్రేసియా దేవుని వాక్యాన్ని నమ్మాలని ఎంచుకుని నేటికీ ఆయన నమ్మకత్వం గురించి సాక్ష్యమిస్తోంది.",
+   "workbookPages": [
+    128,
+    129
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-b6",
+   "book": "senior",
+   "number": 40,
+   "title": "The Bible — The Epistles of Paul",
+   "titleTe": "బైబిల్ — పౌలు పత్రికలు",
+   "theme": "The Bible",
+   "date": "04 October 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "After the Gospels and Acts come 21 Epistles (letters). The first 13 were written by Paul — to seven churches and to individuals — to encourage, warn and instruct. They changed lives like Martin Luther's and John Wesley's.",
+   "summaryTe": "సువార్తలు, అపొస్తలుల కార్యముల తర్వాత 21 పత్రికలు (లేఖలు) ఉన్నాయి. మొదటి 13 పౌలు రాసినవి — ఏడు సంఘాలకు, వ్యక్తులకు — ప్రోత్సహించడానికి, హెచ్చరించడానికి, బోధించడానికి. అవి మార్టిన్ లూథర్, జాన్ వెస్లీ వంటివారి జీవితాలను మార్చాయి.",
+   "workbookPages": [
+    101,
+    102,
+    103
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-j6",
+   "book": "senior",
+   "number": 41,
+   "title": "Faith Brings Action",
+   "titleTe": "విశ్వాసం క్రియను తెస్తుంది",
+   "theme": "Jesus",
+   "date": "11 October 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 7:24-37"
+   ],
+   "summary": "In Mark 7, a Greek (Syrophenician) woman begs Jesus to cast a devil out of her daughter. Though tested, she answers, 'Yet the dogs eat of the children's crumbs', and her daughter is healed. Jesus then heals a deaf man with a speech impediment: 'Ephphatha — be opened.'",
+   "summaryTe": "మార్కు 7 లో, ఒక గ్రీసు (సురోఫెనికయ) స్త్రీ తన కుమార్తె నుండి దయ్యాన్ని వెళ్ళగొట్టమని యేసును వేడుకుంది. పరీక్షించబడినా 'అయినను కుక్కపిల్లలు పిల్లల రొట్టెముక్కలు తినును' అని జవాబిచ్చింది; ఆమె కుమార్తె స్వస్థపడింది. తర్వాత నత్తి గల చెవిటివానిని 'ఎప్ఫతా — తెరవబడుము' అని యేసు స్వస్థపరిచాడు.",
+   "workbookPages": [
+    105,
+    106
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-mn8",
+   "book": "senior",
+   "number": 42,
+   "title": "Gladys Aylward — The Small Woman with Big Faith",
+   "titleTe": "గ్లాడిస్ ఐల్వర్డ్ — గొప్ప విశ్వాసం గల చిన్న స్త్రీ",
+   "theme": "Missionary",
+   "date": "18 October 2026",
+   "kind": "missionary",
+   "bibleReadings": [],
+   "summary": "Gladys Aylward was rejected by the China Inland Mission as too old to learn Chinese, but she worked as a parlour maid, saved money and went to China in 1932. She ran an inn for muleteers, helped end foot-binding, ministered in prisons, and led over 100 orphans to safety.",
+   "summaryTe": "చైనీస్ భాష నేర్చుకోవడానికి వయసు ఎక్కువని చైనా ఇన్‌లాండ్ మిషన్ గ్లాడిస్ ఐల్వర్డ్‌ను తిరస్కరించింది. కానీ ఆమె ఇంటి పనిమనిషిగా పనిచేసి డబ్బు పొదుపు చేసి 1932 లో చైనాకు వెళ్ళింది. కంచరగాడిదల వారి సత్రం నడిపింది, పాదాల కట్టు ఆచారాన్ని ఆపడంలో సహాయపడింది, చెరసాలలలో సేవ చేసింది, 100 మందికి పైగా అనాథలను సురక్షిత ప్రాంతానికి నడిపించింది.",
+   "workbookPages": [
+    129
+   ],
+   "questionCount": 10,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-b7",
+   "book": "senior",
+   "number": 44,
+   "title": "The Bible — The General Epistles",
+   "titleTe": "బైబిల్ — సాధారణ పత్రికలు",
+   "theme": "The Bible",
+   "date": "01 November 2026",
+   "kind": "teaching",
+   "bibleReadings": [],
+   "summary": "The eight General (or 'Catholic', meaning universal) Epistles — Hebrews, James, 1 & 2 Peter, 1, 2 & 3 John and Jude — have various authors and were written to a wider, mostly Jewish audience. Together with Paul's letters they give a fuller picture of the Christian life.",
+   "summaryTe": "ఎనిమిది సాధారణ (లేదా 'కాథలిక్', అంటే విశ్వవ్యాప్త) పత్రికలు — హెబ్రీ, యాకోబు, 1, 2 పేతురు, 1, 2, 3 యోహాను, యూదా — వేర్వేరు రచయితలు రాసినవి, ఎక్కువగా యూదు క్రైస్తవుల విస్తృత ప్రజల కోసం. పౌలు పత్రికలతో కలిసి క్రైస్తవ జీవితం గురించి సంపూర్ణ చిత్రం ఇస్తాయి.",
+   "workbookPages": [
+    112,
+    113
+   ],
+   "questionCount": 25,
+   "taskCount": 1
+  },
+  {
+   "id": "sr-m7",
+   "book": "senior",
+   "number": 45,
+   "title": "Punishment for Numbering Israel",
+   "titleTe": "ఇశ్రాయేలును లెక్కించినందుకు శిక్ష",
+   "theme": "David",
+   "date": "08 November 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "2 Samuel 24:1-25"
+   ],
+   "summary": "David numbered Israel's fighting men to trust in man's strength. Convicted, he confessed, 'I have sinned greatly.' Through Gad he chose three days of pestilence; 70,000 died. David bought Araunah's threshingfloor, offered a sacrifice, and the plague was stayed.",
+   "summaryTe": "మనుష్యుల బలంపై ఆధారపడాలని దావీదు ఇశ్రాయేలు యోధులను లెక్కించాడు. మనస్సాక్షి గద్దించగా 'నేను గొప్ప పాపము చేసితిని' అని ఒప్పుకున్నాడు. గాదు ప్రవక్త ద్వారా మూడు దినాల తెగులు ఎంచుకున్నాడు; 70,000 మంది చనిపోయారు. దావీదు అరౌనా కళ్ళం కొని బలి అర్పించగా తెగులు ఆగిపోయింది.",
+   "workbookPages": [
+    115,
+    116
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-j7-1",
+   "book": "senior",
+   "number": 46,
+   "title": "Jesus Sowed Good Seed (Part 1)",
+   "titleTe": "యేసు మంచి విత్తనం విత్తెను (1వ భాగం)",
+   "theme": "Jesus",
+   "date": "15 November 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 4:1-17"
+   ],
+   "summary": "Teaching from a boat, Jesus told the parable of the sower. The seed is God's Word; the grounds are human hearts. Part 1 studies the wayside ground, where Satan takes the Word away, and the stony ground, where shallow hearts fall away in trouble.",
+   "summaryTe": "పడవలో నుండి బోధిస్తూ యేసు విత్తువాని ఉపమానం చెప్పాడు. విత్తనం దేవుని వాక్యం; నేలలు మనుష్యుల హృదయాలు. 1వ భాగంలో త్రోవ ప్రక్కన నేల (సాతాను వాక్యాన్ని ఎత్తుకుపోతాడు), రాతి నేల (లోతులేని హృదయాలు శ్రమలో తొలగిపోతాయి) గురించి నేర్చుకుంటాము.",
+   "workbookPages": [
+    118,
+    119
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  },
+  {
+   "id": "sr-j7-2",
+   "book": "senior",
+   "number": 47,
+   "title": "Jesus Sowed Good Seed (Part 2)",
+   "titleTe": "యేసు మంచి విత్తనం విత్తెను (2వ భాగం)",
+   "theme": "Jesus",
+   "date": "22 November 2026",
+   "kind": "teaching",
+   "bibleReadings": [
+    "Mark 4:18-20"
+   ],
+   "summary": "Part 2 studies the thorny ground — hearts where the cares of this world, the deceitfulness of riches and other lusts choke the Word — and the good ground, hearts that hear, receive and bring forth fruit, some thirty, some sixty, some a hundredfold.",
+   "summaryTe": "2వ భాగంలో ముండ్ల నేల — లోక చింతలు, ధనమోసం, ఇతర ఆశలు వాక్యాన్ని అణచివేసే హృదయాలు — మరియు మంచి నేల — విని, అంగీకరించి ముప్పదంతలు, అరువదంతలు, నూరంతలు ఫలించే హృదయాలు గురించి నేర్చుకుంటాము.",
+   "workbookPages": [
+    121,
+    122
+   ],
+   "questionCount": 25,
+   "taskCount": 0
+  }
+ ]
+}

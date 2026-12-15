@@ -9,8 +9,8 @@ export default {
         ivory: { DEFAULT: '#fbf8f1', 200: '#f5efe2', 300: '#ece3cf' },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Noto Sans Telugu"', 'Georgia', 'serif'],
+        sans: ['"Inter"', '"Noto Sans Telugu"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         card: '0 1px 2px rgba(11,26,61,.06), 0 8px 24px -8px rgba(11,26,61,.12)',

@@ -22,6 +22,7 @@ export async function markLessonRead(lessonId: string, completed: boolean) {
   await api('progress', { lessonId, readingCompleted: completed });
 }
 
-export async function saveActivityResult(lessonId: string, activityId: string, data: { type: string; mistakes: number; words: number }) {
+export type ActivityPayload = { type: string; mistakes?: number; words?: number; score?: number; total?: number; answers?: string[] };
+export async function saveActivityResult(lessonId: string, activityId: string, data: ActivityPayload) {
   await api('activity', { lessonId, activityId, ...data });
 }
